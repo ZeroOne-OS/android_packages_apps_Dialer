@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+  <PreferenceCategory
+      android:title="@string/zo_cat_recording"
+      app:iconSpaceReserved="false">
+
+    <Preference
+        android:key="zo_open_recordings"
+        android:title="@string/zo_recordings_title"
+        android:summary="@string/zo_recordings_summary"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="all"
+        android:entries="@array/zo_auto_record_mode_entries"
+        android:entryValues="@array/zo_auto_record_mode_values"
+        android:key="zo_call_record_auto_mode"
+        android:summary="%s"
+        android:title="@string/zo_auto_record_mode_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="zo_call_record_filter_numbers"
+        android:title="@string/zo_auto_record_filter_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="0"
+        android:entries="@array/zo_record_retention_entries"
+        android:entryValues="@array/zo_record_retention_values"
+        android:key="zo_call_record_retention_days"
+        android:summary="%s"
+        android:title="@string/zo_record_retention_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+  <PreferenceCategory
+      android:title="@string/zo_cat_incall"
+      app:iconSpaceReserved="false">
+
+    <ListPreference
+        android:defaultValue="off"
+        android:entries="@array/zo_flash_on_ring_entries"
+        android:entryValues="@array/zo_flash_on_ring_values"
+        android:key="zo_flash_on_ring_mode"
+        android:summary="%s"
+        android:title="@string/zo_flash_on_ring_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="zo_auto_speaker_proximity"
+        android:summary="@string/zo_auto_speaker_summary"
+        android:title="@string/zo_auto_speaker_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="off"
+        android:entries="@array/zo_caller_announce_entries"
+        android:entryValues="@array/zo_caller_announce_values"
+        android:key="zo_caller_announce_mode"
+        android:summary="%s"
+        android:title="@string/zo_caller_announce_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+  <PreferenceCategory
+      android:title="@string/zo_cat_antispam"
+      app:iconSpaceReserved="false">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="zo_block_private_numbers"
+        android:summary="@string/zo_block_private_summary"
+        android:title="@string/zo_block_private_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="zo_block_unknown_non_contacts"
+        android:summary="@string/zo_block_unknown_summary"
+        android:title="@string/zo_block_unknown_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="zo_block_prefixes"
+        android:title="@string/zo_block_prefixes_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="zo_vip_whitelist"
+        android:title="@string/zo_vip_whitelist_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+  <PreferenceCategory
+      android:title="@string/zo_cat_productivity"
+      app:iconSpaceReserved="false">
+
+    <Preference
+        android:key="zo_speed_dial_config"
+        android:summary="@string/zo_speed_dial_summary"
+        android:title="@string/zo_speed_dial_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+</PreferenceScreen>

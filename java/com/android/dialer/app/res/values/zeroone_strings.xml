@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+  <!-- ZeroOne Dialer Settings & Menu -->
+  <string name="zo_features_title">ZeroOne features</string>
+  <string name="zo_features_summary">Smart recording, flash alert, auto-speaker, anti-spam &amp; speed dial</string>
+  <string name="zo_recordings_title">Call recordings</string>
+  <string name="zo_recordings_summary">Listen, share, or manage recorded calls</string>
+  <string name="zo_recordings_empty">No call recordings yet</string>
+  <string name="zo_recordings_play_error">Unable to play recording</string>
+  <string name="zo_recordings_delete_confirm">Delete recording %1$s?</string>
+
+  <string name="zo_play">Play</string>
+  <string name="zo_pause">Pause</string>
+  <string name="zo_share">Share</string>
+  <string name="zo_delete">Delete</string>
+  <string name="zo_save">Save</string>
+  <string name="zo_copy">Copy</string>
+  <string name="zo_copied">Copied to clipboard</string>
+  <string name="zo_clear">Clear</string>
+
+  <!-- Call Recording Pro -->
+  <string name="zo_cat_recording">Call recording pro</string>
+  <string name="zo_auto_record_mode_title">Auto-record rule</string>
+  <string name="zo_auto_record_filter_title">Recording filter numbers</string>
+  <string name="zo_auto_record_filter_summary_empty">No numbers set (used for Selected / Except modes)</string>
+  <string name="zo_auto_record_filter_hint">Enter numbers separated by commas or new lines</string>
+  <string name="zo_record_retention_title">Auto-delete old recordings</string>
+
+  <string-array name="zo_auto_record_mode_entries">
+    <item>All calls</item>
+    <item>Unknown numbers only (non-contacts)</item>
+    <item>Saved contacts only</item>
+    <item>Selected numbers only</item>
+    <item>All except selected numbers</item>
+  </string-array>
+  <string-array name="zo_auto_record_mode_values" translatable="false">
+    <item>all</item>
+    <item>unknown</item>
+    <item>contacts</item>
+    <item>whitelist</item>
+    <item>blacklist</item>
+  </string-array>
+
+  <string-array name="zo_record_retention_entries">
+    <item>Never</item>
+    <item>After 7 days</item>
+    <item>After 30 days</item>
+    <item>After 90 days</item>
+  </string-array>
+  <string-array name="zo_record_retention_values" translatable="false">
+    <item>0</item>
+    <item>7</item>
+    <item>30</item>
+    <item>90</item>
+  </string-array>
+
+  <!-- In-Call Smart Experience -->
+  <string name="zo_cat_incall">In-call smart controls</string>
+  <string name="zo_flash_on_ring_title">Flashlight on ring</string>
+  <string-array name="zo_flash_on_ring_entries">
+    <item>Off</item>
+    <item>Always</item>
+    <item>Silent &amp; vibrate only</item>
+    <item>Screen off only</item>
+  </string-array>
+  <string-array name="zo_flash_on_ring_values" translatable="false">
+    <item>off</item>
+    <item>always</item>
+    <item>silent_only</item>
+    <item>screen_off</item>
+  </string-array>
+
+  <string name="zo_auto_speaker_title">Auto-speaker on proximity</string>
+  <string name="zo_auto_speaker_summary">Switch to speaker when away from ear and back to earpiece near ear (skips headsets)</string>
+
+  <string name="zo_caller_announce_title">Caller name announcer</string>
+  <string-array name="zo_caller_announce_entries">
+    <item>Off</item>
+    <item>Headset &amp; Bluetooth only</item>
+    <item>Always</item>
+  </string-array>
+  <string-array name="zo_caller_announce_values" translatable="false">
+    <item>off</item>
+    <item>headset_only</item>
+    <item>always</item>
+  </string-array>
+
+  <!-- Local Anti-Spam & Blocking -->
+  <string name="zo_cat_antispam">Anti-spam &amp; smart blocking</string>
+  <string name="zo_block_private_title">Block private &amp; hidden numbers</string>
+  <string name="zo_block_private_summary">Automatically reject incoming calls with withheld caller ID</string>
+  <string name="zo_block_unknown_title">Block unknown non-contacts</string>
+  <string name="zo_block_unknown_summary">Reject callers not saved in Contacts (allows repeat caller within 5 min for emergencies)</string>
+  <string name="zo_block_prefixes_title">Blocked number prefixes</string>
+  <string name="zo_block_prefixes_summary_empty">None configured (e.g. 021508, 1500)</string>
+  <string name="zo_block_prefixes_hint">Enter prefixes separated by commas or new lines (e.g. 021508, 1500)</string>
+  <string name="zo_vip_whitelist_title">VIP whitelist numbers</string>
+  <string name="zo_vip_whitelist_summary_empty">Contacts that always bypass local call blocking</string>
+  <string name="zo_vip_whitelist_hint">Enter VIP phone numbers separated by commas or new lines</string>
+  <string name="zo_list_count_summary">%1$d configured</string>
+
+  <!-- Productivity: Speed Dial 2-9, Direct Chat, Quick Notes -->
+  <string name="zo_cat_productivity">Dialpad &amp; productivity</string>
+  <string name="zo_speed_dial_title">Speed dial keys (2–9)</string>
+  <string name="zo_speed_dial_summary">Long-press digits 2–9 on the dialpad to call quickly</string>
+  <string name="zo_speed_dial_key_label">Key %1$d: %2$s</string>
+  <string name="zo_speed_dial_empty">Not set</string>
+  <string name="zo_speed_dial_edit_title">Set speed dial for key %1$d</string>
+  <string name="zo_speed_dial_edit_hint">Phone number (leave empty to clear)</string>
+
+  <string name="zo_menu_whatsapp">Open in WhatsApp</string>
+  <string name="zo_menu_telegram">Open in Telegram</string>
+  <string name="zo_menu_call_notes">Call notes</string>
+  <string name="zo_direct_chat_invalid_number">Enter a valid phone number first</string>
+  <string name="zo_whatsapp_not_found">WhatsApp or browser not available</string>
+  <string name="zo_telegram_not_found">Telegram or browser not available</string>
+
+  <string name="zo_call_notes_button">Quick notes</string>
+  <string name="zo_call_notes_title">Notes · %1$s</string>
+  <string name="zo_call_notes_hint">Write a quick note (account number, address, reminder)…</string>
+  <string name="zo_call_notes_saved">Call note saved</string>
+  <string name="zo_call_notes_no_number">No phone number available for notes</string>
+</resources>

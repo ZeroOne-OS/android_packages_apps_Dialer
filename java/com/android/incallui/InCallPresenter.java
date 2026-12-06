@@ -56,6 +56,7 @@ import com.android.dialer.postcall.PostCall;
 import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.EmergencyCallUtil;
 import com.android.dialer.util.TouchPointManager;
+import com.android.dialer.zeroone.ZeroOneInCallManager;
 import com.android.incallui.InCallOrientationEventListener.ScreenOrientation;
 import com.android.incallui.answerproximitysensor.PseudoScreenState;
 import com.android.incallui.audiomode.AudioModeProvider;
@@ -117,6 +118,7 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
   private ExternalCallNotifier externalCallNotifier;
   private InCallVibrationHandler vibrationHandler;
   private InCallDndHandler dndHandler;
+  private ZeroOneInCallManager zeroOneInCallManager;
   private ContactInfoCache contactInfoCache;
   private Context context;
   private CallList callList;
@@ -317,6 +319,10 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
 
     dndHandler = new InCallDndHandler(context);
     addListener(dndHandler);
+
+    zeroOneInCallManager = new ZeroOneInCallManager(context);
+    addListener(zeroOneInCallManager);
+    addIncomingCallListener(zeroOneInCallManager);
 
     this.proximitySensor = proximitySensor;
     addListener(this.proximitySensor);
@@ -734,6 +740,10 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
   @Override
   public void onIncomingCall(DialerCall call) {
     Trace.beginSection("InCallPresenter.onIncomingCall");
+    if (zeroOneInCallManager != null && zeroOneInCallManager.maybeBlockIncomingCall(call)) {
+      Trace.endSection();
+      return;
+    }
     InCallState newState = startOrFinishUi(InCallState.INCOMING);
     InCallState oldState = inCallState;
 
@@ -1465,6 +1475,13 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
         removeListener(dndHandler);
       }
       dndHandler = null;
+
+      if (zeroOneInCallManager != null) {
+        removeListener(zeroOneInCallManager);
+        removeIncomingCallListener(zeroOneInCallManager);
+        zeroOneInCallManager.tearDown();
+      }
+      zeroOneInCallManager = null;
 
       if (callList != null) {
         callList.removeListener(this);

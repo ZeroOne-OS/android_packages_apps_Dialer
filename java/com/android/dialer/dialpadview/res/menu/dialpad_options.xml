@@ -33,4 +33,16 @@
     android:id="@+id/menu_call_with_note"
     android:title="@string/call_with_a_note"
     app:showAsAction="withText" />
+  <item
+    android:id="@+id/menu_direct_whatsapp"
+    android:title="@string/zo_menu_whatsapp"
+    app:showAsAction="withText" />
+  <item
+    android:id="@+id/menu_direct_telegram"
+    android:title="@string/zo_menu_telegram"
+    app:showAsAction="withText" />
+  <item
+    android:id="@+id/menu_zeroone_call_notes"
+    android:title="@string/zo_menu_call_notes"
+    app:showAsAction="withText" />
 </menu>

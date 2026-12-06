@@ -86,6 +86,9 @@ import com.android.dialer.callintent.CallIntentBuilder;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.FragmentUtils;
 import com.android.dialer.common.LogUtil;
+import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneMessagingHelper;
 import com.android.dialer.common.concurrent.DialerExecutor;
 import com.android.dialer.common.concurrent.DialerExecutor.Worker;
 import com.android.dialer.common.concurrent.DialerExecutorComponent;
@@ -700,6 +703,18 @@ public class DialpadFragment extends Fragment
     final DialpadKeyButton one = fragmentView.findViewById(R.id.one);
     one.setOnLongClickListener(this);
 
+    // Long-pressing keys 2-9 triggers configured ZeroOne Speed Dial numbers.
+    final int[] speedDialKeyIds = new int[] {
+        R.id.two, R.id.three, R.id.four, R.id.five,
+        R.id.six, R.id.seven, R.id.eight, R.id.nine
+    };
+    for (int keyId : speedDialKeyIds) {
+      DialpadKeyButton keyBtn = fragmentView.findViewById(keyId);
+      if (keyBtn != null) {
+        keyBtn.setOnLongClickListener(this);
+      }
+    }
+
     // Long-pressing zero button will enter '+' instead.
     final DialpadKeyButton zero = fragmentView.findViewById(R.id.zero);
     zero.setOnLongClickListener(this);
@@ -1103,8 +1118,42 @@ public class DialpadFragment extends Fragment
     } else if (id == R.id.digits) {
       this.digits.setCursorVisible(true);
       return false;
+    } else {
+      int speedDigit = speedDialDigitForViewId(id);
+      if (speedDigit >= 2 && getContext() != null) {
+        String digitStr = String.valueOf(speedDigit);
+        if (isDigitsEmpty()
+            || TextUtils.equals(this.digits.getText(), digitStr)
+            || TextUtils.equals(this.digits.getText(), digitStr + digitStr)) {
+          String target = ZeroOneDialerPrefs.getSpeedDialNumber(getContext(), speedDigit);
+          if (!TextUtils.isEmpty(target)) {
+            removePreviousDigitIfPossible((char) ('0' + speedDigit));
+            removePreviousDigitIfPossible((char) ('0' + speedDigit));
+            stopTone();
+            pressedDialpadKeys.remove(view);
+            CallIntentBuilder builder =
+                new CallIntentBuilder(target, CallInitiationType.Type.DIALPAD)
+                    .setPhoneAccountHandle(selectedAccount);
+            PreCall.start(getContext(), builder);
+            hideAndClearDialpad();
+            return true;
+          }
+        }
+      }
     }
     return false;
+  }
+
+  private static int speedDialDigitForViewId(int id) {
+    if (id == R.id.two) return 2;
+    if (id == R.id.three) return 3;
+    if (id == R.id.four) return 4;
+    if (id == R.id.five) return 5;
+    if (id == R.id.six) return 6;
+    if (id == R.id.seven) return 7;
+    if (id == R.id.eight) return 8;
+    if (id == R.id.nine) return 9;
+    return -1;
   }
 
   /**
@@ -1402,6 +1451,15 @@ public class DialpadFragment extends Fragment
     } else if (resId == R.id.menu_call_with_note) {
       CallSubjectDialog.start(getActivity(), digits.getText().toString());
       hideAndClearDialpad();
+      return true;
+    } else if (resId == R.id.menu_direct_whatsapp) {
+      ZeroOneMessagingHelper.openWhatsApp(requireContext(), digits.getText().toString());
+      return true;
+    } else if (resId == R.id.menu_direct_telegram) {
+      ZeroOneMessagingHelper.openTelegram(requireContext(), digits.getText().toString());
+      return true;
+    } else if (resId == R.id.menu_zeroone_call_notes) {
+      ZeroOneCallNotesDialog.show(requireContext(), digits.getText().toString(), null);
       return true;
     } else {
       return false;

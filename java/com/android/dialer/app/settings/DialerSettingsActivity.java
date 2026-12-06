@@ -45,6 +45,8 @@ import com.android.dialer.compat.telephony.TelephonyManagerCompat;
 import com.android.dialer.lookup.LookupSettingsFragment;
 import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.voicemail.settings.VoicemailSettingsFragment;
+import com.android.dialer.zeroone.ZeroOneDialerSettingsFragment;
+import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
 import com.android.voicemail.VoicemailClient;
 
 /** Activity for dialer settings. */
@@ -122,6 +124,20 @@ public class DialerSettingsActivity extends BaseActivity implements
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
       setPreferenceScreen(getPreferenceManager().createPreferenceScreen(requireContext()));
+
+      Preference zeroOneFeatures = new Preference(getContext());
+      zeroOneFeatures.setTitle(R.string.zo_features_title);
+      zeroOneFeatures.setSummary(R.string.zo_features_summary);
+      zeroOneFeatures.setFragment(ZeroOneDialerSettingsFragment.class.getName());
+      zeroOneFeatures.setIconSpaceReserved(false);
+      getPreferenceScreen().addPreference(zeroOneFeatures);
+
+      Preference callRecordings = new Preference(getContext());
+      callRecordings.setTitle(R.string.zo_recordings_title);
+      callRecordings.setSummary(R.string.zo_recordings_summary);
+      callRecordings.setIntent(new Intent(getContext(), ZeroOneRecordingsActivity.class));
+      callRecordings.setIconSpaceReserved(false);
+      getPreferenceScreen().addPreference(callRecordings);
 
       if (showDisplayOptions()) {
         Preference displayOptions = new Preference(getContext());

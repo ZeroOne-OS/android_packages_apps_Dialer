@@ -122,6 +122,19 @@
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:contentDescription="@string/incall_content_description_end_call"/>
+
+    <ImageButton
+        android:id="@+id/incall_quick_notes"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_toEndOf="@id/incall_end_call"
+        android:layout_alignTop="@id/incall_end_call"
+        android:layout_alignBottom="@id/incall_end_call"
+        android:layout_marginStart="20dp"
+        android:background="@drawable/incall_button_background_unchecked"
+        android:scaleType="center"
+        android:src="@drawable/ic_call_note_white_24dp"
+        android:contentDescription="@string/zo_call_notes_button"/>
   </RelativeLayout>
 
   <FrameLayout

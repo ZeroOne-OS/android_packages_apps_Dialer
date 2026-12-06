@@ -136,6 +136,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name="com.android.dialer.zeroone.ZeroOneRecordingsActivity"
+            android:exported="false"
+            android:label="@string/zo_recordings_title"
+            android:theme="@style/Dialer.ThemeBase.NoActionBar" />
+
         <service
             android:name="com.android.dialer.callrecord.impl.CallRecorderService"
             android:process="com.android.incallui" />

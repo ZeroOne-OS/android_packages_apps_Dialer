@@ -15,4 +15,15 @@
 -->
 
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-  android:color="?android:attr/colorControlHighlight"/>
+    android:color="?android:attr/colorControlHighlight">
+  <item
+      android:left="4dp"
+      android:top="3dp"
+      android:right="4dp"
+      android:bottom="3dp">
+    <shape android:shape="rectangle">
+      <solid android:color="#16888888" />
+      <corners android:radius="22dp" />
+    </shape>
+  </item>
+</ripple>

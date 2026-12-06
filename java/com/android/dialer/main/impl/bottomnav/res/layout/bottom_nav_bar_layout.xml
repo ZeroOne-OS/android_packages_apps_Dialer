@@ -19,8 +19,8 @@
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/rounded_dialpad_bg_color"
-    android:elevation="8dp">
+    android:background="@drawable/zeroone_bottom_nav_bg"
+    android:elevation="2dp">
 
   <include
       android:id="@+id/speed_dial_tab"

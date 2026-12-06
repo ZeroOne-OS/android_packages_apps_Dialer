@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="3dp"
+    android:layout_marginBottom="3dp"
+    app:cardBackgroundColor="@color/dialer_background_floating"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/zo_rec_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/zo_rec_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12.5sp" />
+      </LinearLayout>
+
+      <Button
+          android:id="@+id/zo_rec_play_btn"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="wrap_content"
+          android:layout_height="38dp"
+          android:minWidth="64dp"
+          android:text="@string/zo_play"
+          android:textAllCaps="false"
+          android:textColor="@color/dialer_theme_color_light"
+          android:textStyle="bold" />
+
+      <Button
+          android:id="@+id/zo_rec_share_btn"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="wrap_content"
+          android:layout_height="38dp"
+          android:minWidth="56dp"
+          android:text="@string/zo_share"
+          android:textAllCaps="false"
+          android:textColor="?android:attr/textColorSecondary" />
+
+      <Button
+          android:id="@+id/zo_rec_delete_btn"
+          style="?android:attr/borderlessButtonStyle"
+          android:layout_width="wrap_content"
+          android:layout_height="38dp"
+          android:minWidth="56dp"
+          android:text="@string/zo_delete"
+          android:textAllCaps="false"
+          android:textColor="#E53935" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/zo_rec_player_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+      <SeekBar
+          android:id="@+id/zo_rec_seekbar"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1" />
+
+      <TextView
+          android:id="@+id/zo_rec_time"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="8dp"
+          android:textColor="?android:attr/textColorSecondary"
+          android:textSize="12sp" />
+    </LinearLayout>
+  </LinearLayout>
+</androidx.cardview.widget.CardView>

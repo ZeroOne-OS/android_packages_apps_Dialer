@@ -31,6 +31,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.telecom.CallAudioState;
 import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -58,7 +59,11 @@ import com.android.dialer.common.FragmentUtils;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.widget.LockableViewPager;
+import com.android.dialer.zeroone.ZeroOneCallBlocker;
+import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
+import com.android.incallui.call.CallList;
+import com.android.incallui.call.DialerCall;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment.AudioRouteSelectorPresenter;
 import com.android.incallui.contactgrid.ContactGridManager;
 import com.android.incallui.hold.OnHoldFragment;
@@ -214,6 +219,22 @@ public class InCallFragment extends Fragment
 
     endCallButton = view.findViewById(R.id.incall_end_call);
     endCallButton.setOnClickListener(this);
+
+    View quickNotesButton = view.findViewById(R.id.incall_quick_notes);
+    if (quickNotesButton != null) {
+      quickNotesButton.setOnClickListener(v -> {
+        DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
+        if (call == null) {
+          call = CallList.getInstance().getFirstCall();
+        }
+        String number = call != null ? call.getNumber() : null;
+        String name = ZeroOneCallBlocker.lookupDisplayName(requireContext(), number);
+        if (TextUtils.isEmpty(name) && call != null) {
+          name = call.getCnapName();
+        }
+        ZeroOneCallNotesDialog.show(requireContext(), number, name);
+      });
+    }
 
     if (ContextCompat.checkSelfPermission(getContext(), permission.READ_PHONE_STATE)
         != PackageManager.PERMISSION_GRANTED) {

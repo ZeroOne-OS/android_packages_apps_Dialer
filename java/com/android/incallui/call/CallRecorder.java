@@ -40,6 +40,9 @@ import com.android.dialer.callrecord.CallRecordingDataStore;
 import com.android.dialer.callrecord.ICallRecorderService;
 import com.android.dialer.callrecord.impl.CallRecorderService;
 import com.android.dialer.location.GeoUtil;
+import com.android.dialer.zeroone.ZeroOneCallBlocker;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneRecordingPruner;
 import com.android.incallui.call.state.DialerCallState;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -202,6 +205,7 @@ public class CallRecorder implements CallList.Listener {
               dataStore.open(context);
               dataStore.putRecording(recording);
               dataStore.close();
+              ZeroOneRecordingPruner.pruneExpiredRecordings(context);
             }).start();
           } else {
             // Data store is an index by number so that we can link recordings in the
@@ -237,7 +241,7 @@ public class CallRecorder implements CallList.Listener {
     if (!initialized && activeCall != null) {
       // we'll come here if this is the first active call
       initialize();
-      if (isCallRecordAutostart()) {
+      if (shouldAutostartRecording(activeCall)) {
         startRecording(activeCall.getNumber(), activeCall.getCreationTimeMillis());
       }
     } else {
@@ -248,7 +252,7 @@ public class CallRecorder implements CallList.Listener {
           if (activePhoneNumber != null) {
             finishRecording();
           }
-          if (isCallRecordAutostart()) {
+          if (shouldAutostartRecording(activeCall)) {
             startRecording(activeCall.getNumber(), activeCall.getCreationTimeMillis());
           }
         }
@@ -371,6 +375,32 @@ public class CallRecorder implements CallList.Listener {
     } finally {
         parser.close();
     }
+  }
+
+  private boolean shouldAutostartRecording(@Nullable DialerCall call) {
+    if (call == null || !isCallRecordAutostart()) {
+      return false;
+    }
+    String mode = ZeroOneDialerPrefs.getAutoRecordMode(context);
+    if (ZeroOneDialerPrefs.AUTO_RECORD_ALL.equals(mode)) {
+      return true;
+    }
+    String number = call.getNumber();
+    if (ZeroOneDialerPrefs.AUTO_RECORD_UNKNOWN.equals(mode)) {
+      return !ZeroOneCallBlocker.isSavedContact(context, number);
+    }
+    if (ZeroOneDialerPrefs.AUTO_RECORD_CONTACTS.equals(mode)) {
+      return ZeroOneCallBlocker.isSavedContact(context, number);
+    }
+    if (ZeroOneDialerPrefs.AUTO_RECORD_WHITELIST.equals(mode)) {
+      return ZeroOneDialerPrefs.matchesAnyNumber(
+          number, ZeroOneDialerPrefs.getAutoRecordFilterNumbers(context));
+    }
+    if (ZeroOneDialerPrefs.AUTO_RECORD_BLACKLIST.equals(mode)) {
+      return !ZeroOneDialerPrefs.matchesAnyNumber(
+          number, ZeroOneDialerPrefs.getAutoRecordFilterNumbers(context));
+    }
+    return true;
   }
 
   private boolean isCallRecordAutostart() {

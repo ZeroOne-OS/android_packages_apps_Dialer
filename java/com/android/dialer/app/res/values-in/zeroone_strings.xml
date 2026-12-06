@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+  <string name="zo_features_title">Fitur ZeroOne</string>
+  <string name="zo_features_summary">Rekam pintar, flash dering, auto-speaker, anti-spam &amp; speed dial</string>
+  <string name="zo_recordings_title">Rekaman panggilan</string>
+  <string name="zo_recordings_summary">Putar, bagikan, atau kelola rekaman panggilan</string>
+  <string name="zo_recordings_empty">Belum ada rekaman panggilan</string>
+  <string name="zo_recordings_play_error">Gagal memutar rekaman</string>
+  <string name="zo_recordings_delete_confirm">Hapus rekaman %1$s?</string>
+
+  <string name="zo_play">Putar</string>
+  <string name="zo_pause">Jeda</string>
+  <string name="zo_share">Bagikan</string>
+  <string name="zo_delete">Hapus</string>
+  <string name="zo_save">Simpan</string>
+  <string name="zo_copy">Salin</string>
+  <string name="zo_copied">Disalin ke papan klip</string>
+  <string name="zo_clear">Hapus</string>
+
+  <string name="zo_cat_recording">Rekam panggilan pro</string>
+  <string name="zo_auto_record_mode_title">Aturan rekam otomatis</string>
+  <string name="zo_auto_record_filter_title">Daftar nomor filter rekaman</string>
+  <string name="zo_auto_record_filter_summary_empty">Belum diatur (untuk mode Nomor terpilih / Kecuali)</string>
+  <string name="zo_auto_record_filter_hint">Masukkan nomor dipisahkan koma atau baris baru</string>
+  <string name="zo_record_retention_title">Hapus otomatis rekaman lama</string>
+
+  <string-array name="zo_auto_record_mode_entries">
+    <item>Semua panggilan</item>
+    <item>Hanya nomor tak dikenal (non-kontak)</item>
+    <item>Hanya kontak tersimpan</item>
+    <item>Hanya nomor terpilih</item>
+    <item>Semua kecuali nomor terpilih</item>
+  </string-array>
+
+  <string-array name="zo_record_retention_entries">
+    <item>Jangan pernah</item>
+    <item>Setelah 7 hari</item>
+    <item>Setelah 30 hari</item>
+    <item>Setelah 90 hari</item>
+  </string-array>
+
+  <string name="zo_cat_incall">Kontrol pintar saat panggilan</string>
+  <string name="zo_flash_on_ring_title">Flashlight saat berdering</string>
+  <string-array name="zo_flash_on_ring_entries">
+    <item>Mati</item>
+    <item>Selalu</item>
+    <item>Hanya saat senyap &amp; getar</item>
+    <item>Hanya saat layar mati</item>
+  </string-array>
+
+  <string name="zo_auto_speaker_title">Auto-speaker sensor jarak</string>
+  <string name="zo_auto_speaker_summary">Otomatis pindah speaker saat dijauhkan dari telinga &amp; kembali ke earpiece saat didekatkan</string>
+
+  <string name="zo_caller_announce_title">Sebutkan nama penelepon (TTS)</string>
+  <string-array name="zo_caller_announce_entries">
+    <item>Mati</item>
+    <item>Hanya saat pakai headset/Bluetooth</item>
+    <item>Selalu</item>
+  </string-array>
+
+  <string name="zo_cat_antispam">Anti-spam &amp; blokir pintar</string>
+  <string name="zo_block_private_title">Blokir nomor pribadi / tersembunyi</string>
+  <string name="zo_block_private_summary">Tolak otomatis panggilan tanpa identitas nomor</string>
+  <string name="zo_block_unknown_title">Blokir nomor tak dikenal (non-kontak)</string>
+  <string name="zo_block_unknown_summary">Tolak penelepon di luar Kontak (loloskan panggilan berulang 2× dalam 5 menit untuk darurat)</string>
+  <string name="zo_block_prefixes_title">Awali / prefix nomor diblokir</string>
+  <string name="zo_block_prefixes_summary_empty">Belum diatur (misal 021508, 1500)</string>
+  <string name="zo_block_prefixes_hint">Masukkan prefix dipisahkan koma atau baris baru (misal 021508, 1500)</string>
+  <string name="zo_vip_whitelist_title">Daftar putih VIP</string>
+  <string name="zo_vip_whitelist_summary_empty">Nomor penting yang selalu lolos dari blokir lokal</string>
+  <string name="zo_vip_whitelist_hint">Masukkan nomor VIP dipisahkan koma atau baris baru</string>
+  <string name="zo_list_count_summary">%1$d diatur</string>
+
+  <string name="zo_cat_productivity">Dialpad &amp; produktivitas</string>
+  <string name="zo_speed_dial_title">Tombol speed dial (2–9)</string>
+  <string name="zo_speed_dial_summary">Tekan tahan angka 2–9 di dialpad untuk langsung menelepon</string>
+  <string name="zo_speed_dial_key_label">Angka %1$d: %2$s</string>
+  <string name="zo_speed_dial_empty">Belum diatur</string>
+  <string name="zo_speed_dial_edit_title">Atur speed dial angka %1$d</string>
+  <string name="zo_speed_dial_edit_hint">Nomor telepon (kosongkan untuk menghapus)</string>
+
+  <string name="zo_menu_whatsapp">Buka di WhatsApp</string>
+  <string name="zo_menu_telegram">Buka di Telegram</string>
+  <string name="zo_menu_call_notes">Catatan panggilan</string>
+  <string name="zo_direct_chat_invalid_number">Masukkan nomor telepon terlebih dahulu</string>
+  <string name="zo_whatsapp_not_found">WhatsApp atau browser tidak tersedia</string>
+  <string name="zo_telegram_not_found">Telegram atau browser tidak tersedia</string>
+
+  <string name="zo_call_notes_button">Catatan cepat</string>
+  <string name="zo_call_notes_title">Catatan · %1$s</string>
+  <string name="zo_call_notes_hint">Tulis catatan cepat (rekening, alamat, pengingat)…</string>
+  <string name="zo_call_notes_saved">Catatan panggilan disimpan</string>
+  <string name="zo_call_notes_no_number">Tidak ada nomor telepon untuk catatan</string>
+</resources>

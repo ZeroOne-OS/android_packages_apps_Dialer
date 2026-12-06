@@ -24,6 +24,11 @@
       app:showAsAction="collapseActionView"/>
 
   <item
+      android:id="@+id/menu_call_recordings"
+      android:title="@string/zo_recordings_title"
+      app:showAsAction="collapseActionView"/>
+
+  <item
       android:id="@+id/clear_frequents"
       android:title="@string/menu_clear_frequents"
       app:showAsAction="collapseActionView"
