@@ -57,6 +57,7 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.SubMenu;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,6 +68,7 @@ import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
@@ -88,8 +90,10 @@ import com.android.dialer.common.FragmentUtils;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneDialpadT9Helper;
 import com.android.dialer.zeroone.ZeroOneMessagingHelper;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
 import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.android.dialer.common.concurrent.DialerExecutor;
@@ -208,6 +212,13 @@ public class DialpadFragment extends Fragment
   private boolean isLandscape;
 
   private PhoneAccountHandle selectedAccount;
+  @Nullable private LinearLayout zoDialpadT9Container;
+  @Nullable private View zoDialpadSimBtn;
+  @Nullable private TextView zoDialpadSimLabel;
+  @Nullable private TextView zoDialpadSimCarrier;
+  @Nullable private View zoDialpadCallBtn;
+  private final java.util.List<PhoneAccount> zoSimAccounts = new java.util.ArrayList<>();
+  private int zoSimIndex = 0;
 
   private DialerExecutor<String> initPhoneNumberFormattingTextWatcherExecutor;
   private boolean isDialpadSlideUp;
@@ -352,6 +363,7 @@ public class DialpadFragment extends Fragment
       dialpadQueryListener.onDialpadQueryChanged(digits.getText().toString());
     }
 
+    refreshZeroOneT9Bar();
     updateDeleteButtonEnabledState();
   }
 
@@ -434,16 +446,47 @@ public class DialpadFragment extends Fragment
         .findViewById(R.id.spacer)
         .setOnTouchListener(
             (v, event) -> {
-              if (isDigitsEmpty()) {
-                if (getActivity() != null) {
-                  LogUtil.i("DialpadFragment.onCreateView", "dialpad spacer touched");
-                  return FragmentUtils.getParentUnsafe(this, HostInterface.class)
-                      .onDialpadSpacerTouchWithEmptyQuery();
-                }
-                return true;
+              if (event.getAction() == MotionEvent.ACTION_UP && getActivity() != null) {
+                LogUtil.i("DialpadFragment.onCreateView", "dialpad backdrop touched");
+                return FragmentUtils.getParentUnsafe(this, HostInterface.class)
+                    .onDialpadSpacerTouchWithEmptyQuery();
               }
-              return false;
+              return true;
             });
+
+    View handle = fragmentView.findViewById(R.id.zo_dialpad_handle);
+    if (handle != null) {
+      handle.setOnClickListener(
+          v -> {
+            if (getActivity() != null) {
+              FragmentUtils.getParentUnsafe(this, HostInterface.class)
+                  .onDialpadSpacerTouchWithEmptyQuery();
+            }
+          });
+    }
+
+    zoDialpadT9Container = fragmentView.findViewById(R.id.zo_dialpad_t9_container);
+    zoDialpadSimBtn = fragmentView.findViewById(R.id.zo_dialpad_sim_btn);
+    zoDialpadSimLabel = fragmentView.findViewById(R.id.zo_dialpad_sim_label);
+    zoDialpadSimCarrier = fragmentView.findViewById(R.id.zo_dialpad_sim_carrier);
+    zoDialpadCallBtn = fragmentView.findViewById(R.id.zo_dialpad_call_btn);
+
+    if (zoDialpadCallBtn != null) {
+      zoDialpadCallBtn.setOnClickListener(
+          v -> {
+            ZeroOneStyleEngine.animateSpringBounce(v);
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            handleDialButtonPressed();
+          });
+    }
+    if (zoDialpadSimBtn != null) {
+      zoDialpadSimBtn.setOnClickListener(
+          v -> {
+            ZeroOneStyleEngine.animateSpringBounce(v);
+            cycleZeroOneSimAccount();
+          });
+    }
+    refreshZeroOneSimAccounts();
 
     digits.setCursorVisible(false);
 
@@ -486,8 +529,97 @@ public class DialpadFragment extends Fragment
       return;
     }
     digits.setContentDescription(null);
+    digitsHint.setText(R.string.zo_dialpad_empty_hint);
+    digitsHint.setTextColor(ZeroOneStyleEngine.getTextSecondary(getContext()));
+    digitsHint.setVisibility(View.VISIBLE);
+  }
 
-    digitsHint.setVisibility(View.GONE);
+  private void refreshZeroOneSimAccounts() {
+    Context ctx = getContext();
+    if (ctx == null) {
+      return;
+    }
+    zoSimAccounts.clear();
+    List<PhoneAccount> accounts = CallUtil.getCallCapablePhoneAccounts(ctx, PhoneAccount.SCHEME_TEL);
+    if (accounts != null) {
+      zoSimAccounts.addAll(accounts);
+    }
+    if (zoSimAccounts.isEmpty()) {
+      selectedAccount = null;
+      if (zoDialpadSimLabel != null) {
+        zoDialpadSimLabel.setText(ctx.getString(R.string.zo_dialpad_sim_label, 1));
+      }
+      if (zoDialpadSimCarrier != null) {
+        zoDialpadSimCarrier.setText("5G");
+      }
+      return;
+    }
+    PhoneAccountHandle def =
+        TelecomUtil.getDefaultOutgoingPhoneAccount(ctx, PhoneAccount.SCHEME_TEL);
+    zoSimIndex = 0;
+    if (selectedAccount != null) {
+      for (int i = 0; i < zoSimAccounts.size(); i++) {
+        if (selectedAccount.equals(zoSimAccounts.get(i).getAccountHandle())) {
+          zoSimIndex = i;
+          break;
+        }
+      }
+    } else if (def != null) {
+      for (int i = 0; i < zoSimAccounts.size(); i++) {
+        if (def.equals(zoSimAccounts.get(i).getAccountHandle())) {
+          zoSimIndex = i;
+          break;
+        }
+      }
+    }
+    applyZeroOneSimUi();
+  }
+
+  private void cycleZeroOneSimAccount() {
+    if (zoSimAccounts.size() <= 1) {
+      return;
+    }
+    zoSimIndex = (zoSimIndex + 1) % zoSimAccounts.size();
+    selectedAccount = zoSimAccounts.get(zoSimIndex).getAccountHandle();
+    applyZeroOneSimUi();
+  }
+
+  private void applyZeroOneSimUi() {
+    Context ctx = getContext();
+    if (ctx == null || zoSimAccounts.isEmpty()) {
+      return;
+    }
+    int idx = Math.max(0, Math.min(zoSimIndex, zoSimAccounts.size() - 1));
+    PhoneAccount acc = zoSimAccounts.get(idx);
+    if (zoDialpadSimLabel != null) {
+      zoDialpadSimLabel.setText(ctx.getString(R.string.zo_dialpad_sim_label, idx + 1));
+    }
+    if (zoDialpadSimCarrier != null) {
+      CharSequence lbl = acc.getLabel();
+      String text = TextUtils.isEmpty(lbl) ? "SIM" : lbl.toString().trim();
+      if (text.length() > 9) {
+        text = text.substring(0, 9);
+      }
+      zoDialpadSimCarrier.setText(text);
+    }
+  }
+
+  private void refreshZeroOneT9Bar() {
+    Context ctx = getContext();
+    if (ctx == null || zoDialpadT9Container == null || digits == null) {
+      return;
+    }
+    ZeroOneDialpadT9Helper.updateBar(
+        ctx,
+        zoDialpadT9Container,
+        digits.getText().toString(),
+        number -> {
+          CallIntentBuilder builder =
+              new CallIntentBuilder(number, CallInitiationType.Type.DIALPAD)
+                  .setPhoneAccountHandle(selectedAccount);
+          PreCall.start(ctx, builder);
+          hideAndClearDialpad();
+        });
   }
 
   /**
@@ -803,9 +935,23 @@ public class DialpadFragment extends Fragment
     overflowPopupMenu = buildOptionsMenu(overflowMenuButton);
     overflowMenuButton.setOnTouchListener(overflowPopupMenu.getDragToOpenListener());
     overflowMenuButton.setOnClickListener(this);
-    overflowMenuButton.setVisibility(isDigitsEmpty() ? View.INVISIBLE : View.VISIBLE);
+    overflowMenuButton.setVisibility(View.GONE);
 
     updateDialpadHint();
+    refreshZeroOneSimAccounts();
+    refreshZeroOneT9Bar();
+    if (getContext() != null) {
+      ZeroOneVipSpeedDialHelper.loadAsync(
+          getContext(),
+          entries -> {
+            if (dialpadView != null && isAdded()) {
+              dialpadView.refreshSpeedDialLabels();
+              if (isDigitsEmpty()) {
+                refreshZeroOneT9Bar();
+              }
+            }
+          });
+    }
 
     if (firstLaunch) {
       // The onHiddenChanged callback does not get called the first time the fragment is
@@ -1528,19 +1674,8 @@ public class DialpadFragment extends Fragment
    */
   private void updateMenuOverflowButton(boolean transitionIn) {
     overflowMenuButton = dialpadView.getOverflowMenuButton();
-    if (transitionIn) {
-      AnimUtils.fadeIn(overflowMenuButton, AnimUtils.DEFAULT_DURATION);
-    } else {
-      AnimUtils.fadeOut(
-          overflowMenuButton,
-          AnimUtils.DEFAULT_DURATION,
-          new AnimationCallback() {
-            @Override
-            public void onAnimationEnd() {
-              // AnimUtils will set the visibility to GONE and cause the layout to move around.
-              overflowMenuButton.setVisibility(View.INVISIBLE);
-            }
-          });
+    if (overflowMenuButton != null) {
+      overflowMenuButton.setVisibility(View.GONE);
     }
   }
 
@@ -1616,6 +1751,11 @@ public class DialpadFragment extends Fragment
     if (!hidden && !isDialpadChooserVisible()) {
       if (animate) {
         dialpadView.animateShow();
+      }
+      refreshZeroOneSimAccounts();
+      refreshZeroOneT9Bar();
+      if (dialpadView != null) {
+        dialpadView.refreshSpeedDialLabels();
       }
       FragmentUtils.getParentUnsafe(this, DialpadListener.class).onDialpadShown();
       digits.requestFocus();

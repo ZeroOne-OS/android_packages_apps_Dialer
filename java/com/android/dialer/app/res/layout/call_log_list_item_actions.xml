@@ -31,91 +31,301 @@
     android:paddingBottom="5dp"/>
 
   <View
+    android:id="@+id/zo_drawer_divider"
     android:layout_width="match_parent"
     android:layout_height="1dp"
-    android:layout_marginStart="14dp"
-    android:layout_marginEnd="14dp"
+    android:layout_marginStart="13dp"
+    android:layout_marginEnd="13dp"
     android:background="@color/dialer_divider_line_color"/>
 
-  <!-- ZeroOne Quick Action Pills (WhatsApp, Telegram, Call Note, Copy) -->
+  <!-- ZeroOne Phone 2.0 Inline Recording Waveform Player -->
+  <LinearLayout
+    android:id="@+id/zo_inline_rec_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="13dp"
+    android:layout_marginEnd="13dp"
+    android:layout_marginTop="10dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:visibility="gone">
+
+    <ImageButton
+      android:id="@+id/zo_inline_rec_play"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:contentDescription="@string/zo_play"
+      android:padding="7dp"
+      android:scaleType="centerInside"
+      android:src="@drawable/quantum_ic_play_arrow_vd_theme_24"/>
+
+    <com.android.dialer.zeroone.ZeroOneWaveformView
+      android:id="@+id/zo_inline_rec_waveform"
+      android:layout_width="0dp"
+      android:layout_height="24dp"
+      android:layout_weight="1"
+      android:layout_marginStart="10dp"
+      android:layout_marginEnd="10dp"/>
+
+    <TextView
+      android:id="@+id/zo_inline_rec_time"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:fontFamily="monospace"
+      android:textSize="11sp"
+      android:textStyle="bold"/>
+  </LinearLayout>
+
+  <!-- Inline Expanded Note Line -->
+  <LinearLayout
+    android:id="@+id/zo_drawer_note_line"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="13dp"
+    android:layout_marginEnd="13dp"
+    android:layout_marginTop="9dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:visibility="gone">
+
+    <ImageView
+      android:id="@+id/zo_drawer_note_icon"
+      android:layout_width="15dp"
+      android:layout_height="15dp"
+      android:layout_marginEnd="6dp"
+      android:importantForAccessibility="no"
+      android:src="@drawable/ic_zo_note"/>
+
+    <TextView
+      android:id="@+id/zo_drawer_note_text"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:maxLines="2"
+      android:textSize="12sp"/>
+  </LinearLayout>
+
+  <!-- 4 Sculpted 2-Row Icon+Label Action Tiles (WhatsApp | Telegram | Note | Block) -->
   <LinearLayout
     android:id="@+id/zo_quick_actions_row"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp"
+    android:paddingStart="13dp"
+    android:paddingEnd="13dp"
     android:paddingTop="10dp"
-    android:paddingBottom="6dp">
+    android:paddingBottom="8dp">
 
-    <TextView
+    <LinearLayout
       android:id="@+id/zo_action_whatsapp"
       android:layout_width="0dp"
-      android:layout_height="36dp"
+      android:layout_height="56dp"
       android:layout_weight="1"
       android:layout_marginEnd="6dp"
       android:clickable="true"
       android:focusable="true"
-      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
       android:gravity="center"
-      android:maxLines="1"
-      android:ellipsize="end"
-      android:text="@string/zo_quick_wa"
-      android:textSize="12sp"
-      android:textStyle="bold"/>
+      android:orientation="vertical"
+      android:padding="4dp">
 
-    <TextView
+      <ImageView
+        android:id="@+id/zo_action_whatsapp_icon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_zo_whatsapp"/>
+
+      <TextView
+        android:id="@+id/zo_action_whatsapp_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+        android:maxLines="1"
+        android:text="@string/zo_quick_wa"
+        android:textSize="10.5sp"
+        android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
       android:id="@+id/zo_action_telegram"
       android:layout_width="0dp"
-      android:layout_height="36dp"
+      android:layout_height="56dp"
       android:layout_weight="1"
       android:layout_marginEnd="6dp"
       android:clickable="true"
       android:focusable="true"
-      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:padding="4dp">
+
+      <ImageView
+        android:id="@+id/zo_action_telegram_icon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_zo_telegram"/>
+
+      <TextView
+        android:id="@+id/zo_action_telegram_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+        android:maxLines="1"
+        android:text="@string/zo_quick_tg"
+        android:textSize="10.5sp"
+        android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/zo_action_note"
+      android:layout_width="0dp"
+      android:layout_height="56dp"
+      android:layout_weight="1"
+      android:layout_marginEnd="6dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:padding="4dp">
+
+      <ImageView
+        android:id="@+id/zo_action_note_icon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_zo_note"/>
+
+      <TextView
+        android:id="@+id/zo_action_note_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+        android:maxLines="1"
+        android:text="@string/zo_quick_note"
+        android:textSize="10.5sp"
+        android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/zo_action_block"
+      android:layout_width="0dp"
+      android:layout_height="56dp"
+      android:layout_weight="1"
+      android:clickable="true"
+      android:focusable="true"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:padding="4dp">
+
+      <ImageView
+        android:id="@+id/zo_action_block_icon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_zo_shield"/>
+
+      <TextView
+        android:id="@+id/zo_action_block_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+        android:maxLines="1"
+        android:text="@string/zo_quick_block"
+        android:textSize="10.5sp"
+        android:textStyle="bold"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <!-- Compact Secondary Utility Strip (SMS · Details · Copy · Add Contact) -->
+  <LinearLayout
+    android:id="@+id/zo_secondary_links_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="13dp"
+    android:paddingEnd="13dp"
+    android:paddingBottom="11dp">
+
+    <TextView
+      android:id="@+id/zo_link_sms"
+      android:layout_width="0dp"
+      android:layout_height="30dp"
+      android:layout_weight="1"
+      android:layout_marginEnd="6dp"
+      android:clickable="true"
+      android:focusable="true"
       android:gravity="center"
       android:maxLines="1"
-      android:ellipsize="end"
-      android:text="@string/zo_quick_tg"
-      android:textSize="12sp"
+      android:text="@string/zo_quick_sms"
+      android:textSize="11sp"
       android:textStyle="bold"/>
 
     <TextView
-      android:id="@+id/zo_action_note"
+      android:id="@+id/zo_link_details"
       android:layout_width="0dp"
-      android:layout_height="36dp"
+      android:layout_height="30dp"
       android:layout_weight="1"
       android:layout_marginEnd="6dp"
       android:clickable="true"
       android:focusable="true"
-      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
       android:gravity="center"
       android:maxLines="1"
-      android:ellipsize="end"
-      android:text="@string/zo_quick_note"
-      android:textSize="12sp"
+      android:text="@string/zo_quick_details"
+      android:textSize="11sp"
       android:textStyle="bold"/>
 
     <TextView
       android:id="@+id/zo_action_copy"
       android:layout_width="0dp"
-      android:layout_height="36dp"
+      android:layout_height="30dp"
       android:layout_weight="1"
       android:clickable="true"
       android:focusable="true"
-      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:maxLines="1"
+      android:text="@string/zo_copy"
+      android:textSize="11sp"
+      android:textStyle="bold"/>
+
+    <TextView
+      android:id="@+id/zo_link_add_contact"
+      android:layout_width="0dp"
+      android:layout_height="30dp"
+      android:layout_weight="1.2"
+      android:layout_marginStart="6dp"
+      android:clickable="true"
+      android:focusable="true"
       android:gravity="center"
       android:maxLines="1"
       android:ellipsize="end"
-      android:text="@string/zo_copy"
-      android:textSize="12sp"
-      android:textStyle="bold"/>
+      android:text="@string/zo_quick_save_contact"
+      android:textSize="11sp"
+      android:textStyle="bold"
+      android:visibility="gone"/>
   </LinearLayout>
 
+  <!-- Legacy AOSP action views preserved hidden for full ViewHolder/Helper compatibility -->
   <LinearLayout
     android:id="@+id/call_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -140,7 +350,8 @@
 
   <LinearLayout
     android:id="@+id/video_call_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -154,7 +365,8 @@
 
   <LinearLayout
     android:id="@+id/create_new_contact_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -168,7 +380,8 @@
 
   <LinearLayout
     android:id="@+id/add_to_existing_contact_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -182,7 +395,8 @@
 
   <LinearLayout
     android:id="@+id/send_message_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -196,7 +410,8 @@
 
   <LinearLayout
     android:id="@+id/call_with_note_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
@@ -266,7 +481,8 @@
 
   <LinearLayout
     android:id="@+id/details_action"
-    style="@style/CallLogActionStyle">
+    style="@style/CallLogActionStyle"
+    android:visibility="gone">
 
     <ImageView
       style="@style/CallLogActionIconStyle"

@@ -106,22 +106,52 @@
   <string name="zo_amoled_dark_title">Hitam pekat AMOLED</string>
   <string name="zo_amoled_dark_summary">Gunakan latar belakang hitam murni saat mode gelap</string>
 
-  <string name="zo_style_pill_expressive">✦ M3</string>
+  <string name="zo_style_pill_expressive">✦ Expressive</string>
   <string name="zo_style_pill_soft_depth">◈ Soft</string>
   <string name="zo_style_switched_expressive">Beralih ke Material 3 Expressive</string>
   <string name="zo_style_switched_soft_depth">Beralih ke Soft Depth UI</string>
   <string name="zo_header_phone">Telepon</string>
+  <string name="zo_shield_pill">Perisai</string>
+  <string name="zo_shield_pill_desc">Perisai anti-spam &amp; studio panggilan ZeroOne</string>
   <string name="zo_vault_pill_desc">Rekaman panggilan &amp; brankas ZeroOne</string>
+  <string name="zo_search_hint">Cari panggilan, catatan, nomor…</string>
+
+  <string name="zo_tab_recents">Terbaru</string>
+  <string name="zo_tab_vault">Brankas</string>
+
+  <string name="zo_vip_section_title">Panggil Cepat VIP</string>
+  <string name="zo_vip_tap_to_call">Ketuk untuk panggil</string>
+  <string name="zo_vip_add_label">Tambah VIP</string>
+  <string name="zo_vip_slot_picker_title">Atur Panggil Cepat VIP (2–9)</string>
+  <string name="zo_vip_speed_label">Cepat %1$d</string>
 
   <string name="zo_filter_all">Semua</string>
   <string name="zo_filter_missed">Tak terjawab</string>
   <string name="zo_filter_incoming">Masuk</string>
   <string name="zo_filter_outgoing">Keluar</string>
-  <string name="zo_filter_recordings">Rekaman</string>
+  <string name="zo_filter_recordings">Terekam</string>
+  <string name="zo_filter_blocked">Diblokir</string>
+  <string name="zo_filter_notes">Catatan</string>
+
+  <string name="zo_day_count_one">1 panggilan</string>
+  <string name="zo_day_count_many">%1$d panggilan</string>
+  <string name="zo_badge_rec">REC</string>
+  <string name="zo_badge_vip">VIP</string>
+  <string name="zo_badge_spam">SPAM</string>
+  <string name="zo_note_prefix">Catatan: %1$s</string>
 
   <string name="zo_quick_wa">WhatsApp</string>
   <string name="zo_quick_tg">Telegram</string>
   <string name="zo_quick_note">Catatan</string>
+  <string name="zo_quick_block">Blokir</string>
+  <string name="zo_quick_unblock">Izinkan</string>
+  <string name="zo_quick_sms">SMS</string>
+  <string name="zo_quick_details">Detail</string>
+  <string name="zo_quick_save_contact">Simpan Kontak</string>
+  <string name="zo_dialpad_empty_hint">Ketuk angka atau tahan 2–9 untuk Panggil Cepat</string>
+  <string name="zo_dialpad_call_btn">Panggil</string>
+  <string name="zo_dialpad_new_contact">Kontak baru (%1$s)</string>
+  <string name="zo_dialpad_sim_label">SIM %1$d</string>
   <string name="zo_vault_hero_title">Brankas Panggilan</string>
   <string name="zo_vault_hero_subtitle">%1$d rekaman · Rekam otomatis: %2$s</string>
   <string name="zo_vault_open_studio">Studio</string>

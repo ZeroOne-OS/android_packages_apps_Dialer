@@ -42,6 +42,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -80,6 +81,7 @@ import com.android.dialer.widget.EmptyContentView;
 import com.android.dialer.widget.EmptyContentView.OnEmptyViewActionButtonClickedListener;
 import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
 
 import java.util.Arrays;
 
@@ -166,11 +168,16 @@ public class CallLogFragment extends Fragment
       };
   protected CallLogModalAlertManager modalAlertManager;
   private ViewGroup modalAlertView;
+  @Nullable private View zoVipSection;
+  @Nullable private TextView zoVipSectionLabel;
+  @Nullable private TextView zoVipTapLabel;
+  @Nullable private LinearLayout zoVipStripContainer;
   @Nullable private View zoFilterChipsScroll;
   @Nullable private TextView zoChipAll;
   @Nullable private TextView zoChipMissed;
   @Nullable private TextView zoChipIncoming;
   @Nullable private TextView zoChipOutgoing;
+  @Nullable private TextView zoChipBlocked;
   @Nullable private TextView zoChipRecordings;
 
   private final ActivityResultLauncher<String[]> permissionLauncher = registerForActivityResult(
@@ -259,11 +266,15 @@ public class CallLogFragment extends Fragment
     getActivity().invalidateOptionsMenu();
 
     if (cursor != null && cursor.getCount() > 0) {
+      int bottomPad =
+          Math.max(
+              getResources().getDimensionPixelSize(R.dimen.floating_action_button_list_bottom_padding),
+              ZeroOneStyleEngine.dpInt(requireContext(), 108f));
       recyclerView.setPaddingRelative(
           recyclerView.getPaddingStart(),
           0,
           recyclerView.getPaddingEnd(),
-          getResources().getDimensionPixelSize(R.dimen.floating_action_button_list_bottom_padding));
+          bottomPad);
       emptyListView.setVisibility(View.GONE);
     } else {
       recyclerView.setPaddingRelative(
@@ -401,7 +412,58 @@ public class CallLogFragment extends Fragment
     selectUnselectAllIcon.setOnClickListener(this);
     selectUnselectAllViewText.setOnClickListener(this);
 
+    setupZeroOneVipStrip(view);
     setupZeroOneFilterChips(view);
+  }
+
+  private void setupZeroOneVipStrip(@NonNull View view) {
+    zoVipSection = view.findViewById(R.id.zo_vip_section);
+    zoVipSectionLabel = view.findViewById(R.id.zo_vip_section_label);
+    zoVipTapLabel = view.findViewById(R.id.zo_vip_tap_label);
+    zoVipStripContainer = view.findViewById(R.id.zo_vip_strip_container);
+    if (zoVipSection == null || zoVipStripContainer == null) {
+      return;
+    }
+    boolean showVip = !isCallLogActivity && callTypeFilter != Calls.VOICEMAIL_TYPE;
+    zoVipSection.setVisibility(showVip ? View.VISIBLE : View.GONE);
+    if (!showVip) {
+      return;
+    }
+    Context ctx = getContext();
+    if (ctx != null) {
+      if (zoVipSectionLabel != null) {
+        zoVipSectionLabel.setTextColor(ZeroOneStyleEngine.getTextSecondary(ctx));
+      }
+      if (zoVipTapLabel != null) {
+        zoVipTapLabel.setTextColor(ZeroOneStyleEngine.getPrimary(ctx));
+        zoVipTapLabel.setOnClickListener(
+            v -> {
+              Context c = getContext();
+              if (c != null) {
+                ZeroOneVipSpeedDialHelper.showSpeedDialSlotPicker(c, this::refreshZeroOneVipStrip);
+              }
+            });
+      }
+    }
+    refreshZeroOneVipStrip();
+  }
+
+  private void refreshZeroOneVipStrip() {
+    Context ctx = getContext();
+    if (ctx == null || zoVipStripContainer == null || zoVipSection == null
+        || zoVipSection.getVisibility() != View.VISIBLE) {
+      return;
+    }
+    ZeroOneVipSpeedDialHelper.loadAsync(
+        ctx,
+        entries -> {
+          Context uiCtx = getContext();
+          if (uiCtx == null || !isAdded() || zoVipStripContainer == null) {
+            return;
+          }
+          ZeroOneVipSpeedDialHelper.populateStrip(
+              uiCtx, zoVipStripContainer, entries, this::refreshZeroOneVipStrip);
+        });
   }
 
   private void setupZeroOneFilterChips(@NonNull View view) {
@@ -417,12 +479,14 @@ public class CallLogFragment extends Fragment
 
     zoChipAll = view.findViewById(R.id.zo_chip_all);
     zoChipMissed = view.findViewById(R.id.zo_chip_missed);
+    zoChipRecordings = view.findViewById(R.id.zo_chip_recordings);
+    zoChipBlocked = view.findViewById(R.id.zo_chip_blocked);
     zoChipIncoming = view.findViewById(R.id.zo_chip_incoming);
     zoChipOutgoing = view.findViewById(R.id.zo_chip_outgoing);
-    zoChipRecordings = view.findViewById(R.id.zo_chip_recordings);
 
     bindFilterChip(zoChipAll, CallLogQueryHandler.CALL_TYPE_ALL);
     bindFilterChip(zoChipMissed, Calls.MISSED_TYPE);
+    bindFilterChip(zoChipBlocked, Calls.BLOCKED_TYPE);
     bindFilterChip(zoChipIncoming, Calls.INCOMING_TYPE);
     bindFilterChip(zoChipOutgoing, Calls.OUTGOING_TYPE);
 
@@ -461,24 +525,36 @@ public class CallLogFragment extends Fragment
     if (ctx == null || zoFilterChipsScroll == null || zoFilterChipsScroll.getVisibility() != View.VISIBLE) {
       return;
     }
-    styleFilterChip(ctx, zoChipAll, callTypeFilter == CallLogQueryHandler.CALL_TYPE_ALL);
-    styleFilterChip(ctx, zoChipMissed, callTypeFilter == Calls.MISSED_TYPE);
-    styleFilterChip(ctx, zoChipIncoming, callTypeFilter == Calls.INCOMING_TYPE);
-    styleFilterChip(ctx, zoChipOutgoing, callTypeFilter == Calls.OUTGOING_TYPE);
-    styleFilterChip(ctx, zoChipRecordings, false);
+    styleFilterChip(ctx, zoChipAll, callTypeFilter == CallLogQueryHandler.CALL_TYPE_ALL, 0);
+    styleFilterChip(ctx, zoChipMissed, callTypeFilter == Calls.MISSED_TYPE, 0);
+    styleFilterChip(ctx, zoChipRecordings, false, R.drawable.quantum_ic_mic_vd_theme_24);
+    styleFilterChip(ctx, zoChipBlocked, callTypeFilter == Calls.BLOCKED_TYPE, R.drawable.ic_zo_shield);
+    styleFilterChip(ctx, zoChipIncoming, callTypeFilter == Calls.INCOMING_TYPE, 0);
+    styleFilterChip(ctx, zoChipOutgoing, callTypeFilter == Calls.OUTGOING_TYPE, 0);
   }
 
   private static void styleFilterChip(
-      @NonNull Context ctx, @Nullable TextView chip, boolean active) {
+      @NonNull Context ctx, @Nullable TextView chip, boolean active, int iconRes) {
     if (chip == null) {
       return;
     }
-    chip.setBackground(ZeroOneStyleEngine.createChipBackground(ctx, active));
-    chip.setTextColor(
+    int textColor =
         active
             ? ZeroOneStyleEngine.getOnPrimaryContainer(ctx)
-            : ZeroOneStyleEngine.getTextSecondary(ctx));
+            : ZeroOneStyleEngine.getTextSecondary(ctx);
+    chip.setBackground(ZeroOneStyleEngine.createChipBackground(ctx, active));
+    chip.setTextColor(textColor);
     chip.setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 2.5f : 0f));
+    if (iconRes != 0) {
+      Drawable icon = AppCompatResources.getDrawable(ctx, iconRes);
+      if (icon != null) {
+        icon = icon.mutate();
+        int sz = ZeroOneStyleEngine.dpInt(ctx, 14f);
+        icon.setBounds(0, 0, sz, sz);
+        icon.setTint(textColor);
+        chip.setCompoundDrawablesRelative(icon, null, null, null);
+      }
+    }
   }
 
   protected void setupData() {
@@ -574,6 +650,7 @@ public class CallLogFragment extends Fragment
     this.hasReadCallLogPermission = hasReadCallLogPermission;
 
     refreshData();
+    refreshZeroOneVipStrip();
     adapter.onResume();
 
     rescheduleDisplayUpdate();
@@ -674,11 +751,12 @@ public class CallLogFragment extends Fragment
         messageId = R.string.call_log_voicemail_empty;
         break;
       case CallLogQueryHandler.CALL_TYPE_ALL:
+      case Calls.BLOCKED_TYPE:
+      case Calls.INCOMING_TYPE:
+      case Calls.OUTGOING_TYPE:
+      default:
         messageId = R.string.call_log_all_empty;
         break;
-      default:
-        throw new IllegalArgumentException(
-            "Unexpected filter type in CallLogFragment: " + filterType);
     }
     emptyListView.setDescription(messageId);
     if (isCallLogActivity) {

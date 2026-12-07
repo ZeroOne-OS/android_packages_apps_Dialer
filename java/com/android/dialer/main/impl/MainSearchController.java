@@ -19,6 +19,9 @@ package com.android.dialer.main.impl;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.text.TextUtils;
@@ -153,6 +156,15 @@ public class MainSearchController implements SearchBarListener {
     showDialpad(animate, false);
   }
 
+  private void applyBackdropBlur(boolean blur) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      RenderEffect effect =
+          blur ? RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP) : null;
+      toolbar.setRenderEffect(effect);
+      fragmentContainer.setRenderEffect(effect);
+    }
+  }
+
   private void showDialpad(boolean animate, boolean fromNewIntent) {
     if (isDialpadVisible()) {
       LogUtil.e("MainSearchController.showDialpad", "Dialpad is already visible.");
@@ -160,28 +172,18 @@ public class MainSearchController implements SearchBarListener {
     }
 
     fab.hide();
-    toolbar.slideUp(animate, fragmentContainer);
-    toolbar.expand(animate, Optional.empty(), /* requestFocus */ false);
+    hideBottomNav();
+    applyBackdropBlur(true);
 
     activity.setTitle(R.string.dialpad_activity_title);
 
     FragmentTransaction transaction = activity.getSupportFragmentManager().beginTransaction();
 
-    // Show Search
-    if (searchFragment == null) {
-      searchFragment = NewSearchFragment.newInstance();
-      transaction.add(R.id.search_fragment_container, searchFragment, SEARCH_FRAGMENT_TAG);
-      transaction.setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE);
-    } else if (!isSearchVisible()) {
-      transaction.show(searchFragment);
-    }
-
-    // Show Dialpad
+    // Show Dialpad directly over blurred Recents (ZeroOne Phone 2.0 floating T9 sheet)
     if (dialpadFragment == null) {
       dialpadFragment = new DialpadFragment();
       dialpadFragment.setStartedFromNewIntent(fromNewIntent);
       transaction.add(R.id.dialpad_fragment_container, dialpadFragment, DIALPAD_FRAGMENT_TAG);
-      searchFragment.setQuery("", CallInitiationType.Type.DIALPAD);
     } else {
       dialpadFragment.setStartedFromNewIntent(fromNewIntent);
       transaction.show(dialpadFragment);
@@ -222,9 +224,14 @@ public class MainSearchController implements SearchBarListener {
       return;
     }
 
+    applyBackdropBlur(false);
     fab.show();
-    toolbar.slideDown(animate, fragmentContainer);
-    toolbar.transferQueryFromDialpad(dialpadFragment.getQuery());
+    if (!isSearchVisible()) {
+      showBottomNav();
+    } else {
+      toolbar.slideDown(animate, fragmentContainer);
+      toolbar.transferQueryFromDialpad(dialpadFragment.getQuery());
+    }
     activity.setTitle(R.string.main_activity_label);
 
     dialpadFragment.setAnimate(animate);
@@ -278,10 +285,15 @@ public class MainSearchController implements SearchBarListener {
   public void onSearchListTouch() {
     LogUtil.enterBlock("MainSearchController.onSearchListTouched");
     if (isDialpadVisible()) {
-      if (TextUtils.isEmpty(dialpadFragment.getQuery())) {
-        closeSearch(true);
+      if (isSearchVisible()) {
+        if (TextUtils.isEmpty(dialpadFragment.getQuery())) {
+          closeSearch(true);
+        } else {
+          hideDialpad(/* animate=*/ true);
+        }
       } else {
         hideDialpad(/* animate=*/ true);
+        notifyListenersOnSearchClose();
       }
     } else if (isSearchVisible()) {
       if (TextUtils.isEmpty(toolbar.getQuery())) {
@@ -298,9 +310,12 @@ public class MainSearchController implements SearchBarListener {
    * @return true if #onBackPressed() handled to action.
    */
   public boolean onBackPressed() {
-    if (isDialpadVisible() && !TextUtils.isEmpty(dialpadFragment.getQuery())) {
-      LogUtil.i("MainSearchController.onBackPressed", "Dialpad visible with query");
+    if (isDialpadVisible()) {
+      LogUtil.i("MainSearchController.onBackPressed", "Dialpad visible");
       hideDialpad(/* animate=*/ true);
+      if (!isSearchVisible()) {
+        notifyListenersOnSearchClose();
+      }
       return true;
     } else if (isSearchVisible()) {
       LogUtil.i("MainSearchController.onBackPressed", "Search is visible");
@@ -314,18 +329,15 @@ public class MainSearchController implements SearchBarListener {
   /** Calls {@link #hideDialpad(boolean)}, removes the search fragment and clears the dialpad. */
   private void closeSearch(boolean animate) {
     LogUtil.enterBlock("MainSearchController.closeSearch");
-    if (searchFragment == null) {
-      LogUtil.e("MainSearchController.closeSearch", "Search fragment is null.");
-      return;
-    }
-
-    if (!searchFragment.isAdded()) {
-      LogUtil.e("MainSearchController.closeSearch", "Search fragment isn't added.");
-      return;
-    }
-
-    if (searchFragment.isHidden()) {
-      LogUtil.e("MainSearchController.closeSearch", "Search fragment is already hidden.");
+    applyBackdropBlur(false);
+    if (searchFragment == null || !searchFragment.isAdded() || searchFragment.isHidden()) {
+      if (isDialpadVisible()) {
+        hideDialpad(animate);
+        if (dialpadFragment != null) {
+          dialpadFragment.clearDialpad();
+        }
+        notifyListenersOnSearchClose();
+      }
       return;
     }
 
@@ -371,9 +383,9 @@ public class MainSearchController implements SearchBarListener {
     return searchFragment != null && searchFragment.isAdded() && !searchFragment.isHidden();
   }
 
-  /** Returns true if the search UI is visible. */
+  /** Returns true if the search or floating dialpad UI is visible. */
   public boolean isInSearch() {
-    return isSearchVisible();
+    return isSearchVisible() || isDialpadVisible();
   }
 
   /** Closes the keyboard if necessary. */

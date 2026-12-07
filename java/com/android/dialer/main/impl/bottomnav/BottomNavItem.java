@@ -92,7 +92,7 @@ final class BottomNavItem extends LinearLayout {
             : ZeroOneStyleEngine.getTextSecondary(ctx);
     int labelColor =
         selected
-            ? ZeroOneStyleEngine.getTextPrimary(ctx)
+            ? ZeroOneStyleEngine.getOnPrimaryContainer(ctx)
             : ZeroOneStyleEngine.getTextSecondary(ctx);
     image.setImageResource(selected ? drawableResSelected : drawableRes);
     image.setImageTintList(ColorStateList.valueOf(iconColor));

@@ -140,22 +140,52 @@
   <string name="zo_amoled_dark_title">AMOLED pure black</string>
   <string name="zo_amoled_dark_summary">Use true black background in dark mode</string>
 
-  <string name="zo_style_pill_expressive">✦ M3</string>
+  <string name="zo_style_pill_expressive">✦ Expressive</string>
   <string name="zo_style_pill_soft_depth">◈ Soft</string>
   <string name="zo_style_switched_expressive">Switched to Material 3 Expressive</string>
   <string name="zo_style_switched_soft_depth">Switched to Soft Depth UI</string>
   <string name="zo_header_phone">Phone</string>
+  <string name="zo_shield_pill">Shield</string>
+  <string name="zo_shield_pill_desc">Anti-spam shield &amp; ZeroOne call studio</string>
   <string name="zo_vault_pill_desc">Call recordings &amp; ZeroOne vault</string>
+  <string name="zo_search_hint">Search calls, notes, numbers…</string>
+
+  <string name="zo_tab_recents">Recents</string>
+  <string name="zo_tab_vault">Vault</string>
+
+  <string name="zo_vip_section_title">VIP Speed Dial</string>
+  <string name="zo_vip_tap_to_call">Tap to call</string>
+  <string name="zo_vip_add_label">Add VIP</string>
+  <string name="zo_vip_slot_picker_title">Assign VIP Speed Dial (2–9)</string>
+  <string name="zo_vip_speed_label">Speed %1$d</string>
 
   <string name="zo_filter_all">All</string>
   <string name="zo_filter_missed">Missed</string>
   <string name="zo_filter_incoming">Incoming</string>
   <string name="zo_filter_outgoing">Outgoing</string>
-  <string name="zo_filter_recordings">Recordings</string>
+  <string name="zo_filter_recordings">Recorded</string>
+  <string name="zo_filter_blocked">Blocked</string>
+  <string name="zo_filter_notes">Notes</string>
+
+  <string name="zo_day_count_one">1 call</string>
+  <string name="zo_day_count_many">%1$d calls</string>
+  <string name="zo_badge_rec">REC</string>
+  <string name="zo_badge_vip">VIP</string>
+  <string name="zo_badge_spam">SPAM</string>
+  <string name="zo_note_prefix">Note: %1$s</string>
 
   <string name="zo_quick_wa">WhatsApp</string>
   <string name="zo_quick_tg">Telegram</string>
   <string name="zo_quick_note">Note</string>
+  <string name="zo_quick_block">Block</string>
+  <string name="zo_quick_unblock">Allow</string>
+  <string name="zo_quick_sms">SMS</string>
+  <string name="zo_quick_details">Details</string>
+  <string name="zo_quick_save_contact">Add Contact</string>
+  <string name="zo_dialpad_empty_hint">Tap digits or hold 2–9 for Speed Dial</string>
+  <string name="zo_dialpad_call_btn">Call</string>
+  <string name="zo_dialpad_new_contact">New contact (%1$s)</string>
+  <string name="zo_dialpad_sim_label">SIM %1$d</string>
   <string name="zo_vault_hero_title">Call Vault</string>
   <string name="zo_vault_hero_subtitle">%1$d recordings · Auto-record: %2$s</string>
   <string name="zo_vault_open_studio">Studio</string>

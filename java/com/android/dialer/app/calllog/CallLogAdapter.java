@@ -77,6 +77,7 @@ import com.android.dialer.phonenumbercache.ContactInfoHelper;
 import com.android.dialer.phonenumberutil.PhoneNumberHelper;
 import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.PermissionsUtil;
+import com.android.dialer.zeroone.ZeroOneInlineAudioPlayer;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -552,10 +553,12 @@ public class CallLogAdapter extends GroupingListAdapter
     if (PermissionsUtil.hasPermission(activity, android.Manifest.permission.READ_CONTACTS)) {
       contactInfoCache.start();
     }
+    ZeroOneInlineAudioPlayer.warmCacheAsync(activity, this::notifyDataSetChanged);
     notifyDataSetChanged();
   }
 
   public void onPause() {
+    ZeroOneInlineAudioPlayer.stop();
     pauseCache();
     for (Uri uri : hiddenItemUris) {
       CallLogAsyncTaskUtil.deleteVoicemail(activity, uri, null);
@@ -563,6 +566,7 @@ public class CallLogAdapter extends GroupingListAdapter
   }
 
   public void onStop() {
+    ZeroOneInlineAudioPlayer.stop();
   }
 
   public CallLogAlertManager getAlertManager() {
@@ -819,6 +823,8 @@ public class CallLogAdapter extends GroupingListAdapter
     }
 
     views.rowId = cursor.getLong(CallLogQuery.ID);
+    views.zoCallDateMs = details.date;
+    views.zoCallDurationSec = details.duration;
     // Stash away the Ids of the calls so that we can support deleting a row in the call log.
     views.callIds = getCallIds(cursor, count);
     details.previousGroup = getPreviousDayGroup(cursor);
@@ -991,8 +997,8 @@ public class CallLogAdapter extends GroupingListAdapter
       views.quickContactView.setVisibility(View.VISIBLE);
     }
     callLogListItemHelper.setPhoneCallDetails(views, details);
-    views.bindZeroOneCallNote();
     boolean isExpanded = currentlyExpandedRowId == views.rowId;
+    views.bindZeroOneCallMetadata(isExpanded);
     boolean isFirstInGroup = views.dayGroupHeaderVisibility == View.VISIBLE;
     int pos = views.getAdapterPosition();
     boolean isLastInGroup = pos == RecyclerView.NO_POSITION || pos == getItemCount() - 1;
@@ -1007,8 +1013,8 @@ public class CallLogAdapter extends GroupingListAdapter
         isLastInGroup = true;
       }
     }
-    float topRadius = (isExpanded || isFirstInGroup) ? 24f : 10f;
-    float bottomRadius = (isExpanded || isLastInGroup) ? 24f : 10f;
+    float topRadius = (isExpanded || isFirstInGroup) ? 24f : 8f;
+    float bottomRadius = (isExpanded || isLastInGroup) ? 24f : 8f;
     views.applyZeroOneCardStyle(isExpanded, topRadius, bottomRadius);
     if (isExpanded) {
       // In case ViewHolders were added/removed, update the expanded position if the rowIds
@@ -1018,8 +1024,45 @@ public class CallLogAdapter extends GroupingListAdapter
     } else {
       views.showActions(false);
     }
+    if (views.zoDayGroupHeaderRow != null) {
+      views.zoDayGroupHeaderRow.setVisibility(views.dayGroupHeaderVisibility);
+    }
     views.dayGroupHeader.setVisibility(views.dayGroupHeaderVisibility);
     views.dayGroupHeader.setText(views.dayGroupHeaderText);
+    if (views.zoDayGroupCount != null && views.dayGroupHeaderVisibility == View.VISIBLE && pos >= 0) {
+      int groupCount = countItemsInDayGroup(pos, getDayGroup(views.rowId));
+      views.zoDayGroupCount.setText(
+          groupCount == 1
+              ? activity.getString(R.string.zo_day_count_one)
+              : activity.getString(R.string.zo_day_count_many, groupCount));
+      views.zoDayGroupCount.setVisibility(View.VISIBLE);
+    } else if (views.zoDayGroupCount != null) {
+      views.zoDayGroupCount.setVisibility(View.GONE);
+    }
+  }
+
+  private int countItemsInDayGroup(int startPos, int dayGroup) {
+    int count = 0;
+    int total = getItemCount();
+    for (int i = startPos; i < total; i++) {
+      if (getItemViewType(i) != VIEW_TYPE_CALLLOG) {
+        continue;
+      }
+      try {
+        Cursor c = (Cursor) getItem(i);
+        if (c == null || c.isClosed()) {
+          break;
+        }
+        long id = c.getLong(CallLogQuery.ID);
+        if (getDayGroup(id) != dayGroup) {
+          break;
+        }
+        count++;
+      } catch (Exception ignored) {
+        break;
+      }
+    }
+    return Math.max(1, count);
   }
 
   @Override

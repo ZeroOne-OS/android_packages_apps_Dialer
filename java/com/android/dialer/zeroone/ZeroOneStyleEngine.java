@@ -215,6 +215,46 @@ public final class ZeroOneStyleEngine {
   }
 
   @ColorInt
+  public static int getDanger(@NonNull Context context) {
+    return isNightMode(context) ? 0xFFFF6B72 : 0xFFD92B3A;
+  }
+
+  @ColorInt
+  public static int getDangerContainer(@NonNull Context context) {
+    return isNightMode(context) ? 0x30FF5460 : 0x1FD92B3A;
+  }
+
+  @ColorInt
+  public static int getSuccess(@NonNull Context context) {
+    return isNightMode(context) ? 0xFF56E39F : 0xFF0D8A53;
+  }
+
+  @ColorInt
+  public static int getOnSuccess(@NonNull Context context) {
+    return isNightMode(context) ? 0xFF032615 : Color.WHITE;
+  }
+
+  @ColorInt
+  public static int getWarn(@NonNull Context context) {
+    return isNightMode(context) ? 0xFFFFBE5C : 0xFFC77400;
+  }
+
+  @ColorInt
+  public static int getWarnContainer(@NonNull Context context) {
+    return isNightMode(context) ? 0x2BFFBE5C : 0x24C77400;
+  }
+
+  @ColorInt
+  public static int getOutlineColor(@NonNull Context context) {
+    return isNightMode(context) ? 0x18FFFFFF : 0x14121624;
+  }
+
+  @ColorInt
+  public static int getOutlineStrongColor(@NonNull Context context) {
+    return isNightMode(context) ? 0x28FFFFFF : 0x24121624;
+  }
+
+  @ColorInt
   public static int getRippleColor(@NonNull Context context) {
     return ColorUtils.setAlphaComponent(getPrimary(context), isNightMode(context) ? 44 : 34);
   }
@@ -357,10 +397,10 @@ public final class ZeroOneStyleEngine {
     return solid;
   }
 
-  /** Active tab indicator pill inside floating nav. */
+  /** Active tab indicator pill inside floating nav (full capsule matching v2 prototype). */
   @NonNull
   public static Drawable createNavIndicatorBackground(@NonNull Context context) {
-    float r = dp(context, 20f);
+    float r = dp(context, 999f);
     int container = getPrimaryContainer(context);
     if (isSoftDepth(context)) {
       int top = ColorUtils.blendARGB(container, Color.WHITE, isNightMode(context) ? 0.10f : 0.25f);
@@ -372,15 +412,158 @@ public final class ZeroOneStyleEngine {
     return solid;
   }
 
-  /** Smart filter chip (All / Missed / Incoming / Outgoing / Recordings). */
+  /** Tertiary tinted pill for Expressive / Shield header actions. */
+  @NonNull
+  public static Drawable createTertiaryPillBackground(@NonNull Context context) {
+    float r = dp(context, 999f);
+    int container = getTertiaryContainer(context);
+    Drawable content;
+    if (isSoftDepth(context)) {
+      int top = ColorUtils.blendARGB(container, Color.WHITE, isNightMode(context) ? 0.10f : 0.22f);
+      content = buildCeramicSurface(context, top, container, uniformRadii(r));
+    } else {
+      GradientDrawable solid = new GradientDrawable();
+      solid.setCornerRadius(r);
+      solid.setColor(container);
+      content = solid;
+    }
+    return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
+  }
+
+  /** Compact micro badge pill (REC, VIP, SPAM, SIM 1). */
+  @NonNull
+  public static Drawable createMiniBadgeBackground(@NonNull Context context, @ColorInt int bgColor) {
+    GradientDrawable d = new GradientDrawable();
+    d.setCornerRadius(dp(context, 999f));
+    d.setColor(bgColor);
+    return d;
+  }
+
+  /** Sculpted 2-row action tile inside expanded call log drawer (WhatsApp, Telegram, Note, Block). */
+  @NonNull
+  public static Drawable createTintedActionTileBackground(
+      @NonNull Context context, @ColorInt int bgColor, float cornerDp) {
+    float r = dp(context, cornerDp);
+    Drawable content;
+    if (isSoftDepth(context)) {
+      int top = ColorUtils.blendARGB(bgColor, Color.WHITE, isNightMode(context) ? 0.06f : 0.18f);
+      content = buildCeramicSurface(context, top, bgColor, uniformRadii(r));
+    } else {
+      GradientDrawable solid = new GradientDrawable();
+      solid.setCornerRadius(r);
+      solid.setColor(bgColor);
+      content = solid;
+    }
+    return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
+  }
+
+  /** Inline recording waveform container inside expanded call card. */
+  @NonNull
+  public static Drawable createInlineRecBarBackground(@NonNull Context context) {
+    float r = dp(context, 16f);
+    if (isSoftDepth(context)) {
+      int top = ColorUtils.blendARGB(getSurfaceHigh(context), Color.WHITE, isNightMode(context) ? 0.05f : 0.20f);
+      return buildCeramicSurface(context, top, getSurfaceMid(context), uniformRadii(r));
+    }
+    GradientDrawable solid = new GradientDrawable();
+    solid.setCornerRadius(r);
+    solid.setColor(getSurfaceHigh(context));
+    return solid;
+  }
+
+  /** Rounded-square speed dial badge on bottom-right of VIP scallop avatar. */
+  @NonNull
+  public static Drawable createSpeedBadgeBackground(@NonNull Context context) {
+    GradientDrawable d = new GradientDrawable();
+    d.setCornerRadius(dp(context, 7f));
+    d.setColor(getCanvasColor(context));
+    d.setStroke(Math.max(1, dpInt(context, 1.5f)), getOutlineStrongColor(context));
+    return d;
+  }
+
+  /** Floating rounded dialpad sheet (34dp all-around corners matching v2 prototype). */
+  @NonNull
+  public static Drawable createDialpadFloatingSheetBackground(@NonNull Context context) {
+    float r = dp(context, 34f);
+    float[] radii = uniformRadii(r);
+    boolean night = isNightMode(context);
+    if (isSoftDepth(context)) {
+      int top =
+          night
+              ? ColorUtils.blendARGB(getSurfaceMid(context), Color.WHITE, 0.06f)
+              : Color.WHITE;
+      int bottom =
+          night
+              ? getSurfaceLow(context)
+              : ColorUtils.blendARGB(Color.WHITE, getSurfaceMid(context), 0.55f);
+      return buildCeramicSurface(context, top, bottom, radii);
+    }
+    GradientDrawable solid = new GradientDrawable();
+    solid.setCornerRadii(radii);
+    solid.setColor(getSurfaceLow(context));
+    solid.setStroke(Math.max(1, dpInt(context, 1f)), getOutlineStrongColor(context));
+    return solid;
+  }
+
+  /** Vibrant green full-pill Call button inside dialpad bottom action row. */
+  @NonNull
+  public static Drawable createDialpadCallPillBackground(@NonNull Context context) {
+    GradientDrawable solid = new GradientDrawable();
+    solid.setCornerRadius(dp(context, 999f));
+    solid.setColor(getSuccess(context));
+    return new RippleDrawable(ColorStateList.valueOf(0x33000000), solid, null);
+  }
+
+  /** Sculpted 20dp rounded tile for Dialpad SIM switcher and Backspace buttons. */
+  @NonNull
+  public static Drawable createDialpadActionTileBackground(@NonNull Context context) {
+    float r = dp(context, 20f);
+    boolean night = isNightMode(context);
+    Drawable content;
+    if (isSoftDepth(context)) {
+      int top = night ? ColorUtils.blendARGB(getSurfaceHigh(context), Color.WHITE, 0.06f) : Color.WHITE;
+      int bottom = night ? getSurfaceMid(context) : ColorUtils.blendARGB(Color.WHITE, getSurfaceMid(context), 0.55f);
+      content = buildCeramicSurface(context, top, bottom, uniformRadii(r));
+    } else {
+      GradientDrawable solid = new GradientDrawable();
+      solid.setCornerRadius(r);
+      solid.setColor(getSurfaceMid(context));
+      solid.setStroke(Math.max(1, dpInt(context, 1f)), getOutlineColor(context));
+      content = solid;
+    }
+    return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
+  }
+
+  /** Horizontal T9 / Speed-Dial match pill at top of floating dialpad sheet. */
+  @NonNull
+  public static Drawable createT9PillBackground(@NonNull Context context) {
+    float r = dp(context, 999f);
+    boolean night = isNightMode(context);
+    Drawable content;
+    if (isSoftDepth(context)) {
+      int top = night ? ColorUtils.blendARGB(getSurfaceHigh(context), Color.WHITE, 0.05f) : Color.WHITE;
+      int bottom = night ? getSurfaceMid(context) : ColorUtils.blendARGB(Color.WHITE, getSurfaceMid(context), 0.45f);
+      content = buildCeramicSurface(context, top, bottom, uniformRadii(r));
+    } else {
+      GradientDrawable solid = new GradientDrawable();
+      solid.setCornerRadius(r);
+      solid.setColor(getSurfaceMid(context));
+      solid.setStroke(Math.max(1, dpInt(context, 1f)), getOutlineColor(context));
+      content = solid;
+    }
+    return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
+  }
+
+  /** Smart filter chip (All / Missed / Recorded / Blocked / Notes). */
   @NonNull
   public static Drawable createChipBackground(@NonNull Context context, boolean active) {
-    float r = dp(context, 999f);
+    boolean soft = isSoftDepth(context);
+    float r = dp(context, (active || soft) ? 999f : 14f);
     boolean night = isNightMode(context);
     Drawable content;
     if (active) {
       int container = getPrimaryContainer(context);
-      if (isSoftDepth(context)) {
+      if (soft) {
         int top = ColorUtils.blendARGB(container, Color.WHITE, night ? 0.09f : 0.22f);
         content = buildCeramicSurface(context, top, container, uniformRadii(r));
       } else {
@@ -390,15 +573,15 @@ public final class ZeroOneStyleEngine {
         content = solid;
       }
     } else {
-      if (isSoftDepth(context)) {
+      if (soft) {
         int top = night ? ColorUtils.blendARGB(getSurfaceMid(context), Color.WHITE, 0.04f) : Color.WHITE;
         int bottom = night ? getSurfaceLow(context) : ColorUtils.blendARGB(Color.WHITE, getSurfaceMid(context), 0.50f);
         content = buildCeramicSurface(context, top, bottom, uniformRadii(r));
       } else {
         GradientDrawable solid = new GradientDrawable();
         solid.setCornerRadius(r);
-        solid.setColor(night ? getSurfaceMid(context) : getSurfaceLow(context));
-        solid.setStroke(Math.max(1, dpInt(context, 1f)), night ? 0x12FFFFFF : 0x10141C38);
+        solid.setColor(getSurfaceLow(context));
+        solid.setStroke(Math.max(1, dpInt(context, 1f)), getOutlineColor(context));
         content = solid;
       }
     }
@@ -475,10 +658,10 @@ public final class ZeroOneStyleEngine {
     return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
   }
 
-  /** Circular call button inside call log row. */
+  /** Squircle call button inside call log row (14dp radius matching v2 prototype). */
   @NonNull
   public static Drawable createCallPillButtonBackground(@NonNull Context context) {
-    float r = dp(context, 20f);
+    float r = dp(context, 14f);
     int bg = getPrimaryContainer(context);
     Drawable content;
     if (isSoftDepth(context)) {
@@ -516,13 +699,13 @@ public final class ZeroOneStyleEngine {
     return solid;
   }
 
-  /** Sculpted dialpad keycap (tonal pill in Expressive, ceramic tactile keycap in Soft Depth). */
+  /** Sculpted dialpad keycap (20dp rounded rect in Expressive, 22dp ceramic tactile keycap in Soft Depth). */
   @NonNull
   public static Drawable createDialpadKeyBackground(@NonNull Context context) {
     boolean soft = isSoftDepth(context);
     boolean night = isNightMode(context);
-    float r = dp(context, soft ? 22f : 26f);
-    int insetH = dpInt(context, 5f);
+    float r = dp(context, soft ? 22f : 20f);
+    int insetH = dpInt(context, 4f);
     int insetV = dpInt(context, 4f);
 
     Drawable keySurface;
@@ -539,7 +722,8 @@ public final class ZeroOneStyleEngine {
     } else {
       GradientDrawable solid = new GradientDrawable();
       solid.setCornerRadius(r);
-      solid.setColor(night ? getSurfaceMid(context) : getSurfaceMid(context));
+      solid.setColor(getSurfaceMid(context));
+      solid.setStroke(Math.max(1, dpInt(context, 1f)), getOutlineColor(context));
       keySurface = solid;
     }
 

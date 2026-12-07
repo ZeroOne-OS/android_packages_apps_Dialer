@@ -18,18 +18,19 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
-    android:paddingStart="6dp"
-    android:paddingEnd="6dp"
+    android:layout_height="62dp"
+    android:padding="5dp"
     android:gravity="center_vertical"
     android:background="@drawable/zeroone_bottom_nav_bg"
     android:elevation="8dp">
 
+  <!-- Hidden legacy speed dial tab (VIP Speed Dial now lives directly on Recents) -->
   <include
       android:id="@+id/speed_dial_tab"
       android:layout_width="0dp"
       android:layout_height="match_parent"
       android:layout_weight="1"
+      android:visibility="gone"
       layout="@layout/bottom_nav_item"/>
 
   <include
@@ -47,9 +48,18 @@
       layout="@layout/bottom_nav_item"/>
 
   <include
+      android:id="@+id/zo_vault_tab"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      layout="@layout/bottom_nav_item"/>
+
+  <!-- Carrier voicemail tab kept hidden unless carrier VVM is active -->
+  <include
       android:id="@+id/voicemail_tab"
       android:layout_width="0dp"
       android:layout_height="match_parent"
       android:layout_weight="1"
+      android:visibility="gone"
       layout="@layout/bottom_nav_item"/>
 </com.android.dialer.main.impl.bottomnav.BottomNavBar>

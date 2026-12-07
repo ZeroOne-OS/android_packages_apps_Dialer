@@ -28,6 +28,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Outline;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.provider.BlockedNumberContract;
 import android.provider.CallLog;
@@ -45,14 +47,17 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresPermission;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -84,8 +89,11 @@ import com.android.dialer.util.DialerUtils;
 import com.android.dialer.util.UriUtils;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneInlineAudioPlayer;
 import com.android.dialer.zeroone.ZeroOneMessagingHelper;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
+import com.android.dialer.zeroone.ZeroOneWaveformView;
 
 import java.lang.ref.WeakReference;
 
@@ -146,13 +154,36 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
   public View detailsButtonView;
   public View callWithNoteButtonView;
   public View sendVoicemailButtonView;
+  @Nullable public View zoDayGroupHeaderRow;
+  @Nullable public TextView zoDayGroupCount;
+  @Nullable public View zoAvatarFrame;
   @Nullable public View zoCallCardSurface;
+  @Nullable public TextView zoBadgeRec;
+  @Nullable public TextView zoBadgeSpam;
+  @Nullable public TextView zoBadgeVip;
   @Nullable public TextView zoCallNotePreview;
+  @Nullable public View zoInlineRecBar;
+  @Nullable public ImageButton zoInlineRecPlay;
+  @Nullable public ZeroOneWaveformView zoInlineRecWaveform;
+  @Nullable public TextView zoInlineRecTime;
+  @Nullable public View zoDrawerNoteLine;
+  @Nullable public ImageView zoDrawerNoteIcon;
+  @Nullable public TextView zoDrawerNoteText;
   @Nullable public View zoQuickActionsRow;
-  @Nullable public TextView zoActionWhatsapp;
-  @Nullable public TextView zoActionTelegram;
-  @Nullable public TextView zoActionNote;
+  @Nullable public View zoActionWhatsapp;
+  @Nullable public View zoActionTelegram;
+  @Nullable public View zoActionNote;
+  @Nullable public View zoActionBlock;
+  @Nullable public ImageView zoActionBlockIcon;
+  @Nullable public TextView zoActionBlockLabel;
+  @Nullable public View zoSecondaryLinksRow;
+  @Nullable public TextView zoLinkSms;
+  @Nullable public TextView zoLinkDetails;
   @Nullable public TextView zoActionCopy;
+  @Nullable public TextView zoLinkAddContact;
+  public long zoCallDateMs;
+  public long zoCallDurationSec;
+  @Nullable private ZeroOneInlineAudioPlayer.RecordingMatch zoRecordingMatch;
   private float zoTopRadiusDp = 24f;
   private float zoBottomRadiusDp = 24f;
   public final ImageView workIconView;
@@ -276,7 +307,13 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     this.primaryActionButtonView = primaryActionButtonView;
     this.workIconView = rootView.findViewById(R.id.work_profile_icon);
     this.checkBoxView = rootView.findViewById(R.id.quick_contact_checkbox);
+    this.zoDayGroupHeaderRow = rootView.findViewById(R.id.zo_day_group_header_row);
+    this.zoDayGroupCount = rootView.findViewById(R.id.zo_day_group_count);
+    this.zoAvatarFrame = rootView.findViewById(R.id.zo_avatar_frame);
     this.zoCallCardSurface = rootView.findViewById(R.id.zo_call_card_surface);
+    this.zoBadgeRec = rootView.findViewById(R.id.zo_badge_rec);
+    this.zoBadgeSpam = rootView.findViewById(R.id.zo_badge_spam);
+    this.zoBadgeVip = rootView.findViewById(R.id.zo_badge_vip);
     this.zoCallNotePreview = rootView.findViewById(R.id.zo_call_note_preview);
 
     // ZeroOne Phone 2.0 call action pill styling
@@ -284,6 +321,12 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
         ZeroOneStyleEngine.createCallPillButtonBackground(context));
     primaryActionButtonView.setImageTintList(
         ColorStateList.valueOf(ZeroOneStyleEngine.getOnPrimaryContainer(context)));
+    if (zoDayGroupCount != null) {
+      zoDayGroupCount.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
+    if (dayGroupHeader != null) {
+      dayGroupHeader.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
     applyZeroOneCardStyle(false, 24f, 24f);
 
     // Set text height to false on the TextViews so they don't have extra padding.
@@ -414,27 +457,126 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       sendVoicemailButtonView = actionsView.findViewById(R.id.share_voicemail);
       sendVoicemailButtonView.setOnClickListener(this);
 
+      zoInlineRecBar = actionsView.findViewById(R.id.zo_inline_rec_bar);
+      zoInlineRecPlay = actionsView.findViewById(R.id.zo_inline_rec_play);
+      zoInlineRecWaveform = actionsView.findViewById(R.id.zo_inline_rec_waveform);
+      zoInlineRecTime = actionsView.findViewById(R.id.zo_inline_rec_time);
+
+      zoDrawerNoteLine = actionsView.findViewById(R.id.zo_drawer_note_line);
+      zoDrawerNoteIcon = actionsView.findViewById(R.id.zo_drawer_note_icon);
+      zoDrawerNoteText = actionsView.findViewById(R.id.zo_drawer_note_text);
+
       zoQuickActionsRow = actionsView.findViewById(R.id.zo_quick_actions_row);
       zoActionWhatsapp = actionsView.findViewById(R.id.zo_action_whatsapp);
       zoActionTelegram = actionsView.findViewById(R.id.zo_action_telegram);
       zoActionNote = actionsView.findViewById(R.id.zo_action_note);
+      zoActionBlock = actionsView.findViewById(R.id.zo_action_block);
+      zoActionBlockIcon = actionsView.findViewById(R.id.zo_action_block_icon);
+      zoActionBlockLabel = actionsView.findViewById(R.id.zo_action_block_label);
+
+      zoSecondaryLinksRow = actionsView.findViewById(R.id.zo_secondary_links_row);
+      zoLinkSms = actionsView.findViewById(R.id.zo_link_sms);
+      zoLinkDetails = actionsView.findViewById(R.id.zo_link_details);
       zoActionCopy = actionsView.findViewById(R.id.zo_action_copy);
-      styleQuickActionPill(zoActionWhatsapp);
-      styleQuickActionPill(zoActionTelegram);
-      styleQuickActionPill(zoActionNote);
-      styleQuickActionPill(zoActionCopy);
+      zoLinkAddContact = actionsView.findViewById(R.id.zo_link_add_contact);
+
+      styleDrawerViews();
 
       actionsView.setVisibility(View.GONE);
     }
   }
 
-  private void styleQuickActionPill(@Nullable TextView pill) {
-    if (pill == null) {
+  private void styleDrawerViews() {
+    boolean night = ZeroOneStyleEngine.isNightMode(context);
+    if (zoInlineRecBar != null) {
+      zoInlineRecBar.setBackground(ZeroOneStyleEngine.createInlineRecBarBackground(context));
+    }
+    if (zoInlineRecPlay != null) {
+      zoInlineRecPlay.setBackground(
+          ZeroOneStyleEngine.createMiniBadgeBackground(
+              context, ZeroOneStyleEngine.getPrimary(context)));
+      zoInlineRecPlay.setImageTintList(
+          ColorStateList.valueOf(ZeroOneStyleEngine.getOnPrimary(context)));
+      zoInlineRecPlay.setOnClickListener(this);
+    }
+    if (zoInlineRecTime != null) {
+      zoInlineRecTime.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
+    if (zoDrawerNoteLine != null) {
+      zoDrawerNoteLine.setOnClickListener(this);
+    }
+    if (zoDrawerNoteIcon != null) {
+      zoDrawerNoteIcon.setImageTintList(
+          ColorStateList.valueOf(ZeroOneStyleEngine.getPrimary(context)));
+    }
+    if (zoDrawerNoteText != null) {
+      zoDrawerNoteText.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
+
+    int waBg = night ? 0x2925D366 : 0x1F16A34A;
+    int waInk = night ? 0xFF36D973 : 0xFF15803D;
+    styleActionTile(
+        zoActionWhatsapp, R.id.zo_action_whatsapp_icon, R.id.zo_action_whatsapp_label, waBg, waInk);
+
+    int tgBg = night ? 0x2929B6F6 : 0x1F0284C7;
+    int tgInk = night ? 0xFF38BDF8 : 0xFF0369A1;
+    styleActionTile(
+        zoActionTelegram, R.id.zo_action_telegram_icon, R.id.zo_action_telegram_label, tgBg, tgInk);
+
+    int surfBg = ZeroOneStyleEngine.getSurfaceHigh(context);
+    int primaryText = ZeroOneStyleEngine.getTextPrimary(context);
+    styleActionTile(
+        zoActionNote, R.id.zo_action_note_icon, R.id.zo_action_note_label, surfBg, primaryText);
+    styleActionTile(
+        zoActionBlock, R.id.zo_action_block_icon, R.id.zo_action_block_label, surfBg, primaryText);
+
+    styleSecondaryLink(zoLinkSms);
+    styleSecondaryLink(zoLinkDetails);
+    styleSecondaryLink(zoActionCopy);
+    styleSecondaryLink(zoLinkAddContact);
+  }
+
+  private void styleActionTile(
+      @Nullable View tile, int iconId, int labelId, int bgColor, int inkColor) {
+    if (tile == null) {
       return;
     }
-    pill.setBackground(ZeroOneStyleEngine.createQuickActionPillBackground(context));
-    pill.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
-    pill.setOnClickListener(this);
+    tile.setBackground(ZeroOneStyleEngine.createTintedActionTileBackground(context, bgColor, 15f));
+    tile.setOnClickListener(this);
+    ImageView icon = tile.findViewById(iconId);
+    if (icon != null) {
+      icon.setImageTintList(ColorStateList.valueOf(inkColor));
+    }
+    TextView label = tile.findViewById(labelId);
+    if (label != null) {
+      label.setTextColor(inkColor);
+    }
+  }
+
+  private void styleSecondaryLink(@Nullable TextView link) {
+    if (link == null) {
+      return;
+    }
+    link.setBackground(
+        ZeroOneStyleEngine.createTintedActionTileBackground(
+            context, ZeroOneStyleEngine.getSurfaceMid(context), 12f));
+    link.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    link.setOnClickListener(this);
+  }
+
+  private void updateAvatarShape(boolean expanded) {
+    if (zoAvatarFrame == null) {
+      return;
+    }
+    final float radiusPx = ZeroOneStyleEngine.dp(context, expanded ? 22f : 16f);
+    zoAvatarFrame.setClipToOutline(true);
+    zoAvatarFrame.setOutlineProvider(
+        new ViewOutlineProvider() {
+          @Override
+          public void getOutline(View view, Outline outline) {
+            outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radiusPx);
+          }
+        });
   }
 
   public void applyZeroOneCardStyle(boolean expanded, float topRadiusDp, float bottomRadiusDp) {
@@ -450,24 +592,122 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
                   ? (expanded ? 6f : 2.5f)
                   : (expanded ? 2f : 0f)));
     }
+    updateAvatarShape(expanded);
     callLogEntryView.setCardBackgroundColor(android.graphics.Color.TRANSPARENT);
     callLogEntryView.setCardElevation(0f);
   }
 
-  public void bindZeroOneCallNote() {
-    if (zoCallNotePreview == null) {
+  public void bindZeroOneCallMetadata(boolean expanded) {
+    // 1. Highlight missed/blocked/spam caller name in expressive danger red
+    boolean isAlert = callType == Calls.MISSED_TYPE || isBlocked || isSpam;
+    phoneCallDetailsViews.nameView.setTextColor(
+        isAlert
+            ? ZeroOneStyleEngine.getDanger(context)
+            : ZeroOneStyleEngine.getTextPrimary(context));
+
+    // 2. Match call recording for REC badge & inline waveform player
+    zoRecordingMatch =
+        ZeroOneInlineAudioPlayer.findForCall(number, zoCallDateMs, zoCallDurationSec);
+    if (zoBadgeRec != null) {
+      if (zoRecordingMatch != null) {
+        zoBadgeRec.setBackground(
+            ZeroOneStyleEngine.createMiniBadgeBackground(
+                context, ZeroOneStyleEngine.getDangerContainer(context)));
+        zoBadgeRec.setTextColor(ZeroOneStyleEngine.getDanger(context));
+        zoBadgeRec.setVisibility(View.VISIBLE);
+      } else {
+        zoBadgeRec.setVisibility(View.GONE);
+      }
+    }
+
+    // 3. SPAM / Blocked micro badge
+    if (zoBadgeSpam != null) {
+      if (isBlocked || isSpam) {
+        zoBadgeSpam.setBackground(
+            ZeroOneStyleEngine.createMiniBadgeBackground(
+                context, ZeroOneStyleEngine.getWarnContainer(context)));
+        zoBadgeSpam.setTextColor(ZeroOneStyleEngine.getWarn(context));
+        zoBadgeSpam.setVisibility(View.VISIBLE);
+      } else {
+        zoBadgeSpam.setVisibility(View.GONE);
+      }
+    }
+
+    // 4. VIP micro badge
+    if (zoBadgeVip != null) {
+      if (!isBlocked && !isSpam && ZeroOneVipSpeedDialHelper.isVipNumber(context, number)) {
+        zoBadgeVip.setBackground(
+            ZeroOneStyleEngine.createMiniBadgeBackground(
+                context, ZeroOneStyleEngine.getPrimaryContainer(context)));
+        zoBadgeVip.setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(context));
+        zoBadgeVip.setVisibility(View.VISIBLE);
+      } else {
+        zoBadgeVip.setVisibility(View.GONE);
+      }
+    }
+
+    // 5. Inline monospace SIM pill styling on call_account_label
+    if (phoneCallDetailsViews.callAccountLabel.getVisibility() == View.VISIBLE) {
+      phoneCallDetailsViews.callAccountLabel.setBackground(
+          ZeroOneStyleEngine.createMiniBadgeBackground(
+              context, ZeroOneStyleEngine.getSurfaceHigh(context)));
+      phoneCallDetailsViews.callAccountLabel.setTextColor(
+          ZeroOneStyleEngine.getTextSecondary(context));
+    }
+
+    // 6. Collapsed note preview pill (hidden when expanded because drawer shows inline note line)
+    bindZeroOneCallNote(expanded);
+  }
+
+  public void bindZeroOneCallNote(boolean expanded) {
+    String note = ZeroOneDialerPrefs.getCallNote(context, number);
+    if (zoCallNotePreview != null) {
+      if (TextUtils.isEmpty(note) || expanded) {
+        zoCallNotePreview.setVisibility(View.GONE);
+      } else {
+        zoCallNotePreview.setText(note);
+        int ink = ZeroOneStyleEngine.getOnTertiaryContainer(context);
+        zoCallNotePreview.setTextColor(ink);
+        zoCallNotePreview.setBackground(
+            ZeroOneStyleEngine.createTintedActionTileBackground(
+                context, ZeroOneStyleEngine.getTertiaryContainer(context), 10f));
+        Drawable icon = AppCompatResources.getDrawable(context, R.drawable.ic_zo_note);
+        if (icon != null) {
+          icon = icon.mutate();
+          int sz = ZeroOneStyleEngine.dpInt(context, 13f);
+          icon.setBounds(0, 0, sz, sz);
+          icon.setTint(ink);
+          zoCallNotePreview.setCompoundDrawablesRelative(icon, null, null, null);
+        }
+        zoCallNotePreview.setVisibility(View.VISIBLE);
+      }
+    }
+    if (zoDrawerNoteLine != null && zoDrawerNoteText != null) {
+      if (TextUtils.isEmpty(note)) {
+        zoDrawerNoteLine.setVisibility(View.GONE);
+      } else {
+        zoDrawerNoteText.setText(context.getString(R.string.zo_note_prefix, note));
+        zoDrawerNoteLine.setVisibility(View.VISIBLE);
+      }
+    }
+  }
+
+  private void bindInlineRecordingPlayer() {
+    if (zoInlineRecBar == null || zoInlineRecPlay == null
+        || zoInlineRecWaveform == null || zoInlineRecTime == null) {
       return;
     }
-    String note = ZeroOneDialerPrefs.getCallNote(context, number);
-    if (TextUtils.isEmpty(note)) {
-      zoCallNotePreview.setVisibility(View.GONE);
-    } else {
-      zoCallNotePreview.setText(note);
-      zoCallNotePreview.setTextColor(ZeroOneStyleEngine.getOnSecondaryContainer(context));
-      zoCallNotePreview.setBackground(
-          ZeroOneStyleEngine.createHeaderPillBackground(context, /* accent= */ false));
-      zoCallNotePreview.setVisibility(View.VISIBLE);
+    if (zoRecordingMatch == null) {
+      zoInlineRecBar.setVisibility(View.GONE);
+      return;
     }
+    zoInlineRecBar.setVisibility(View.VISIBLE);
+    zoInlineRecTime.setText(zoRecordingMatch.formatDuration());
+    boolean playing = ZeroOneInlineAudioPlayer.isPlaying(zoRecordingMatch.uri);
+    zoInlineRecPlay.setImageResource(
+        playing ? R.drawable.quantum_ic_pause_vd_theme_24 : R.drawable.quantum_ic_play_arrow_vd_theme_24);
+    zoInlineRecWaveform.applyThemeColors();
+    zoInlineRecWaveform.setProgress(ZeroOneInlineAudioPlayer.getProgress(zoRecordingMatch.uri));
   }
 
   private void updatePrimaryActionButton(boolean isExpanded) {
@@ -717,13 +957,66 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     callWithNoteButtonView.setVisibility(
         supportsCallSubject && !isVoicemailNumber && info != null ? View.VISIBLE : View.GONE);
 
+    boolean showQuick =
+        canPlaceCallToNumber && !isVoicemailNumber && !PhoneNumberHelper.isEmergencyNumber(context, number);
     if (zoQuickActionsRow != null) {
-      boolean showQuick =
-          canPlaceCallToNumber && !isVoicemailNumber && !PhoneNumberHelper.isEmergencyNumber(context, number);
       zoQuickActionsRow.setVisibility(showQuick ? View.VISIBLE : View.GONE);
     }
+    if (zoActionBlock != null && zoActionBlockLabel != null && zoActionBlockIcon != null) {
+      boolean canBlock =
+          showQuick && BlockedNumberContract.canCurrentUserBlockNumbers(context);
+      zoActionBlock.setVisibility(canBlock ? View.VISIBLE : View.GONE);
+      zoActionBlockLabel.setText(isBlocked ? R.string.zo_quick_unblock : R.string.zo_quick_block);
+      int blkBg =
+          isBlocked
+              ? ZeroOneStyleEngine.getTertiaryContainer(context)
+              : ZeroOneStyleEngine.getSurfaceHigh(context);
+      int blkInk =
+          isBlocked
+              ? ZeroOneStyleEngine.getOnTertiaryContainer(context)
+              : ZeroOneStyleEngine.getDanger(context);
+      zoActionBlock.setBackground(
+          ZeroOneStyleEngine.createTintedActionTileBackground(context, blkBg, 15f));
+      zoActionBlockIcon.setImageTintList(ColorStateList.valueOf(blkInk));
+      zoActionBlockLabel.setTextColor(blkInk);
+    }
+
+    if (zoSecondaryLinksRow != null) {
+      boolean isVoicemailRow = callType == Calls.VOICEMAIL_TYPE;
+      zoSecondaryLinksRow.setVisibility(isVoicemailRow ? View.GONE : View.VISIBLE);
+      if (zoLinkSms != null) {
+        zoLinkSms.setVisibility(showQuick && !isBlockedOrSpam ? View.VISIBLE : View.GONE);
+        zoLinkSms.setTag(IntentProvider.getSendSmsIntentProvider(number));
+      }
+      if (zoLinkDetails != null) {
+        zoLinkDetails.setVisibility(isVoicemailRow ? View.GONE : View.VISIBLE);
+        zoLinkDetails.setTag(detailsButtonView.getTag());
+      }
+      if (zoActionCopy != null) {
+        zoActionCopy.setVisibility(!TextUtils.isEmpty(number) ? View.VISIBLE : View.GONE);
+      }
+      if (zoLinkAddContact != null) {
+        boolean showAdd = !isBlockedOrSpam && info != null && UriUtils.isEncodedContactUri(info.lookupUri);
+        zoLinkAddContact.setVisibility(showAdd ? View.VISIBLE : View.GONE);
+        zoLinkAddContact.setTag(createNewContactButtonView.getTag());
+      }
+    }
+
+    bindInlineRecordingPlayer();
+    bindZeroOneCallNote(/* expanded= */ true);
 
     updateBlockReportActions(canPlaceCallToNumber, isVoicemailNumber);
+
+    // Replace verbose legacy AOSP stacked rows with our sculpted 4-tile ZeroOne drawer
+    sendMessageView.setVisibility(View.GONE);
+    detailsButtonView.setVisibility(View.GONE);
+    blockView.setVisibility(View.GONE);
+    unblockView.setVisibility(View.GONE);
+    blockReportView.setVisibility(View.GONE);
+    reportNotSpamView.setVisibility(View.GONE);
+    createNewContactButtonView.setVisibility(View.GONE);
+    addToExistingContactButtonView.setVisibility(View.GONE);
+    callWithNoteButtonView.setVisibility(View.GONE);
   }
 
   private boolean isFullyUndialableVoicemail() {
@@ -801,6 +1094,7 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       if (actionsView != null) {
         animateActions(false);
       }
+      bindZeroOneCallNote(/* expanded= */ false);
       TransitionManager.endTransitions((ViewGroup) rootView);
     }
     updatePrimaryActionButton(show);
@@ -892,6 +1186,29 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       return;
     }
 
+    if (view.getId() == R.id.zo_inline_rec_play && zoRecordingMatch != null) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      final ZeroOneInlineAudioPlayer.RecordingMatch match = zoRecordingMatch;
+      ZeroOneInlineAudioPlayer.togglePlay(
+          context,
+          match.uri,
+          (activeUri, playing, progress) -> {
+            if (zoRecordingMatch == null || !zoRecordingMatch.uri.equals(match.uri)) {
+              return;
+            }
+            if (zoInlineRecPlay != null) {
+              zoInlineRecPlay.setImageResource(
+                  playing
+                      ? R.drawable.quantum_ic_pause_vd_theme_24
+                      : R.drawable.quantum_ic_play_arrow_vd_theme_24);
+            }
+            if (zoInlineRecWaveform != null) {
+              zoInlineRecWaveform.setProgress(progress);
+            }
+          });
+      return;
+    }
+
     if (view.getId() == R.id.zo_action_whatsapp) {
       ZeroOneStyleEngine.animateSpringBounce(view);
       ZeroOneMessagingHelper.openWhatsApp(context, number);
@@ -904,10 +1221,23 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       return;
     }
 
-    if (view.getId() == R.id.zo_action_note) {
+    if (view.getId() == R.id.zo_action_note || view.getId() == R.id.zo_drawer_note_line) {
       ZeroOneStyleEngine.animateSpringBounce(view);
       String displayName = nameOrNumber != null ? nameOrNumber.toString() : displayNumber;
-      ZeroOneCallNotesDialog.show(context, number, displayName);
+      ZeroOneCallNotesDialog.show(
+          context, number, displayName, () -> bindZeroOneCallNote(/* expanded= */ true));
+      return;
+    }
+
+    if (view.getId() == R.id.zo_action_block) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      if (isBlocked) {
+        blockReportListener.onUnblock(
+            displayNumber, number, countryIso, callType, info.sourceType, isSpam);
+      } else {
+        blockReportListener.onBlock(
+            displayNumber, number, countryIso, callType, info.sourceType);
+      }
       return;
     }
 

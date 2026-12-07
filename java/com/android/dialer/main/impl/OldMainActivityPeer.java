@@ -57,6 +57,7 @@ import com.android.dialer.app.calllog.CallLogFragment;
 import com.android.dialer.app.calllog.CallLogFragment.CallLogFragmentListener;
 import com.android.dialer.app.calllog.CallLogNotificationsService;
 import com.android.dialer.app.calllog.VisualVoicemailCallLogFragment;
+import com.android.dialer.app.settings.DialerSettingsActivity;
 import com.android.dialer.common.FragmentUtils.FragmentUtilListener;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.common.concurrent.DialerExecutorComponent;
@@ -93,6 +94,7 @@ import com.android.dialer.util.TransactionSafeActivity;
 import com.android.dialer.voicemailstatus.VisualVoicemailEnabledChecker;
 import com.android.dialer.voicemailstatus.VoicemailStatusHelper;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneDialerSettingsFragment;
 import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.voicemail.VoicemailComponent;
@@ -250,6 +252,14 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
           Toast.makeText(activity, msgRes, Toast.LENGTH_SHORT).show();
           activity.recreate();
         });
+    toolbar.setOnShieldClickListener(
+        v -> {
+          ZeroOneStyleEngine.animateSpringBounce(v);
+          Intent shieldIntent = new Intent(activity, DialerSettingsActivity.class);
+          shieldIntent.setData(
+              Uri.fromParts("fragment", ZeroOneDialerSettingsFragment.class.getName(), null));
+          activity.startActivity(shieldIntent);
+        });
     toolbar.setOnVaultClickListener(
         v -> {
           ZeroOneStyleEngine.animateSpringBounce(v);
@@ -258,6 +268,8 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     activity.setSupportActionBar(activity.findViewById(R.id.toolbar));
 
     bottomNav = activity.findViewById(R.id.bottom_nav_bar);
+    bottomNav.setOnVaultTabClickListener(
+        v -> activity.startActivity(new Intent(activity, ZeroOneRecordingsActivity.class)));
     bottomNavTabListener =
         new MainBottomNavBarBottomNavTabListener(
             activity,
@@ -653,11 +665,14 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   }
 
   /** @see DialpadFragment.HostInterface */
-  private static final class MainDialpadFragmentHost implements DialpadFragment.HostInterface {
+  private final class MainDialpadFragmentHost implements DialpadFragment.HostInterface {
 
     @Override
     public boolean onDialpadSpacerTouchWithEmptyQuery() {
-      // No-op, just let the clicks fall through to the search list
+      if (searchController != null) {
+        searchController.onSearchListTouch();
+        return true;
+      }
       return false;
     }
 
@@ -1174,11 +1189,16 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
       @TabIndex int tabIndex =
           StorageComponent.get(context)
               .unencryptedSharedPrefs()
-              .getInt(KEY_LAST_TAB, TabIndex.SPEED_DIAL);
+              .getInt(KEY_LAST_TAB, TabIndex.CALL_LOG);
 
-      // If the voicemail tab cannot be shown, default to showing speed dial
+      // ZeroOne Phone 2.0: Recents is Home (VIP Speed Dial lives on Recents)
+      if (tabIndex == TabIndex.SPEED_DIAL) {
+        tabIndex = TabIndex.CALL_LOG;
+      }
+
+      // If the voicemail tab cannot be shown, default to Recents
       if (tabIndex == TabIndex.VOICEMAIL && !canShowVoicemailTab) {
-        tabIndex = TabIndex.SPEED_DIAL;
+        tabIndex = TabIndex.CALL_LOG;
       }
 
       return tabIndex;

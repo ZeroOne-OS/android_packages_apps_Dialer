@@ -21,24 +21,52 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/dialpad_view"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:layout_gravity="bottom"
+    android:layout_marginStart="10dp"
+    android:layout_marginEnd="10dp"
+    android:layout_marginBottom="10dp"
     android:background="?attr/dialpad_background"
     android:clickable="true"
-    android:elevation="?attr/dialpad_elevation"
+    android:elevation="14dp"
     android:layoutDirection="ltr"
-    android:paddingTop="8dp"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="14dp"
     android:orientation="vertical">
 
-  <!-- ZeroOne Phone 2.0 Sheet Grab Handle -->
+  <!-- ZeroOne Phone 2.0 Sheet Grab Handle (tap to dismiss) -->
   <View
       android:id="@+id/zo_dialpad_handle"
       android:layout_width="38dp"
       android:layout_height="4dp"
       android:layout_gravity="center_horizontal"
-      android:layout_marginBottom="6dp"
-      android:alpha="0.32"
+      android:layout_marginBottom="10dp"
+      android:alpha="0.35"
+      android:clickable="true"
+      android:focusable="true"
       android:background="@drawable/pill"/>
+
+  <!-- Horizontal Speed-Dial & Live T9 Match Pills (ZeroOne Phone 2.0 v2) -->
+  <HorizontalScrollView
+      android:id="@+id/zo_dialpad_t9_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:clipToPadding="false"
+      android:overScrollMode="never"
+      android:paddingStart="4dp"
+      android:paddingEnd="4dp"
+      android:paddingBottom="6dp"
+      android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/zo_dialpad_t9_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"/>
+  </HorizontalScrollView>
 
   <!-- Text field where call rate is displayed for ILD calls. -->
   <LinearLayout
@@ -78,22 +106,20 @@
 
   </LinearLayout>
 
-  <!-- Text field and possibly soft menu button above the keypad where
-   the digits are displayed. -->
+  <!-- Centered Digits Display + Empty Speed-Dial Hint -->
   <LinearLayout
       android:id="@+id/digits_container"
       android:layout_width="match_parent"
-      android:layout_height="?attr/dialpad_digits_adjustable_height"
+      android:layout_height="52dp"
+      android:gravity="center_vertical"
       android:orientation="horizontal"
-      tools:layout_height="50dp">
+      android:paddingStart="6dp"
+      android:paddingEnd="6dp">
 
     <ImageButton
         android:id="@+id/dialpad_back"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_margin="@dimen/dialpad_overflow_margin"
-        android:paddingStart="@dimen/dialpad_digits_menu_left_padding"
-        android:paddingEnd="@dimen/dialpad_digits_menu_right_padding"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:background="@drawable/btn_dialpad_key"
         android:contentDescription="@string/description_dialpad_back"
         android:gravity="center"
@@ -104,81 +130,151 @@
 
     <ImageButton
         android:id="@+id/dialpad_overflow"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_margin="@dimen/dialpad_overflow_margin"
-        android:paddingStart="@dimen/dialpad_digits_menu_left_padding"
-        android:paddingEnd="@dimen/dialpad_digits_menu_right_padding"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:background="@drawable/btn_dialpad_key"
         android:contentDescription="@string/description_dialpad_overflow"
         android:gravity="center"
         android:src="@drawable/quantum_ic_more_vert_vd_theme_24"
         android:tintMode="src_in"
         android:visibility="gone"
-        app:tint="@color/dialer_theme_color_light"
-        tools:visibility="visible"/>
+        app:tint="@color/dialer_theme_color_light" />
 
-      <FrameLayout android:layout_width="0dp"
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+      <TextView
+          android:id="@+id/digits_hint"
+          android:layout_width="match_parent"
           android:layout_height="match_parent"
-          android:layout_weight="1">
-        <TextView android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/digits_hint"
-            android:focusable="false"
-            android:gravity="center"
-            android:textSize="14sp"
-            android:textColor="?colorIcon"
-            android:visibility="gone"
-          />
-        <com.android.dialer.dialpadview.DigitsEditText
-            xmlns:ex="http://schemas.android.com/apk/res-auto"
-            android:id="@+id/digits"
-            android:textStyle="normal"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@android:color/transparent"
-            android:cursorVisible="false"
-            android:focusableInTouchMode="true"
-            android:fontFamily="@*android:string/config_bodyFontFamily"
-            android:freezesText="true"
-            android:gravity="center"
-            android:importantForAutofill="no"
-            android:maxLines="1"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:textColor="?attr/dialpad_text_color"
-            android:textCursorDrawable="@null"
-            android:textSize="?attr/dialpad_digits_adjustable_text_size"
-            ex:resizing_text_min_size="@dimen/dialpad_digits_text_min_size"/>
-      </FrameLayout>
+          android:focusable="false"
+          android:gravity="center"
+          android:maxLines="1"
+          android:ellipsize="end"
+          android:text="@string/zo_dialpad_empty_hint"
+          android:textSize="13.5sp"
+          android:textColor="?colorIcon"
+          android:visibility="visible"/>
+
+      <com.android.dialer.dialpadview.DigitsEditText
+          xmlns:ex="http://schemas.android.com/apk/res-auto"
+          android:id="@+id/digits"
+          android:textStyle="bold"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:background="@android:color/transparent"
+          android:cursorVisible="false"
+          android:focusableInTouchMode="true"
+          android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+          android:freezesText="true"
+          android:gravity="center"
+          android:importantForAutofill="no"
+          android:maxLines="1"
+          android:scrollHorizontally="true"
+          android:singleLine="true"
+          android:textColor="?attr/dialpad_text_color"
+          android:textCursorDrawable="@null"
+          android:textSize="30sp"
+          ex:resizing_text_min_size="@dimen/dialpad_digits_text_min_size"/>
+    </FrameLayout>
+  </LinearLayout>
+
+  <Space
+      android:layout_width="match_parent"
+      android:layout_height="6dp"/>
+
+  <include layout="@layout/dialpad"/>
+
+  <!-- Bottom 3-Button Action Dock: [SIM Switcher] | [Wide Green Call Pill] | [Backspace] -->
+  <LinearLayout
+      android:id="@+id/zo_dialpad_actions_row"
+      android:layout_width="match_parent"
+      android:layout_height="56dp"
+      android:layout_marginTop="10dp"
+      android:layout_marginStart="4dp"
+      android:layout_marginEnd="4dp"
+      android:gravity="center_vertical"
+      android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/zo_dialpad_sim_btn"
+        android:layout_width="76dp"
+        android:layout_height="54dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+      <TextView
+          android:id="@+id/zo_dialpad_sim_label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:fontFamily="monospace"
+          android:maxLines="1"
+          android:text="SIM 1"
+          android:textSize="11sp"
+          android:textStyle="bold"/>
+
+      <TextView
+          android:id="@+id/zo_dialpad_sim_carrier"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:paddingStart="6dp"
+          android:paddingEnd="6dp"
+          android:paddingTop="1dp"
+          android:paddingBottom="1dp"
+          android:textSize="9sp"
+          android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/zo_dialpad_call_btn"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:clickable="true"
+        android:contentDescription="@string/description_dial_button"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+      <ImageView
+          android:id="@+id/zo_dialpad_call_icon"
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:layout_marginEnd="8dp"
+          android:importantForAccessibility="no"
+          android:src="@drawable/quantum_ic_call_vd_theme_24"/>
+
+      <TextView
+          android:id="@+id/zo_dialpad_call_text"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+          android:text="@string/zo_dialpad_call_btn"
+          android:textSize="15.5sp"
+          android:textStyle="bold"/>
+    </LinearLayout>
+
     <ImageButton
         android:id="@+id/deleteButton"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:paddingLeft="@dimen/dialpad_digits_padding"
-        android:paddingRight="@dimen/dialpad_digits_padding"
-        android:layout_margin="@dimen/dialpad_overflow_margin"
-        android:background="@drawable/btn_dialpad_key"
+        android:layout_width="76dp"
+        android:layout_height="54dp"
         android:contentDescription="@string/description_delete_button"
+        android:scaleType="centerInside"
         android:src="@drawable/quantum_ic_backspace_vd_theme_24"
         android:state_enabled="false"
         android:tintMode="src_in"
         app:tint="@color/dialer_theme_color_light" />
   </LinearLayout>
-
-  <View
-      android:layout_width="match_parent"
-      android:layout_height="1dp"
-      android:background="@android:color/transparent"/>
-
-  <Space
-      android:layout_width="match_parent"
-      android:layout_height="@dimen/dialpad_space_above_keys"/>
-
-  <include layout="@layout/dialpad"/>
-
-  <Space
-      android:layout_width="match_parent"
-      android:layout_height="@dimen/dialpad_space_below_keys"/>
 
 </com.android.dialer.dialpadview.DialpadView>

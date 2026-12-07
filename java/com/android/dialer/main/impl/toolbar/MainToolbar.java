@@ -24,6 +24,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
@@ -57,6 +58,9 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   @Nullable private View zoHeaderRow;
   @Nullable private TextView zoHeaderTitle;
   @Nullable private TextView zoStyleTogglePill;
+  @Nullable private View zoShieldPill;
+  @Nullable private ImageView zoShieldPillIcon;
+  @Nullable private TextView zoShieldPillText;
   @Nullable private ImageButton zoVaultPill;
 
   public MainToolbar(Context context, AttributeSet attrs) {
@@ -77,26 +81,39 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     zoHeaderRow = findViewById(R.id.zo_header_row);
     zoHeaderTitle = findViewById(R.id.zo_header_title);
     zoStyleTogglePill = findViewById(R.id.zo_style_toggle_pill);
+    zoShieldPill = findViewById(R.id.zo_shield_pill);
+    zoShieldPillIcon = findViewById(R.id.zo_shield_pill_icon);
+    zoShieldPillText = findViewById(R.id.zo_shield_pill_text);
     zoVaultPill = findViewById(R.id.zo_vault_pill);
     applyZeroOneStyle();
   }
 
   public void applyZeroOneStyle() {
     Context ctx = getContext();
+    boolean soft = ZeroOneStyleEngine.isSoftDepth(ctx);
     if (zoHeaderTitle != null) {
       zoHeaderTitle.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
     }
     if (zoStyleTogglePill != null) {
-      boolean soft = ZeroOneStyleEngine.isSoftDepth(ctx);
       zoStyleTogglePill.setText(
           soft ? R.string.zo_style_pill_soft_depth : R.string.zo_style_pill_expressive);
-      zoStyleTogglePill.setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(ctx));
+      zoStyleTogglePill.setTextColor(ZeroOneStyleEngine.getOnTertiaryContainer(ctx));
       zoStyleTogglePill.setBackground(
-          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ true));
+          ZeroOneStyleEngine.createTertiaryPillBackground(ctx));
       zoStyleTogglePill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
     }
+    if (zoShieldPill != null) {
+      int onTertiary = ZeroOneStyleEngine.getOnTertiaryContainer(ctx);
+      zoShieldPill.setBackground(ZeroOneStyleEngine.createTertiaryPillBackground(ctx));
+      zoShieldPill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
+      if (zoShieldPillIcon != null) {
+        zoShieldPillIcon.setImageTintList(ColorStateList.valueOf(onTertiary));
+      }
+      if (zoShieldPillText != null) {
+        zoShieldPillText.setTextColor(onTertiary);
+      }
+    }
     if (zoVaultPill != null) {
-      boolean soft = ZeroOneStyleEngine.isSoftDepth(ctx);
       zoVaultPill.setImageTintList(
           ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(ctx)));
       zoVaultPill.setBackground(
@@ -117,6 +134,12 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   public void setOnStyleToggleClickListener(@Nullable OnClickListener clickListener) {
     if (zoStyleTogglePill != null) {
       zoStyleTogglePill.setOnClickListener(clickListener);
+    }
+  }
+
+  public void setOnShieldClickListener(@Nullable OnClickListener clickListener) {
+    if (zoShieldPill != null) {
+      zoShieldPill.setOnClickListener(clickListener);
     }
   }
 

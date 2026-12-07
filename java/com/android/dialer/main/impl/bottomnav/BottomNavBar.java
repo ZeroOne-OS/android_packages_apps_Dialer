@@ -61,7 +61,9 @@ public final class BottomNavBar extends LinearLayout {
   private BottomNavItem speedDial;
   private BottomNavItem callLog;
   private BottomNavItem contacts;
+  private BottomNavItem zoVault;
   private BottomNavItem voicemail;
+  @Nullable private View.OnClickListener vaultClickListener;
   private @TabIndex int selectedTab;
 
   public BottomNavBar(Context context, @Nullable AttributeSet attrs) {
@@ -74,14 +76,25 @@ public final class BottomNavBar extends LinearLayout {
     speedDial = findViewById(R.id.speed_dial_tab);
     callLog = findViewById(R.id.call_log_tab);
     contacts = findViewById(R.id.contacts_tab);
+    zoVault = findViewById(R.id.zo_vault_tab);
     voicemail = findViewById(R.id.voicemail_tab);
 
     speedDial.setup(R.string.tab_title_speed_dial, R.drawable.quantum_ic_star_outline_vd_theme_24,
             R.drawable.quantum_ic_star_vd_theme_24);
-    callLog.setup(R.string.tab_title_call_history, R.drawable.quantum_ic_access_time_vd_theme_24,
+    callLog.setup(R.string.zo_tab_recents, R.drawable.quantum_ic_access_time_vd_theme_24,
             R.drawable.quantum_ic_clock_filled_vd_theme_24);
     contacts.setup(R.string.tab_all_contacts, R.drawable.quantum_ic_people_outline_vd_theme_24,
             R.drawable.quantum_ic_people_vd_theme_24);
+    if (zoVault != null) {
+      zoVault.setup(R.string.zo_tab_vault, R.drawable.quantum_ic_mic_vd_theme_24,
+              R.drawable.quantum_ic_mic_vd_theme_24);
+      zoVault.setOnClickListener(v -> {
+        ZeroOneStyleEngine.animateSpringBounce(zoVault);
+        if (vaultClickListener != null) {
+          vaultClickListener.onClick(v);
+        }
+      });
+    }
     voicemail.setup(R.string.tab_title_voicemail, R.drawable.quantum_ic_voicemail_vd_theme_24,
             R.drawable.quantum_ic_voicemail_vd_theme_24);
 
@@ -113,14 +126,24 @@ public final class BottomNavBar extends LinearLayout {
       speedDial.applyZeroOneStyle();
       callLog.applyZeroOneStyle();
       contacts.applyZeroOneStyle();
+      if (zoVault != null) {
+        zoVault.applyZeroOneStyle();
+      }
       voicemail.applyZeroOneStyle();
     }
+  }
+
+  public void setOnVaultTabClickListener(@Nullable View.OnClickListener listener) {
+    this.vaultClickListener = listener;
   }
 
   private void setSelected(View view) {
     speedDial.setSelected(view == speedDial);
     callLog.setSelected(view == callLog);
     contacts.setSelected(view == contacts);
+    if (zoVault != null) {
+      zoVault.setSelected(false);
+    }
     voicemail.setSelected(view == voicemail);
   }
 

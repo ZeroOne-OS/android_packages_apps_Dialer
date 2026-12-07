@@ -23,9 +23,14 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
+import android.graphics.Typeface;
 import android.graphics.drawable.RippleDrawable;
 import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.text.style.TtsSpan;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -37,6 +42,7 @@ import android.view.ViewTreeObserver.OnPreDrawListener;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -46,6 +52,7 @@ import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.i18n.LocaleUtils;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -163,20 +170,108 @@ public class DialpadView extends LinearLayout {
 
   public void applyZeroOneStyle() {
     Context ctx = getContext();
-    setBackground(ZeroOneStyleEngine.createDialpadSheetBackground(ctx));
-    setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 14f : 10f));
+    setBackground(ZeroOneStyleEngine.createDialpadFloatingSheetBackground(ctx));
+    setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 16f : 12f));
     for (int id : BUTTON_IDS) {
       View key = findViewById(id);
       if (key != null) {
         key.setBackground(ZeroOneStyleEngine.createDialpadKeyBackground(ctx));
       }
     }
+    if (digits != null) {
+      digits.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
+    }
+    if (digitsHint != null) {
+      digitsHint.setTextColor(ZeroOneStyleEngine.getTextSecondary(ctx));
+    }
     if (delete != null) {
-      delete.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+      delete.setBackground(ZeroOneStyleEngine.createDialpadActionTileBackground(ctx));
+      delete.setImageTintList(ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(ctx)));
     }
     if (overflowMenuButton != null) {
       overflowMenuButton.setBackground(
           ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+    }
+
+    View simBtn = findViewById(R.id.zo_dialpad_sim_btn);
+    if (simBtn != null) {
+      simBtn.setBackground(ZeroOneStyleEngine.createDialpadActionTileBackground(ctx));
+    }
+    TextView simLabel = findViewById(R.id.zo_dialpad_sim_label);
+    if (simLabel != null) {
+      simLabel.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
+    }
+    TextView simCarrier = findViewById(R.id.zo_dialpad_sim_carrier);
+    if (simCarrier != null) {
+      simCarrier.setBackground(
+          ZeroOneStyleEngine.createMiniBadgeBackground(
+              ctx, ZeroOneStyleEngine.getTertiaryContainer(ctx)));
+      simCarrier.setTextColor(ZeroOneStyleEngine.getOnTertiaryContainer(ctx));
+    }
+
+    View callBtn = findViewById(R.id.zo_dialpad_call_btn);
+    if (callBtn != null) {
+      callBtn.setBackground(ZeroOneStyleEngine.createDialpadCallPillBackground(ctx));
+      callBtn.setElevation(ZeroOneStyleEngine.dp(ctx, 6f));
+    }
+    int onSuccess = ZeroOneStyleEngine.getOnSuccess(ctx);
+    ImageView callIcon = findViewById(R.id.zo_dialpad_call_icon);
+    if (callIcon != null) {
+      callIcon.setImageTintList(ColorStateList.valueOf(onSuccess));
+    }
+    TextView callText = findViewById(R.id.zo_dialpad_call_text);
+    if (callText != null) {
+      callText.setTextColor(onSuccess);
+    }
+
+    refreshSpeedDialLabels();
+  }
+
+  /** Appends accent-colored Speed Dial contact first names ("ABC · Nadia") on keys 2-9. */
+  public void refreshSpeedDialLabels() {
+    Context ctx = getContext();
+    int primaryColor = ZeroOneStyleEngine.getPrimary(ctx);
+    int mutedColor = ZeroOneStyleEngine.getTextSecondary(ctx);
+    int[] digitIds = new int[] {
+        R.id.two, R.id.three, R.id.four, R.id.five,
+        R.id.six, R.id.seven, R.id.eight, R.id.nine
+    };
+    for (int idx = 0; idx < digitIds.length; idx++) {
+      int digit = idx + 2;
+      View key = findViewById(digitIds[idx]);
+      if (key == null) {
+        continue;
+      }
+      TextView lettersTv = key.findViewById(R.id.dialpad_key_letters);
+      if (lettersTv == null) {
+        continue;
+      }
+      String baseLetters = primaryLettersMapping[digit];
+      String speedName = ZeroOneVipSpeedDialHelper.getCachedSpeedDialFirstName(digit);
+      if (!TextUtils.isEmpty(speedName)) {
+        String combined = baseLetters + " · " + speedName;
+        SpannableString ss = new SpannableString(combined);
+        int nameStart = baseLetters.length() + 3;
+        ss.setSpan(
+            new ForegroundColorSpan(mutedColor),
+            0,
+            nameStart,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ss.setSpan(
+            new ForegroundColorSpan(primaryColor),
+            nameStart,
+            combined.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ss.setSpan(
+            new StyleSpan(Typeface.BOLD),
+            nameStart,
+            combined.length(),
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        lettersTv.setText(ss);
+      } else {
+        lettersTv.setText(baseLetters);
+        lettersTv.setTextColor(mutedColor);
+      }
     }
   }
 
@@ -279,7 +374,7 @@ public class DialpadView extends LinearLayout {
     View deleteButton = findViewById(R.id.deleteButton);
     deleteButton.setVisibility(canBeEdited ? View.VISIBLE : View.INVISIBLE);
     View overflowMenuButton = findViewById(R.id.dialpad_overflow);
-    overflowMenuButton.setVisibility(canBeEdited ? View.VISIBLE : View.GONE);
+    overflowMenuButton.setVisibility(View.GONE);
 
     EditText digits = (EditText) findViewById(R.id.digits);
     digits.setClickable(canBeEdited);

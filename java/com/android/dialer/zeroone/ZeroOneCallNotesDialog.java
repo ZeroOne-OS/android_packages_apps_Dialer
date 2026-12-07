@@ -31,6 +31,14 @@ public final class ZeroOneCallNotesDialog {
 
   public static void show(
       @NonNull Context context, @Nullable String phoneNumber, @Nullable String displayName) {
+    show(context, phoneNumber, displayName, null);
+  }
+
+  public static void show(
+      @NonNull Context context,
+      @Nullable String phoneNumber,
+      @Nullable String displayName,
+      @Nullable Runnable onSaved) {
     if (TextUtils.isEmpty(phoneNumber)) {
       Toast.makeText(context, R.string.zo_call_notes_no_number, Toast.LENGTH_SHORT).show();
       return;
@@ -64,6 +72,9 @@ public final class ZeroOneCallNotesDialog {
         .setPositiveButton(R.string.zo_save, (d, w) -> {
           ZeroOneDialerPrefs.setCallNote(context, phoneNumber, input.getText().toString());
           Toast.makeText(context, R.string.zo_call_notes_saved, Toast.LENGTH_SHORT).show();
+          if (onSaved != null) {
+            onSaved.run();
+          }
         })
         .setNeutralButton(R.string.zo_copy, (d, w) -> {
           String text = input.getText().toString().trim();

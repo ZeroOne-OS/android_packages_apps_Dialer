@@ -47,36 +47,67 @@
           android:layout_weight="1"
           android:ellipsize="end"
           android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-          android:letterSpacing="-0.025"
+          android:letterSpacing="-0.03"
           android:maxLines="1"
           android:text="@string/zo_header_phone"
           android:textColor="?android:attr/textColorPrimary"
-          android:textSize="26sp"
+          android:textSize="28sp"
           android:textStyle="bold" />
 
       <TextView
           android:id="@+id/zo_style_toggle_pill"
           android:layout_width="wrap_content"
-          android:layout_height="34dp"
-          android:layout_marginEnd="8dp"
+          android:layout_height="32dp"
+          android:layout_marginEnd="6dp"
           android:clickable="true"
           android:focusable="true"
           android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
           android:gravity="center"
-          android:paddingStart="12dp"
-          android:paddingEnd="12dp"
+          android:paddingStart="11dp"
+          android:paddingEnd="11dp"
           android:text="@string/zo_style_pill_expressive"
-          android:textSize="12sp"
+          android:textSize="11.5sp"
           android:textStyle="bold" />
+
+      <LinearLayout
+          android:id="@+id/zo_shield_pill"
+          android:layout_width="wrap_content"
+          android:layout_height="32dp"
+          android:layout_marginEnd="6dp"
+          android:clickable="true"
+          android:contentDescription="@string/zo_shield_pill_desc"
+          android:focusable="true"
+          android:gravity="center"
+          android:orientation="horizontal"
+          android:paddingStart="10dp"
+          android:paddingEnd="11dp">
+
+        <ImageView
+            android:id="@+id/zo_shield_pill_icon"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_zo_shield" />
+
+        <TextView
+            android:id="@+id/zo_shield_pill_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+            android:text="@string/zo_shield_pill"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+      </LinearLayout>
 
       <ImageButton
           android:id="@+id/zo_vault_pill"
-          android:layout_width="36dp"
-          android:layout_height="36dp"
+          android:layout_width="34dp"
+          android:layout_height="34dp"
           android:contentDescription="@string/zo_vault_pill_desc"
           android:scaleType="centerInside"
           android:padding="8dp"
-          android:src="@drawable/quantum_ic_mic_vd_theme_24" />
+          android:src="@drawable/quantum_ic_call_vd_theme_24" />
     </LinearLayout>
 
     <FrameLayout
@@ -120,8 +151,8 @@
               android:layout_centerVertical="true"
               android:layout_toEndOf="@+id/search_magnifying_glass"
               android:layout_toStartOf="@+id/voice_search_button"
-              android:text="@string/dialer_hint_find_contact"
-              android:textSize="15.5sp"
+              android:text="@string/zo_search_hint"
+              android:textSize="14sp"
               style="@style/Dialer.TextAppearance.Secondary"/>
 
           <ImageView
