@@ -37,6 +37,7 @@ import com.android.dialer.glidephotomanager.PhotoInfo;
 import com.android.dialer.speeddial.database.SpeedDialEntry.Channel;
 import com.android.dialer.speeddial.draghelper.SpeedDialFavoritesViewHolderOnTouchListener;
 import com.android.dialer.speeddial.loader.SpeedDialUiItem;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** ViewHolder for starred/favorite contacts in {@link SpeedDialFragment}. */
 public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
@@ -68,6 +69,11 @@ public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
             ViewConfiguration.get(view.getContext()), helper, this, this));
     photoView.setClickable(false);
     this.listener = listener;
+    view.setBackground(
+        ZeroOneStyleEngine.createCardBackground(view.getContext(), false, 24f, 24f));
+    view.setElevation(
+        ZeroOneStyleEngine.dp(
+            view.getContext(), ZeroOneStyleEngine.isSoftDepth(view.getContext()) ? 3f : 0f));
   }
 
   public void bind(Context context, SpeedDialUiItem speedDialUiItem) {
@@ -105,6 +111,7 @@ public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
 
   @Override
   public void onClick(View v) {
+    ZeroOneStyleEngine.animateSpringBounce(v);
     if (speedDialUiItem.defaultChannel() != null) {
       listener.onClick(speedDialUiItem.defaultChannel());
     } else {

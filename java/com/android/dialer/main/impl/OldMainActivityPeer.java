@@ -41,6 +41,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -91,6 +92,9 @@ import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.util.TransactionSafeActivity;
 import com.android.dialer.voicemailstatus.VisualVoicemailEnabledChecker;
 import com.android.dialer.voicemailstatus.VoicemailStatusHelper;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.voicemail.VoicemailComponent;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -153,6 +157,8 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   private SupportUiListener<String> getLastOutgoingCallListener;
   private SupportUiListener<Integer> missedCallObserverUiListener;
   private View bottomSheet;
+  private String appliedUiStyle;
+  private boolean appliedAmoledDark;
 
   static boolean isShowTabIntent(Intent intent) {
     return ACTION_SHOW_TAB.equals(intent.getAction()) && intent.hasExtra(EXTRA_SHOW_TAB);
@@ -170,12 +176,18 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   public void onActivityCreate(Bundle savedInstanceState) {
     LogUtil.enterBlock("OldMainActivityPeer.onActivityCreate");
     setTheme();
+    appliedUiStyle = ZeroOneDialerPrefs.getUiStyle(activity);
+    appliedAmoledDark = ZeroOneDialerPrefs.isAmoledDarkEnabled(activity);
     activity.setContentView(R.layout.main_activity);
     initUiListeners();
     initLayout(savedInstanceState);
     SmartDialPrefix.initializeNanpSettings(activity);
 
-    activity.setupInsets(activity.findViewById(R.id.root_layout));
+    View rootLayout = activity.findViewById(R.id.root_layout);
+    rootLayout.setBackground(ZeroOneStyleEngine.createCanvasBackground(activity));
+    activity.getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+    activity.getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+    activity.setupInsets(rootLayout);
   }
 
   /** should be called before {@link AppCompatActivity#setContentView(int)}. */
@@ -214,8 +226,10 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
 
     FloatingActionButton fab = activity.findViewById(R.id.fab);
+    ZeroOneStyleEngine.styleDetachedFab(fab);
     fab.setOnClickListener(
         v -> {
+          ZeroOneStyleEngine.animateSpringBounce(fab);
           searchController.showDialpad(true);
           if (callLogAdapterOnActionModeStateChangedListener.isEnabled) {
             LogUtil.i("OldMainActivityPeer.onFabClicked", "closing multiselect");
@@ -225,6 +239,22 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
 
     MainToolbar toolbar = activity.findViewById(R.id.toolbar);
     toolbar.maybeShowSimulator(activity);
+    toolbar.setOnStyleToggleClickListener(
+        v -> {
+          ZeroOneStyleEngine.animateSpringBounce(v);
+          String nextStyle = ZeroOneDialerPrefs.toggleUiStyle(activity);
+          int msgRes =
+              ZeroOneDialerPrefs.UI_STYLE_SOFT_DEPTH.equals(nextStyle)
+                  ? R.string.zo_style_switched_soft_depth
+                  : R.string.zo_style_switched_expressive;
+          Toast.makeText(activity, msgRes, Toast.LENGTH_SHORT).show();
+          activity.recreate();
+        });
+    toolbar.setOnVaultClickListener(
+        v -> {
+          ZeroOneStyleEngine.animateSpringBounce(v);
+          activity.startActivity(new Intent(activity, ZeroOneRecordingsActivity.class));
+        });
     activity.setSupportActionBar(activity.findViewById(R.id.toolbar));
 
     bottomNav = activity.findViewById(R.id.bottom_nav_bar);
@@ -411,6 +441,14 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   @Override
   public void onActivityResume() {
     LogUtil.enterBlock("MainBottomNavBarBottomNavTabListener.onActivityResume");
+    String currentStyle = ZeroOneDialerPrefs.getUiStyle(activity);
+    boolean currentAmoled = ZeroOneDialerPrefs.isAmoledDarkEnabled(activity);
+    if (!currentStyle.equals(appliedUiStyle) || currentAmoled != appliedAmoledDark) {
+      appliedUiStyle = currentStyle;
+      appliedAmoledDark = currentAmoled;
+      activity.recreate();
+      return;
+    }
     callLogFragmentListener.onActivityResume();
     // Start the thread that updates the smart dial database if the activity is recreated with a
     // language change.
@@ -830,21 +868,25 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     @Override
     public void onSpeedDialSelected() {
       setCurrentTab(TabIndex.SPEED_DIAL);
+      toolbar.setHeaderTitle(R.string.tab_title_speed_dial);
     }
 
     @Override
     public void onCallLogSelected() {
       setCurrentTab(TabIndex.CALL_LOG);
+      toolbar.setHeaderTitle(R.string.zo_header_phone);
     }
 
     @Override
     public void onContactsSelected() {
       setCurrentTab(TabIndex.CONTACTS);
+      toolbar.setHeaderTitle(R.string.tab_all_contacts);
     }
 
     @Override
     public void onVoicemailSelected() {
       setCurrentTab(TabIndex.VOICEMAIL);
+      toolbar.setHeaderTitle(R.string.tab_title_voicemail);
     }
 
     private void markMissedCallsAsReadAndRemoveNotification() {

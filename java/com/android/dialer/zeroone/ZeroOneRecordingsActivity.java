@@ -34,6 +34,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.dialer.R;
 import com.android.dialer.app.BaseActivity;
+import com.android.dialer.app.settings.DialerSettingsActivity;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -74,6 +75,7 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
 
   private RecyclerView mRecyclerView;
   private TextView mEmptyView;
+  private TextView mHeroSubtitle;
   private RecordingsAdapter mAdapter;
   private final List<RecordingItem> mItems = new ArrayList<>();
 
@@ -96,6 +98,11 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.zeroone_recordings_activity);
 
+    View mainLayout = findViewById(R.id.main_layout);
+    mainLayout.setBackground(ZeroOneStyleEngine.createCanvasBackground(this));
+    getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+    getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+
     Toolbar toolbar = findViewById(R.id.zo_recordings_toolbar);
     setSupportActionBar(toolbar);
     if (getSupportActionBar() != null) {
@@ -104,14 +111,59 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
     }
     toolbar.setNavigationOnClickListener(v -> finish());
 
+    View heroCard = findViewById(R.id.zo_vault_hero_card);
+    TextView heroTitle = findViewById(R.id.zo_vault_hero_title);
+    mHeroSubtitle = findViewById(R.id.zo_vault_hero_subtitle);
+    TextView studioBtn = findViewById(R.id.zo_vault_studio_btn);
+    if (heroCard != null) {
+      heroCard.setBackground(ZeroOneStyleEngine.createVaultHeroBackground(this));
+      heroCard.setElevation(
+          ZeroOneStyleEngine.dp(this, ZeroOneStyleEngine.isSoftDepth(this) ? 4f : 0f));
+    }
+    if (heroTitle != null) {
+      heroTitle.setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(this));
+    }
+    if (mHeroSubtitle != null) {
+      mHeroSubtitle.setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(this));
+      mHeroSubtitle.setAlpha(0.84f);
+    }
+    if (studioBtn != null) {
+      studioBtn.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(this, /* accent= */ false));
+      studioBtn.setTextColor(ZeroOneStyleEngine.getTextPrimary(this));
+      studioBtn.setOnClickListener(
+          v -> {
+            ZeroOneStyleEngine.animateSpringBounce(v);
+            startActivity(new Intent(this, DialerSettingsActivity.class));
+          });
+    }
+
     mEmptyView = findViewById(R.id.zo_recordings_empty);
     mRecyclerView = findViewById(R.id.zo_recordings_list);
     mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
     mAdapter = new RecordingsAdapter();
     mRecyclerView.setAdapter(mAdapter);
 
-    setupInsets(findViewById(R.id.main_layout));
+    setupInsets(mainLayout);
+    updateVaultHeroSummary();
     loadRecordingsAsync();
+  }
+
+  private void updateVaultHeroSummary() {
+    if (mHeroSubtitle == null) {
+      return;
+    }
+    String modeVal = ZeroOneDialerPrefs.getAutoRecordMode(this);
+    String[] values = getResources().getStringArray(R.array.zo_auto_record_mode_values);
+    String[] entries = getResources().getStringArray(R.array.zo_auto_record_mode_entries);
+    String modeLabel = modeVal;
+    for (int i = 0; i < values.length && i < entries.length; i++) {
+      if (values[i].equals(modeVal)) {
+        modeLabel = entries[i];
+        break;
+      }
+    }
+    mHeroSubtitle.setText(getString(R.string.zo_vault_hero_subtitle, mItems.size(), modeLabel));
   }
 
   @Override
@@ -128,6 +180,7 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
         mItems.clear();
         mItems.addAll(loaded);
         mEmptyView.setVisibility(mItems.isEmpty() ? View.VISIBLE : View.GONE);
+        updateVaultHeroSummary();
         mAdapter.notifyDataSetChanged();
       });
     }).start();
@@ -281,6 +334,17 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
 
       boolean isCurrent = mPlayingId == item.id && mPlayer != null;
       boolean isPlaying = isCurrent && mPlayer.isPlaying();
+      if (h.cardSurface != null) {
+        h.cardSurface.setBackground(
+            ZeroOneStyleEngine.createCardBackground(
+                ZeroOneRecordingsActivity.this, isCurrent, 22f, 22f));
+        h.cardSurface.setElevation(
+            ZeroOneStyleEngine.dp(
+                ZeroOneRecordingsActivity.this,
+                ZeroOneStyleEngine.isSoftDepth(ZeroOneRecordingsActivity.this)
+                    ? (isCurrent ? 5f : 2.5f)
+                    : 0f));
+      }
       h.playBtn.setText(isPlaying ? R.string.zo_pause : R.string.zo_play);
       h.playBtn.setOnClickListener(v -> togglePlay(item));
       h.shareBtn.setOnClickListener(v -> shareRecording(item));
@@ -320,6 +384,7 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
     }
 
     final class Holder extends RecyclerView.ViewHolder {
+      final View cardSurface;
       final TextView title;
       final TextView subtitle;
       final Button playBtn;
@@ -331,6 +396,7 @@ public class ZeroOneRecordingsActivity extends BaseActivity {
 
       Holder(@NonNull View itemView) {
         super(itemView);
+        cardSurface = itemView.findViewById(R.id.zo_rec_card_surface);
         title = itemView.findViewById(R.id.zo_rec_title);
         subtitle = itemView.findViewById(R.id.zo_rec_subtitle);
         playBtn = itemView.findViewById(R.id.zo_rec_play_btn);

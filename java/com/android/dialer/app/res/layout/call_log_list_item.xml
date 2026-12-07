@@ -40,6 +40,7 @@
     style="@style/CallLogCardStyle">
 
     <LinearLayout
+      android:id="@+id/zo_call_card_surface"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="vertical">
@@ -49,10 +50,10 @@
         android:id="@+id/primary_action_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="@dimen/call_log_start_margin"
-        android:paddingEnd="@dimen/call_log_outer_margin"
-        android:paddingTop="@dimen/call_log_vertical_padding"
-        android:paddingBottom="@dimen/call_log_vertical_padding"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="13dp"
+        android:paddingBottom="13dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:focusable="true"
@@ -62,7 +63,7 @@
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top"
+            android:layout_gravity="center_vertical"
             >
 
           <com.android.dialer.app.calllog.DialerQuickContactBadge
@@ -91,14 +92,15 @@
           android:layout_weight="1"
           android:orientation="vertical"
           android:gravity="center_vertical"
-          android:layout_marginStart="@dimen/call_log_list_item_info_margin_start">
+          android:layout_marginStart="14dp">
 
           <com.android.dialer.widget.BidiTextView
             android:id="@+id/name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/call_log_name_margin_bottom"
+            android:layout_marginBottom="3dp"
             android:layout_marginEnd="@dimen/call_log_icon_margin"
+            android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
             style="@style/Dialer.TextAppearance.Primary.Ellipsize"/>
 
           <LinearLayout
@@ -142,15 +144,31 @@
             android:visibility="gone"
             style="Dialer.TextAppearance.Secondary2.Ellipsize"/>
 
+          <TextView
+            android:id="@+id/zo_call_note_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="@dimen/call_log_icon_margin"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:textSize="11.5sp"
+            android:visibility="gone"/>
+
         </LinearLayout>
 
         <ImageView
           android:id="@+id/primary_action_button"
-          android:layout_width="@dimen/call_log_list_item_primary_action_dimen"
-          android:layout_height="@dimen/call_log_list_item_primary_action_dimen"
+          android:layout_width="42dp"
+          android:layout_height="42dp"
           android:layout_gravity="center_vertical"
+          android:padding="10dp"
           android:background="?android:attr/selectableItemBackgroundBorderless"
-          android:scaleType="center"
+          android:scaleType="centerInside"
           android:visibility="gone"
           app:tint="?colorIcon" />
 

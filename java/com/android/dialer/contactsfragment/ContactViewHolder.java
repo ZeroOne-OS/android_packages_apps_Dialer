@@ -30,6 +30,7 @@ import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.contactsfragment.ContactsFragment.OnContactSelectedListener;
 import com.android.dialer.widget.BidiTextView;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** View holder for a contact. */
 final class ContactViewHolder extends RecyclerView.ViewHolder implements OnClickListener {
@@ -46,7 +47,13 @@ final class ContactViewHolder extends RecyclerView.ViewHolder implements OnClick
   ContactViewHolder(View itemView, OnContactSelectedListener onContactSelectedListener) {
     super(itemView);
     this.onContactSelectedListener = Assert.isNotNull(onContactSelectedListener);
-    itemView.findViewById(R.id.click_target).setOnClickListener(this);
+    View clickTarget = itemView.findViewById(R.id.click_target);
+    clickTarget.setOnClickListener(this);
+    clickTarget.setBackground(
+        ZeroOneStyleEngine.createCardBackground(itemView.getContext(), false, 20f, 20f));
+    clickTarget.setElevation(
+        ZeroOneStyleEngine.dp(
+            itemView.getContext(), ZeroOneStyleEngine.isSoftDepth(itemView.getContext()) ? 2f : 0f));
     header = itemView.findViewById(R.id.header);
     name = itemView.findViewById(R.id.contact_name);
     photo = itemView.findViewById(R.id.photo);

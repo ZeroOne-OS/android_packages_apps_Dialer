@@ -37,7 +37,7 @@ import androidx.annotation.StringRes;
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.MathUtil;
-import com.android.dialer.util.DialerUtils;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.answer.impl.utils.Interpolators;
 
 import com.google.android.material.navigation.NavigationBarItemView;
@@ -66,22 +66,37 @@ final class BottomNavItem extends LinearLayout {
   protected void onFinishInflate() {
     super.onFinishInflate();
     activeIndicatorView = findViewById(R.id.active_indicator);
-    activeIndicatorView.setBackgroundResource(R.drawable.pill);
+    activeIndicatorView.setBackground(
+        ZeroOneStyleEngine.createNavIndicatorBackground(getContext()));
     image = findViewById(R.id.bottom_nav_item_image);
     text = findViewById(R.id.bottom_nav_item_text);
     notificationBadge = findViewById(R.id.notification_badge);
     initialized = true;
   }
 
+  void applyZeroOneStyle() {
+    if (activeIndicatorView != null) {
+      activeIndicatorView.setBackground(
+          ZeroOneStyleEngine.createNavIndicatorBackground(getContext()));
+    }
+    setSelected(isSelected());
+  }
+
   @Override
   public void setSelected(boolean selected) {
     super.setSelected(selected);
-    int colorId = selected
-            ? DialerUtils.resolveColor(getContext(), android.R.attr.textColorPrimary)
-            : DialerUtils.resolveColor(getContext(), android.R.attr.textColorSecondary);
+    Context ctx = getContext();
+    int iconColor =
+        selected
+            ? ZeroOneStyleEngine.getOnPrimaryContainer(ctx)
+            : ZeroOneStyleEngine.getTextSecondary(ctx);
+    int labelColor =
+        selected
+            ? ZeroOneStyleEngine.getTextPrimary(ctx)
+            : ZeroOneStyleEngine.getTextSecondary(ctx);
     image.setImageResource(selected ? drawableResSelected : drawableRes);
-    image.setImageTintList(ColorStateList.valueOf(colorId));
-    text.setTextColor(colorId);
+    image.setImageTintList(ColorStateList.valueOf(iconColor));
+    text.setTextColor(labelColor);
 
     float newIndicatorProgress = selected ? 1F : 0F;
     maybeAnimateActiveIndicatorToProgress(newIndicatorProgress);

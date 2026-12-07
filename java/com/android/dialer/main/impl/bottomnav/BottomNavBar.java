@@ -29,6 +29,7 @@ import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.main.impl.MainActivity;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -84,10 +85,36 @@ public final class BottomNavBar extends LinearLayout {
     voicemail.setup(R.string.tab_title_voicemail, R.drawable.quantum_ic_voicemail_vd_theme_24,
             R.drawable.quantum_ic_voicemail_vd_theme_24);
 
-    speedDial.setOnClickListener(v -> selectTab(TabIndex.SPEED_DIAL));
-    callLog.setOnClickListener(v -> selectTab(TabIndex.CALL_LOG));
-    contacts.setOnClickListener(v -> selectTab(TabIndex.CONTACTS));
-    voicemail.setOnClickListener(v -> selectTab(TabIndex.VOICEMAIL));
+    speedDial.setOnClickListener(v -> {
+      ZeroOneStyleEngine.animateSpringBounce(speedDial);
+      selectTab(TabIndex.SPEED_DIAL);
+    });
+    callLog.setOnClickListener(v -> {
+      ZeroOneStyleEngine.animateSpringBounce(callLog);
+      selectTab(TabIndex.CALL_LOG);
+    });
+    contacts.setOnClickListener(v -> {
+      ZeroOneStyleEngine.animateSpringBounce(contacts);
+      selectTab(TabIndex.CONTACTS);
+    });
+    voicemail.setOnClickListener(v -> {
+      ZeroOneStyleEngine.animateSpringBounce(voicemail);
+      selectTab(TabIndex.VOICEMAIL);
+    });
+
+    applyZeroOneStyle();
+  }
+
+  public void applyZeroOneStyle() {
+    Context ctx = getContext();
+    setBackground(ZeroOneStyleEngine.createFloatingNavBackground(ctx));
+    setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 10f : 5f));
+    if (speedDial != null) {
+      speedDial.applyZeroOneStyle();
+      callLog.applyZeroOneStyle();
+      contacts.applyZeroOneStyle();
+      voicemail.applyZeroOneStyle();
+    }
   }
 
   private void setSelected(View view) {

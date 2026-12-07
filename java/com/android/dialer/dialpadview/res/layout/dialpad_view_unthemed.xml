@@ -27,7 +27,18 @@
     android:clickable="true"
     android:elevation="?attr/dialpad_elevation"
     android:layoutDirection="ltr"
+    android:paddingTop="8dp"
     android:orientation="vertical">
+
+  <!-- ZeroOne Phone 2.0 Sheet Grab Handle -->
+  <View
+      android:id="@+id/zo_dialpad_handle"
+      android:layout_width="38dp"
+      android:layout_height="4dp"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginBottom="6dp"
+      android:alpha="0.32"
+      android:background="@drawable/pill"/>
 
   <!-- Text field where call rate is displayed for ILD calls. -->
   <LinearLayout

@@ -89,6 +89,9 @@ import com.android.dialer.common.LogUtil;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneMessagingHelper;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.google.android.material.shape.CornerFamily;
+import com.google.android.material.shape.ShapeAppearanceModel;
 import com.android.dialer.common.concurrent.DialerExecutor;
 import com.android.dialer.common.concurrent.DialerExecutor.Worker;
 import com.android.dialer.common.concurrent.DialerExecutorComponent;
@@ -449,6 +452,13 @@ public class DialpadFragment extends Fragment
     dialpadChooser.setOnItemClickListener(this);
 
     floatingActionButton = fragmentView.findViewById(R.id.dialpad_floating_action_button);
+    floatingActionButton.setShapeAppearanceModel(
+        ShapeAppearanceModel.builder()
+            .setAllCorners(
+                CornerFamily.ROUNDED,
+                ZeroOneStyleEngine.dp(
+                    getContext(), ZeroOneStyleEngine.isSoftDepth(getContext()) ? 22f : 26f))
+            .build());
     floatingActionButton.setOnClickListener(this);
     floatingActionButtonController =
         new FloatingActionButtonController(getActivity(), floatingActionButton);

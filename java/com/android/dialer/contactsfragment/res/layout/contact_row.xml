@@ -18,7 +18,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/row_height">
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/row_height"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp">
 
   <include layout="@layout/header"/>
 
@@ -26,14 +29,15 @@
       android:id="@+id/click_target"
       android:orientation="horizontal"
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
+      android:layout_height="wrap_content"
+      android:minHeight="62dp"
       android:layout_marginStart="@dimen/header_width"
-      android:layout_marginEnd="@dimen/row_end_margin"
-      android:paddingTop="@dimen/row_top_bottom_padding"
-      android:paddingBottom="@dimen/row_top_bottom_padding"
-      android:paddingStart="@dimen/row_start_padding"
-      android:gravity="center_vertical"
-      android:background="?android:attr/selectableItemBackground">
+      android:layout_marginEnd="14dp"
+      android:paddingTop="10dp"
+      android:paddingBottom="10dp"
+      android:paddingStart="12dp"
+      android:paddingEnd="14dp"
+      android:gravity="center_vertical">
 
     <QuickContactBadge
         android:id="@+id/photo"
@@ -45,14 +49,14 @@
     <com.android.dialer.widget.BidiTextView
         android:id="@+id/contact_name"
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:paddingStart="@dimen/text_padding_start"
+        android:layout_height="wrap_content"
+        android:paddingStart="14dp"
         android:paddingEnd="@dimen/text_padding_end"
         android:maxLines="1"
         android:ellipsize="end"
         android:gravity="center_vertical"
-        android:textSize="@dimen/text_size"
+        android:textSize="15.5sp"
         android:textColor="?android:attr/textColorPrimary"
-        android:fontFamily="@*android:string/config_bodyFontFamily"/>
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"/>
   </LinearLayout>
 </FrameLayout>

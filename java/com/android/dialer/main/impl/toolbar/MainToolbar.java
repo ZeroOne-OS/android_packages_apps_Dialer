@@ -18,14 +18,17 @@
 package com.android.dialer.main.impl.toolbar;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.util.AttributeSet;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -34,6 +37,7 @@ import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.util.ViewUtil;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.util.Optional;
 
@@ -48,6 +52,10 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   private SearchBarListener listener;
   private MainToolbarMenu overflowMenu;
   private boolean hasGlobalLayoutListener;
+  @Nullable private View zoHeaderRow;
+  @Nullable private TextView zoHeaderTitle;
+  @Nullable private TextView zoStyleTogglePill;
+  @Nullable private ImageButton zoVaultPill;
 
   public MainToolbar(Context context, AttributeSet attrs) {
     super(context, attrs);
@@ -64,6 +72,56 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     optionsMenuButton.setOnTouchListener(overflowMenu.getDragToOpenListener());
 
     searchBar = findViewById(R.id.search_view_container);
+    zoHeaderRow = findViewById(R.id.zo_header_row);
+    zoHeaderTitle = findViewById(R.id.zo_header_title);
+    zoStyleTogglePill = findViewById(R.id.zo_style_toggle_pill);
+    zoVaultPill = findViewById(R.id.zo_vault_pill);
+    applyZeroOneStyle();
+  }
+
+  public void applyZeroOneStyle() {
+    Context ctx = getContext();
+    if (zoHeaderTitle != null) {
+      zoHeaderTitle.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
+    }
+    if (zoStyleTogglePill != null) {
+      boolean soft = ZeroOneStyleEngine.isSoftDepth(ctx);
+      zoStyleTogglePill.setText(
+          soft ? R.string.zo_style_pill_soft_depth : R.string.zo_style_pill_expressive);
+      zoStyleTogglePill.setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(ctx));
+      zoStyleTogglePill.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ true));
+      zoStyleTogglePill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
+    }
+    if (zoVaultPill != null) {
+      boolean soft = ZeroOneStyleEngine.isSoftDepth(ctx);
+      zoVaultPill.setImageTintList(
+          ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(ctx)));
+      zoVaultPill.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+      zoVaultPill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
+    }
+    if (searchBar != null) {
+      searchBar.applyZeroOneStyle();
+    }
+  }
+
+  public void setHeaderTitle(@StringRes int titleRes) {
+    if (zoHeaderTitle != null) {
+      zoHeaderTitle.setText(titleRes);
+    }
+  }
+
+  public void setOnStyleToggleClickListener(@Nullable OnClickListener clickListener) {
+    if (zoStyleTogglePill != null) {
+      zoStyleTogglePill.setOnClickListener(clickListener);
+    }
+  }
+
+  public void setOnVaultClickListener(@Nullable OnClickListener clickListener) {
+    if (zoVaultPill != null) {
+      zoVaultPill.setOnClickListener(clickListener);
+    }
   }
 
   @Override
@@ -133,11 +191,17 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
 
   /** @see SearchBarView#collapse(boolean) */
   public void collapse(boolean animate) {
+    if (zoHeaderRow != null) {
+      zoHeaderRow.setVisibility(View.VISIBLE);
+    }
     searchBar.collapse(animate);
   }
 
   /** @see SearchBarView#expand(boolean, Optional, boolean) */
   public void expand(boolean animate, Optional<String> text, boolean requestFocus) {
+    if (zoHeaderRow != null) {
+      zoHeaderRow.setVisibility(View.GONE);
+    }
     searchBar.expand(animate, text, requestFocus);
   }
 

@@ -38,6 +38,7 @@ import com.android.dialer.animation.AnimUtils;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.UiUtil;
 import com.android.dialer.util.DialerUtils;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.util.Optional;
 
@@ -86,6 +87,13 @@ final class SearchBarView extends FrameLayout {
     findViewById(R.id.search_back_button).setOnClickListener(v -> onSearchBackButtonClicked());
     clearButton.setOnClickListener(v -> onSearchClearButtonClicked());
     searchBox.addTextChangedListener(new SearchBoxTextWatcher());
+    applyZeroOneStyle();
+  }
+
+  /* package-private */ void applyZeroOneStyle() {
+    Context ctx = getContext();
+    setBackground(ZeroOneStyleEngine.createSearchPillBackground(ctx, isExpanded));
+    setElevation(ZeroOneStyleEngine.dp(ctx, !isExpanded && ZeroOneStyleEngine.isSoftDepth(ctx) ? 4f : 0f));
   }
 
   private void onSearchClearButtonClicked() {
@@ -144,7 +152,7 @@ final class SearchBarView extends FrameLayout {
             if (requestFocus) {
               searchBox.requestFocus();
             }
-            setBackgroundResource(R.drawable.search_bar_background);
+            applyZeroOneStyle();
           }
         });
     animator.start();
@@ -176,7 +184,7 @@ final class SearchBarView extends FrameLayout {
             super.onAnimationEnd(animation);
             searchBox.setText("");
             searchBoxExpanded.setVisibility(INVISIBLE);
-            setBackgroundResource(R.drawable.search_bar_background_rounded_corners);
+            applyZeroOneStyle();
           }
         });
     animator.start();

@@ -61,6 +61,7 @@ import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.widget.LockableViewPager;
 import com.android.dialer.zeroone.ZeroOneCallBlocker;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
 import com.android.incallui.call.CallList;
 import com.android.incallui.call.DialerCall;
@@ -222,7 +223,10 @@ public class InCallFragment extends Fragment
 
     View quickNotesButton = view.findViewById(R.id.incall_quick_notes);
     if (quickNotesButton != null) {
+      quickNotesButton.setBackground(
+          ZeroOneStyleEngine.createInCallTileBackground(requireContext()));
       quickNotesButton.setOnClickListener(v -> {
+        ZeroOneStyleEngine.animateSpringBounce(v);
         DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
         if (call == null) {
           call = CallList.getInstance().getFirstCall();

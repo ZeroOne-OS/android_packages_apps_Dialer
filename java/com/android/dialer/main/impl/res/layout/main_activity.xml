@@ -20,7 +20,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
   <!-- MainToolbar -->
   <include
@@ -32,7 +34,9 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:layout_below="@+id/toolbar"
-      android:layout_above="@+id/bottom_nav_bar">
+      android:layout_alignParentBottom="true"
+      android:clipChildren="false"
+      android:clipToPadding="false">
 
     <!-- Holds SpeedDial, Call Log, Contacts, Voicemail and Search fragments -->
     <FrameLayout
@@ -45,39 +49,48 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 
-    <com.android.dialer.widget.DialerFloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:layout_gravity="end|bottom"
-        android:forceDarkAllowed="false"
-        android:src="@drawable/quantum_ic_dialpad_vd_theme_24"
-        android:tint="@color/dialer_fab_icon_color"
-        app:tint="@color/dialer_fab_icon_color"
-        android:contentDescription="@string/dialpad_button_content_description"
-        app:backgroundTint="@color/dialer_theme_color_light"/>
-
     <include android:id="@+id/promotion_bottom_sheet"
         layout="@layout/promotion_bottom_sheet"/>
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-  <!-- BottomNavBar -->
+  <!-- Floating Pill BottomNavBar (ZeroOne Phone 2.0 Thumb-First Dock) -->
   <include
       android:id="@+id/bottom_nav_bar"
       layout="@layout/bottom_nav_bar_layout"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"/>
+      android:layout_height="64dp"
+      android:layout_alignParentStart="true"
+      android:layout_alignParentEnd="true"
+      android:layout_alignParentBottom="true"
+      android:layout_marginStart="14dp"
+      android:layout_marginEnd="88dp"
+      android:layout_marginBottom="12dp"/>
+
+  <!-- Detached Sculpted Dialpad Squircle FAB -->
+  <com.android.dialer.widget.DialerFloatingActionButton
+      android:id="@+id/fab"
+      android:layout_width="64dp"
+      android:layout_height="64dp"
+      android:layout_alignParentEnd="true"
+      android:layout_alignParentBottom="true"
+      android:layout_marginEnd="14dp"
+      android:layout_marginBottom="12dp"
+      android:forceDarkAllowed="false"
+      android:src="@drawable/quantum_ic_dialpad_vd_theme_24"
+      android:tint="@color/dialer_fab_icon_color"
+      app:tint="@color/dialer_fab_icon_color"
+      app:fabCustomSize="64dp"
+      app:maxImageSize="26dp"
+      android:contentDescription="@string/dialpad_button_content_description"
+      app:backgroundTint="@color/dialer_theme_color_light"/>
 
   <!-- Holds Dialpad fragment -->
   <FrameLayout
       android:id="@+id/dialpad_fragment_container"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:elevation="10dp"/>
+      android:elevation="16dp"/>
 
-  <!-- TODO(calderwoodra): investigate what this is for and why we want it. -->
   <!-- Host container for the contact tile drag shadow -->
   <FrameLayout
       android:id="@+id/activity_overlay"

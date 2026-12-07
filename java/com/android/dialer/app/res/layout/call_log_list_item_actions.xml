@@ -33,7 +33,85 @@
   <View
     android:layout_width="match_parent"
     android:layout_height="1dp"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
     android:background="@color/dialer_divider_line_color"/>
+
+  <!-- ZeroOne Quick Action Pills (WhatsApp, Telegram, Call Note, Copy) -->
+  <LinearLayout
+    android:id="@+id/zo_quick_actions_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+      android:id="@+id/zo_action_whatsapp"
+      android:layout_width="0dp"
+      android:layout_height="36dp"
+      android:layout_weight="1"
+      android:layout_marginEnd="6dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:maxLines="1"
+      android:ellipsize="end"
+      android:text="@string/zo_quick_wa"
+      android:textSize="12sp"
+      android:textStyle="bold"/>
+
+    <TextView
+      android:id="@+id/zo_action_telegram"
+      android:layout_width="0dp"
+      android:layout_height="36dp"
+      android:layout_weight="1"
+      android:layout_marginEnd="6dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:maxLines="1"
+      android:ellipsize="end"
+      android:text="@string/zo_quick_tg"
+      android:textSize="12sp"
+      android:textStyle="bold"/>
+
+    <TextView
+      android:id="@+id/zo_action_note"
+      android:layout_width="0dp"
+      android:layout_height="36dp"
+      android:layout_weight="1"
+      android:layout_marginEnd="6dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:maxLines="1"
+      android:ellipsize="end"
+      android:text="@string/zo_quick_note"
+      android:textSize="12sp"
+      android:textStyle="bold"/>
+
+    <TextView
+      android:id="@+id/zo_action_copy"
+      android:layout_width="0dp"
+      android:layout_height="36dp"
+      android:layout_weight="1"
+      android:clickable="true"
+      android:focusable="true"
+      android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+      android:gravity="center"
+      android:maxLines="1"
+      android:ellipsize="end"
+      android:text="@string/zo_copy"
+      android:textSize="12sp"
+      android:textStyle="bold"/>
+  </LinearLayout>
 
   <LinearLayout
     android:id="@+id/call_action"

@@ -991,10 +991,29 @@ public class CallLogAdapter extends GroupingListAdapter
       views.quickContactView.setVisibility(View.VISIBLE);
     }
     callLogListItemHelper.setPhoneCallDetails(views, details);
-    if (currentlyExpandedRowId == views.rowId) {
+    views.bindZeroOneCallNote();
+    boolean isExpanded = currentlyExpandedRowId == views.rowId;
+    boolean isFirstInGroup = views.dayGroupHeaderVisibility == View.VISIBLE;
+    int pos = views.getAdapterPosition();
+    boolean isLastInGroup = pos == RecyclerView.NO_POSITION || pos == getItemCount() - 1;
+    if (!isLastInGroup && pos >= 0 && pos + 1 < getItemCount()) {
+      try {
+        Cursor nextCursor = (Cursor) getItem(pos + 1);
+        if (nextCursor != null && !nextCursor.isClosed()) {
+          long nextRowId = nextCursor.getLong(CallLogQuery.ID);
+          isLastInGroup = getDayGroup(nextRowId) != getDayGroup(views.rowId);
+        }
+      } catch (Exception ignored) {
+        isLastInGroup = true;
+      }
+    }
+    float topRadius = (isExpanded || isFirstInGroup) ? 24f : 10f;
+    float bottomRadius = (isExpanded || isLastInGroup) ? 24f : 10f;
+    views.applyZeroOneCardStyle(isExpanded, topRadius, bottomRadius);
+    if (isExpanded) {
       // In case ViewHolders were added/removed, update the expanded position if the rowIds
       // match so that we can restore the correct expanded state on rebind.
-      currentlyExpandedPosition = views.getAdapterPosition();
+      currentlyExpandedPosition = pos;
       views.showActions(true);
     } else {
       views.showActions(false);

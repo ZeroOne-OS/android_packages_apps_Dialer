@@ -21,14 +21,13 @@ import android.Manifest.permission;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.animation.ArgbEvaluator;
 import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.Resources;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.provider.BlockedNumberContract;
 import android.provider.CallLog;
@@ -83,6 +82,10 @@ import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.CallUtil;
 import com.android.dialer.util.DialerUtils;
 import com.android.dialer.util.UriUtils;
+import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneMessagingHelper;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.lang.ref.WeakReference;
 
@@ -143,6 +146,15 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
   public View detailsButtonView;
   public View callWithNoteButtonView;
   public View sendVoicemailButtonView;
+  @Nullable public View zoCallCardSurface;
+  @Nullable public TextView zoCallNotePreview;
+  @Nullable public View zoQuickActionsRow;
+  @Nullable public TextView zoActionWhatsapp;
+  @Nullable public TextView zoActionTelegram;
+  @Nullable public TextView zoActionNote;
+  @Nullable public TextView zoActionCopy;
+  private float zoTopRadiusDp = 24f;
+  private float zoBottomRadiusDp = 24f;
   public final ImageView workIconView;
   public final ImageView checkBoxView;
   /**
@@ -264,6 +276,15 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     this.primaryActionButtonView = primaryActionButtonView;
     this.workIconView = rootView.findViewById(R.id.work_profile_icon);
     this.checkBoxView = rootView.findViewById(R.id.quick_contact_checkbox);
+    this.zoCallCardSurface = rootView.findViewById(R.id.zo_call_card_surface);
+    this.zoCallNotePreview = rootView.findViewById(R.id.zo_call_note_preview);
+
+    // ZeroOne Phone 2.0 call action pill styling
+    primaryActionButtonView.setBackground(
+        ZeroOneStyleEngine.createCallPillButtonBackground(context));
+    primaryActionButtonView.setImageTintList(
+        ColorStateList.valueOf(ZeroOneStyleEngine.getOnPrimaryContainer(context)));
+    applyZeroOneCardStyle(false, 24f, 24f);
 
     // Set text height to false on the TextViews so they don't have extra padding.
     phoneCallDetailsViews.nameView.setElegantTextHeight(false);
@@ -393,7 +414,59 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       sendVoicemailButtonView = actionsView.findViewById(R.id.share_voicemail);
       sendVoicemailButtonView.setOnClickListener(this);
 
+      zoQuickActionsRow = actionsView.findViewById(R.id.zo_quick_actions_row);
+      zoActionWhatsapp = actionsView.findViewById(R.id.zo_action_whatsapp);
+      zoActionTelegram = actionsView.findViewById(R.id.zo_action_telegram);
+      zoActionNote = actionsView.findViewById(R.id.zo_action_note);
+      zoActionCopy = actionsView.findViewById(R.id.zo_action_copy);
+      styleQuickActionPill(zoActionWhatsapp);
+      styleQuickActionPill(zoActionTelegram);
+      styleQuickActionPill(zoActionNote);
+      styleQuickActionPill(zoActionCopy);
+
       actionsView.setVisibility(View.GONE);
+    }
+  }
+
+  private void styleQuickActionPill(@Nullable TextView pill) {
+    if (pill == null) {
+      return;
+    }
+    pill.setBackground(ZeroOneStyleEngine.createQuickActionPillBackground(context));
+    pill.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+    pill.setOnClickListener(this);
+  }
+
+  public void applyZeroOneCardStyle(boolean expanded, float topRadiusDp, float bottomRadiusDp) {
+    zoTopRadiusDp = topRadiusDp;
+    zoBottomRadiusDp = bottomRadiusDp;
+    if (zoCallCardSurface != null) {
+      zoCallCardSurface.setBackground(
+          ZeroOneStyleEngine.createCardBackground(context, expanded, topRadiusDp, bottomRadiusDp));
+      zoCallCardSurface.setElevation(
+          ZeroOneStyleEngine.dp(
+              context,
+              ZeroOneStyleEngine.isSoftDepth(context)
+                  ? (expanded ? 6f : 2.5f)
+                  : (expanded ? 2f : 0f)));
+    }
+    callLogEntryView.setCardBackgroundColor(android.graphics.Color.TRANSPARENT);
+    callLogEntryView.setCardElevation(0f);
+  }
+
+  public void bindZeroOneCallNote() {
+    if (zoCallNotePreview == null) {
+      return;
+    }
+    String note = ZeroOneDialerPrefs.getCallNote(context, number);
+    if (TextUtils.isEmpty(note)) {
+      zoCallNotePreview.setVisibility(View.GONE);
+    } else {
+      zoCallNotePreview.setText(note);
+      zoCallNotePreview.setTextColor(ZeroOneStyleEngine.getOnSecondaryContainer(context));
+      zoCallNotePreview.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(context, /* accent= */ false));
+      zoCallNotePreview.setVisibility(View.VISIBLE);
     }
   }
 
@@ -644,6 +717,12 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     callWithNoteButtonView.setVisibility(
         supportsCallSubject && !isVoicemailNumber && info != null ? View.VISIBLE : View.GONE);
 
+    if (zoQuickActionsRow != null) {
+      boolean showQuick =
+          canPlaceCallToNumber && !isVoicemailNumber && !PhoneNumberHelper.isEmergencyNumber(context, number);
+      zoQuickActionsRow.setVisibility(showQuick ? View.VISIBLE : View.GONE);
+    }
+
     updateBlockReportActions(canPlaceCallToNumber, isVoicemailNumber);
   }
 
@@ -730,34 +809,26 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
   private void animateActions(boolean shouldExpand) {
     boolean isExpanded = actionsView.getVisibility() == View.VISIBLE;
     if (shouldExpand == isExpanded) {
+      applyZeroOneCardStyle(shouldExpand, zoTopRadiusDp, zoBottomRadiusDp);
       return;
     }
-    Resources res = context.getResources();
     actionsView.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
     int currentHeight = callLogEntryView.getMeasuredHeight();
     int additionalHeight = actionsView.getMeasuredHeight();
 
     int targetHeight;
-    int colorFrom, colorTo;
     TimeInterpolator interpolator;
     int targetVisibility;
-    float targetElevation;
     if (shouldExpand) {
       targetHeight = currentHeight + additionalHeight;
-      colorFrom = res.getColor(android.R.color.transparent, context.getTheme());
-      colorTo  = res.getColor(R.color.cardBackgroundColor, context.getTheme());
       interpolator = new AccelerateDecelerateInterpolator();
       targetVisibility = View.VISIBLE;
-      targetElevation = 4f;
+      applyZeroOneCardStyle(true, 24f, 24f);
     } else {
       targetHeight = currentHeight - additionalHeight;
-      colorFrom  = res.getColor(R.color.cardBackgroundColor, context.getTheme());
-      colorTo = res.getColor(android.R.color.transparent, context.getTheme());
       interpolator = new DecelerateInterpolator();
       targetVisibility = View.GONE;
-      targetElevation = 0f;
-      // need to do this before animating, otherwise the color changes are weird
-      callLogEntryView.setCardElevation(targetElevation);
+      applyZeroOneCardStyle(false, zoTopRadiusDp, zoBottomRadiusDp);
     }
 
     ValueAnimator heightAnimator = ValueAnimator.ofInt(currentHeight, targetHeight);
@@ -768,19 +839,14 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     heightAnimator.setInterpolator(interpolator);
     heightAnimator.setDuration(200);
 
-    ValueAnimator colorAnimator = ValueAnimator.ofObject(new ArgbEvaluator(), colorFrom, colorTo);
-    colorAnimator.setDuration(200);
-    colorAnimator.addUpdateListener(animator -> callLogEntryView.setCardBackgroundColor(
-            (int) animator.getAnimatedValue()));
-
     AnimatorSet animatorSet = new AnimatorSet();
-    animatorSet.playTogether(heightAnimator, colorAnimator);
+    animatorSet.play(heightAnimator);
     animatorSet.addListener(new AnimatorListenerAdapter() {
       @Override
       public void onAnimationEnd(Animator animation) {
         super.onAnimationEnd(animation);
         actionsView.setVisibility(targetVisibility);
-        callLogEntryView.setCardElevation(targetElevation);
+        applyZeroOneCardStyle(shouldExpand, zoTopRadiusDp, zoBottomRadiusDp);
 
         // we need to set this so we can expand again
         ViewGroup.LayoutParams params = callLogEntryView.getLayoutParams();
@@ -823,6 +889,31 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
     if (view.getId() == R.id.primary_action_button && !TextUtils.isEmpty(voicemailUri)) {
       voicemailPrimaryActionButtonClicked = true;
       expandCollapseListener.onClick(primaryActionView);
+      return;
+    }
+
+    if (view.getId() == R.id.zo_action_whatsapp) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      ZeroOneMessagingHelper.openWhatsApp(context, number);
+      return;
+    }
+
+    if (view.getId() == R.id.zo_action_telegram) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      ZeroOneMessagingHelper.openTelegram(context, number);
+      return;
+    }
+
+    if (view.getId() == R.id.zo_action_note) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      String displayName = nameOrNumber != null ? nameOrNumber.toString() : displayNumber;
+      ZeroOneCallNotesDialog.show(context, number, displayName);
+      return;
+    }
+
+    if (view.getId() == R.id.zo_action_copy) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
+      ClipboardUtils.copyText(context, null, number, true);
       return;
     }
 

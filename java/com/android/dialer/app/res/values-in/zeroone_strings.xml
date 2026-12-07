@@ -96,4 +96,33 @@
   <string name="zo_call_notes_hint">Tulis catatan cepat (rekening, alamat, pengingat)…</string>
   <string name="zo_call_notes_saved">Catatan panggilan disimpan</string>
   <string name="zo_call_notes_no_number">Tidak ada nomor telepon untuk catatan</string>
+
+  <string name="zo_cat_appearance">Tampilan visual</string>
+  <string name="zo_ui_style_title">Gaya visual Telepon</string>
+  <string-array name="zo_ui_style_entries">
+    <item>Material 3 Expressive</item>
+    <item>Soft Depth UI</item>
+  </string-array>
+  <string name="zo_amoled_dark_title">Hitam pekat AMOLED</string>
+  <string name="zo_amoled_dark_summary">Gunakan latar belakang hitam murni saat mode gelap</string>
+
+  <string name="zo_style_pill_expressive">✦ M3</string>
+  <string name="zo_style_pill_soft_depth">◈ Soft</string>
+  <string name="zo_style_switched_expressive">Beralih ke Material 3 Expressive</string>
+  <string name="zo_style_switched_soft_depth">Beralih ke Soft Depth UI</string>
+  <string name="zo_header_phone">Telepon</string>
+  <string name="zo_vault_pill_desc">Rekaman panggilan &amp; brankas ZeroOne</string>
+
+  <string name="zo_filter_all">Semua</string>
+  <string name="zo_filter_missed">Tak terjawab</string>
+  <string name="zo_filter_incoming">Masuk</string>
+  <string name="zo_filter_outgoing">Keluar</string>
+  <string name="zo_filter_recordings">Rekaman</string>
+
+  <string name="zo_quick_wa">WhatsApp</string>
+  <string name="zo_quick_tg">Telegram</string>
+  <string name="zo_quick_note">Catatan</string>
+  <string name="zo_vault_hero_title">Brankas Panggilan</string>
+  <string name="zo_vault_hero_subtitle">%1$d rekaman · Rekam otomatis: %2$s</string>
+  <string name="zo_vault_open_studio">Studio</string>
 </resources>

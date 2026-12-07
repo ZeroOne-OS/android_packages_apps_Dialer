@@ -78,6 +78,8 @@ import com.android.dialer.theme.base.ThemeComponent;
 import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.widget.EmptyContentView;
 import com.android.dialer.widget.EmptyContentView.OnEmptyViewActionButtonClickedListener;
+import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.util.Arrays;
 
@@ -164,6 +166,12 @@ public class CallLogFragment extends Fragment
       };
   protected CallLogModalAlertManager modalAlertManager;
   private ViewGroup modalAlertView;
+  @Nullable private View zoFilterChipsScroll;
+  @Nullable private TextView zoChipAll;
+  @Nullable private TextView zoChipMissed;
+  @Nullable private TextView zoChipIncoming;
+  @Nullable private TextView zoChipOutgoing;
+  @Nullable private TextView zoChipRecordings;
 
   private final ActivityResultLauncher<String[]> permissionLauncher = registerForActivityResult(
           new ActivityResultContracts.RequestMultiplePermissions(),
@@ -392,6 +400,85 @@ public class CallLogFragment extends Fragment
     multiSelectUnSelectAllViewContent.setOnClickListener(null);
     selectUnselectAllIcon.setOnClickListener(this);
     selectUnselectAllViewText.setOnClickListener(this);
+
+    setupZeroOneFilterChips(view);
+  }
+
+  private void setupZeroOneFilterChips(@NonNull View view) {
+    zoFilterChipsScroll = view.findViewById(R.id.zo_filter_chips_scroll);
+    if (zoFilterChipsScroll == null) {
+      return;
+    }
+    boolean showChips = !isCallLogActivity && callTypeFilter != Calls.VOICEMAIL_TYPE;
+    zoFilterChipsScroll.setVisibility(showChips ? View.VISIBLE : View.GONE);
+    if (!showChips) {
+      return;
+    }
+
+    zoChipAll = view.findViewById(R.id.zo_chip_all);
+    zoChipMissed = view.findViewById(R.id.zo_chip_missed);
+    zoChipIncoming = view.findViewById(R.id.zo_chip_incoming);
+    zoChipOutgoing = view.findViewById(R.id.zo_chip_outgoing);
+    zoChipRecordings = view.findViewById(R.id.zo_chip_recordings);
+
+    bindFilterChip(zoChipAll, CallLogQueryHandler.CALL_TYPE_ALL);
+    bindFilterChip(zoChipMissed, Calls.MISSED_TYPE);
+    bindFilterChip(zoChipIncoming, Calls.INCOMING_TYPE);
+    bindFilterChip(zoChipOutgoing, Calls.OUTGOING_TYPE);
+
+    if (zoChipRecordings != null) {
+      zoChipRecordings.setOnClickListener(
+          v -> {
+            ZeroOneStyleEngine.animateSpringBounce(v);
+            Context ctx = getContext();
+            if (ctx != null) {
+              ctx.startActivity(new Intent(ctx, ZeroOneRecordingsActivity.class));
+            }
+          });
+    }
+    updateZeroOneFilterChipStyles();
+  }
+
+  private void bindFilterChip(@Nullable TextView chip, int targetFilter) {
+    if (chip == null) {
+      return;
+    }
+    chip.setOnClickListener(
+        v -> {
+          ZeroOneStyleEngine.animateSpringBounce(v);
+          if (callTypeFilter != targetFilter) {
+            callTypeFilter = targetFilter;
+            refreshDataRequired = true;
+            updateEmptyMessage(callTypeFilter);
+            updateZeroOneFilterChipStyles();
+            refreshData();
+          }
+        });
+  }
+
+  private void updateZeroOneFilterChipStyles() {
+    Context ctx = getContext();
+    if (ctx == null || zoFilterChipsScroll == null || zoFilterChipsScroll.getVisibility() != View.VISIBLE) {
+      return;
+    }
+    styleFilterChip(ctx, zoChipAll, callTypeFilter == CallLogQueryHandler.CALL_TYPE_ALL);
+    styleFilterChip(ctx, zoChipMissed, callTypeFilter == Calls.MISSED_TYPE);
+    styleFilterChip(ctx, zoChipIncoming, callTypeFilter == Calls.INCOMING_TYPE);
+    styleFilterChip(ctx, zoChipOutgoing, callTypeFilter == Calls.OUTGOING_TYPE);
+    styleFilterChip(ctx, zoChipRecordings, false);
+  }
+
+  private static void styleFilterChip(
+      @NonNull Context ctx, @Nullable TextView chip, boolean active) {
+    if (chip == null) {
+      return;
+    }
+    chip.setBackground(ZeroOneStyleEngine.createChipBackground(ctx, active));
+    chip.setTextColor(
+        active
+            ? ZeroOneStyleEngine.getOnPrimaryContainer(ctx)
+            : ZeroOneStyleEngine.getTextSecondary(ctx));
+    chip.setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 2.5f : 0f));
   }
 
   protected void setupData() {

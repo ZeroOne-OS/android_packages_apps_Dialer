@@ -549,6 +549,10 @@ public class MainSearchController implements SearchBarListener {
   }
 
   private void updateStatusBarColor(@AttrRes int colorAttribute) {
+      if (colorAttribute == android.R.attr.statusBarColor) {
+        activity.getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        return;
+      }
       int color = DialerUtils.resolveColor(activity, colorAttribute);
       activity.getWindow().setStatusBarColor(color);
   }

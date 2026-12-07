@@ -125,4 +125,38 @@
   <string name="zo_call_notes_hint">Write a quick note (account number, address, reminder)…</string>
   <string name="zo_call_notes_saved">Call note saved</string>
   <string name="zo_call_notes_no_number">No phone number available for notes</string>
+
+  <!-- ZeroOne Phone 2.0 Visual Style & Filter Chips -->
+  <string name="zo_cat_appearance">Visual appearance</string>
+  <string name="zo_ui_style_title">Dialer visual style</string>
+  <string-array name="zo_ui_style_entries">
+    <item>Material 3 Expressive</item>
+    <item>Soft Depth UI</item>
+  </string-array>
+  <string-array name="zo_ui_style_values" translatable="false">
+    <item>expressive</item>
+    <item>soft_depth</item>
+  </string-array>
+  <string name="zo_amoled_dark_title">AMOLED pure black</string>
+  <string name="zo_amoled_dark_summary">Use true black background in dark mode</string>
+
+  <string name="zo_style_pill_expressive">✦ M3</string>
+  <string name="zo_style_pill_soft_depth">◈ Soft</string>
+  <string name="zo_style_switched_expressive">Switched to Material 3 Expressive</string>
+  <string name="zo_style_switched_soft_depth">Switched to Soft Depth UI</string>
+  <string name="zo_header_phone">Phone</string>
+  <string name="zo_vault_pill_desc">Call recordings &amp; ZeroOne vault</string>
+
+  <string name="zo_filter_all">All</string>
+  <string name="zo_filter_missed">Missed</string>
+  <string name="zo_filter_incoming">Incoming</string>
+  <string name="zo_filter_outgoing">Outgoing</string>
+  <string name="zo_filter_recordings">Recordings</string>
+
+  <string name="zo_quick_wa">WhatsApp</string>
+  <string name="zo_quick_tg">Telegram</string>
+  <string name="zo_quick_note">Note</string>
+  <string name="zo_vault_hero_title">Call Vault</string>
+  <string name="zo_vault_hero_subtitle">%1$d recordings · Auto-record: %2$s</string>
+  <string name="zo_vault_open_studio">Studio</string>
 </resources>

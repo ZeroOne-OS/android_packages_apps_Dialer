@@ -45,6 +45,7 @@ import com.android.dialer.animation.AnimUtils;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.i18n.LocaleUtils;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -157,6 +158,26 @@ public class DialpadView extends LinearLayout {
     // ensure it can only be triggered after the layout is inflated.
     getViewTreeObserver().removeOnPreDrawListener(onPreDrawListenerForKeyLayoutAdjust);
     getViewTreeObserver().addOnPreDrawListener(onPreDrawListenerForKeyLayoutAdjust);
+    applyZeroOneStyle();
+  }
+
+  public void applyZeroOneStyle() {
+    Context ctx = getContext();
+    setBackground(ZeroOneStyleEngine.createDialpadSheetBackground(ctx));
+    setElevation(ZeroOneStyleEngine.dp(ctx, ZeroOneStyleEngine.isSoftDepth(ctx) ? 14f : 10f));
+    for (int id : BUTTON_IDS) {
+      View key = findViewById(id);
+      if (key != null) {
+        key.setBackground(ZeroOneStyleEngine.createDialpadKeyBackground(ctx));
+      }
+    }
+    if (delete != null) {
+      delete.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+    }
+    if (overflowMenuButton != null) {
+      overflowMenuButton.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+    }
   }
 
   private void setupKeypad() {

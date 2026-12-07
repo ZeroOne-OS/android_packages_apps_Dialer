@@ -38,9 +38,9 @@ import android.widget.TextView;
 import androidx.annotation.ColorInt;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
-import androidx.core.content.res.ResourcesCompat;
 
 import com.android.dialer.R;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** A button to show on the incall screen */
 public class CheckableLabeledButton extends LinearLayout implements Checkable {
@@ -73,10 +73,8 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
     CharSequence labelText;
     boolean enabled;
 
-    backgroundMore = ResourcesCompat.getDrawable(getResources(),
-            R.drawable.incall_button_background_more, context.getTheme());
-    background = ResourcesCompat.getDrawable(getResources(),
-            R.drawable.incall_button_background, context.getTheme());
+    backgroundMore = ZeroOneStyleEngine.createInCallTileBackground(context);
+    background = ZeroOneStyleEngine.createInCallTileBackground(context);
 
     TypedArray typedArray =
         context.obtainStyledAttributes(attrs, R.styleable.CheckableLabeledButton);
@@ -103,8 +101,7 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
     iconView.setImageTintList(
         getResources().getColorStateList(R.color.incall_button_icon, context.getTheme()));
 
-    iconView.setBackground(
-        getResources().getDrawable(R.drawable.incall_button_background, context.getTheme()));
+    iconView.setBackground(background);
     iconView.setDuplicateParentStateEnabled(true);
     iconView.setElevation(getResources().getDimension(R.dimen.incall_button_elevation));
     iconView.setStateListAnimator(
@@ -208,6 +205,9 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
 
   @Override
   public boolean performClick() {
+    if (iconView != null) {
+      ZeroOneStyleEngine.animateSpringBounce(iconView);
+    }
     if (!isCheckable()) {
       return super.performClick();
     }

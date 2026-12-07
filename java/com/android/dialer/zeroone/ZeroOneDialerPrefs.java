@@ -37,6 +37,12 @@ public final class ZeroOneDialerPrefs {
   public static final String ANNOUNCE_HEADSET_ONLY = "headset_only";
   public static final String ANNOUNCE_ALWAYS = "always";
 
+  public static final String UI_STYLE_EXPRESSIVE = "expressive";
+  public static final String UI_STYLE_SOFT_DEPTH = "soft_depth";
+
+  public static final String KEY_UI_STYLE = "zo_ui_style";
+  public static final String KEY_AMOLED_DARK = "zo_amoled_dark";
+
   public static final String KEY_AUTO_RECORD_MODE = "zo_call_record_auto_mode";
   public static final String KEY_AUTO_RECORD_FILTER_NUMBERS = "zo_call_record_filter_numbers";
   public static final String KEY_RECORD_RETENTION_DAYS = "zo_call_record_retention_days";
@@ -61,6 +67,37 @@ public final class ZeroOneDialerPrefs {
     Context dpContext = context.createDeviceProtectedStorageContext();
     String prefName = dpContext.getPackageName() + "_preferences";
     return dpContext.getSharedPreferences(prefName, Context.MODE_MULTI_PROCESS);
+  }
+
+  @NonNull
+  public static String getUiStyle(@NonNull Context context) {
+    String style = getPrefs(context).getString(KEY_UI_STYLE, UI_STYLE_EXPRESSIVE);
+    return UI_STYLE_SOFT_DEPTH.equals(style) ? UI_STYLE_SOFT_DEPTH : UI_STYLE_EXPRESSIVE;
+  }
+
+  public static boolean isSoftDepthStyle(@NonNull Context context) {
+    return UI_STYLE_SOFT_DEPTH.equals(getUiStyle(context));
+  }
+
+  public static void setUiStyle(@NonNull Context context, @NonNull String style) {
+    String normalized =
+        UI_STYLE_SOFT_DEPTH.equals(style) ? UI_STYLE_SOFT_DEPTH : UI_STYLE_EXPRESSIVE;
+    getPrefs(context).edit().putString(KEY_UI_STYLE, normalized).apply();
+  }
+
+  @NonNull
+  public static String toggleUiStyle(@NonNull Context context) {
+    String next = isSoftDepthStyle(context) ? UI_STYLE_EXPRESSIVE : UI_STYLE_SOFT_DEPTH;
+    setUiStyle(context, next);
+    return next;
+  }
+
+  public static boolean isAmoledDarkEnabled(@NonNull Context context) {
+    return getPrefs(context).getBoolean(KEY_AMOLED_DARK, false);
+  }
+
+  public static void setAmoledDarkEnabled(@NonNull Context context, boolean enabled) {
+    getPrefs(context).edit().putBoolean(KEY_AMOLED_DARK, enabled).apply();
   }
 
   @NonNull
