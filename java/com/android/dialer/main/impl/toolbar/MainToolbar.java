@@ -52,6 +52,8 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   private SearchBarListener listener;
   private MainToolbarMenu overflowMenu;
   private boolean hasGlobalLayoutListener;
+  private boolean slidUp;
+  @Nullable private View slidContainer;
   @Nullable private View zoHeaderRow;
   @Nullable private TextView zoHeaderTitle;
   @Nullable private TextView zoStyleTogglePill;
@@ -157,6 +159,8 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
       return;
     }
 
+    slidUp = true;
+    slidContainer = container;
     animate()
         .translationY(-getHeight())
         .setDuration(animate ? SLIDE_DURATION : 0)
@@ -172,10 +176,12 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
 
   /** Slides the toolbar down and back onto the screen. */
   public void slideDown(boolean animate, View container) {
-    if (getTranslationY() == 0) {
+    if (!slidUp && getTranslationY() == 0) {
       LogUtil.e("MainToolbar.slideDown", "Already slide down.");
       return;
     }
+    slidUp = false;
+    slidContainer = null;
     animate()
         .translationY(0)
         .setDuration(animate ? SLIDE_DURATION : 0)
@@ -203,10 +209,24 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
       zoHeaderRow.setVisibility(View.GONE);
     }
     searchBar.expand(animate, text, requestFocus);
+    if (slidUp) {
+      ViewUtil.doOnGlobalLayout(
+          this,
+          view -> {
+            if (slidUp && getHeight() > 0) {
+              animate().cancel();
+              setTranslationY(-getHeight());
+              if (slidContainer != null) {
+                slidContainer.animate().cancel();
+                slidContainer.setTranslationY(-getHeight());
+              }
+            }
+          });
+    }
   }
 
   public boolean isSlideUp() {
-    return getHeight() != 0 && getTranslationY() == -getHeight();
+    return slidUp || (getHeight() != 0 && getTranslationY() == -getHeight());
   }
 
   public boolean isExpanded() {

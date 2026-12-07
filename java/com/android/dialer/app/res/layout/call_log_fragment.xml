@@ -158,7 +158,7 @@
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1"
-    android:paddingBottom="@dimen/floating_action_button_list_bottom_padding"
+    android:paddingBottom="104dp"
     android:paddingStart="@dimen/call_log_horizontal_margin"
     android:paddingEnd="@dimen/call_log_horizontal_margin"
     android:clipToPadding="false"/>
