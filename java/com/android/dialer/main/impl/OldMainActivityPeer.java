@@ -746,7 +746,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     private final CallLogQueryHandler callLogQueryHandler;
     private final Context context;
     private final BottomNavBar bottomNavBar;
-    private final Toolbar toolbar;
+    private final MainToolbar toolbar;
     private final MainBottomNavBarBottomNavTabListener bottomNavTabListener;
 
     private @TabIndex int currentTab = TabIndex.SPEED_DIAL;
@@ -770,7 +770,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
         Context context,
         ContentResolver contentResolver,
         BottomNavBar bottomNavBar,
-        Toolbar toolbar,
+        MainToolbar toolbar,
         MainBottomNavBarBottomNavTabListener bottomNavTabListener) {
       callLogQueryHandler = new CallLogQueryHandler(context, contentResolver, this);
       this.context = context;
