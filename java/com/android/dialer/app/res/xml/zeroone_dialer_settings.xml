@@ -62,6 +62,50 @@
   </PreferenceCategory>
 
   <PreferenceCategory
+      android:title="@string/zo_cat_local_voicemail"
+      app:iconSpaceReserved="false">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="zo_local_voicemail_enabled"
+        android:summary="@string/zo_vm_enabled_summary"
+        android:title="@string/zo_vm_enabled_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="15"
+        android:dependency="zo_local_voicemail_enabled"
+        android:entries="@array/zo_vm_delay_entries"
+        android:entryValues="@array/zo_vm_delay_values"
+        android:key="zo_local_voicemail_delay"
+        android:summary="%s"
+        android:title="@string/zo_vm_delay_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="60"
+        android:dependency="zo_local_voicemail_enabled"
+        android:entries="@array/zo_vm_max_dur_entries"
+        android:entryValues="@array/zo_vm_max_dur_values"
+        android:key="zo_local_voicemail_max_duration"
+        android:summary="%s"
+        android:title="@string/zo_vm_max_dur_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:dependency="zo_local_voicemail_enabled"
+        android:key="zo_local_voicemail_greeting"
+        android:title="@string/zo_vm_greeting_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="zo_open_voicemails"
+        android:summary="@string/zo_vm_open_inbox_summary"
+        android:title="@string/zo_vm_open_inbox_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+  <PreferenceCategory
       android:title="@string/zo_cat_incall"
       app:iconSpaceReserved="false">
 

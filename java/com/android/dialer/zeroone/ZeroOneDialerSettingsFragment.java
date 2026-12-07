@@ -50,6 +50,37 @@ public class ZeroOneDialerSettingsFragment extends PreferenceFragmentCompat {
       });
     }
 
+    Preference vmToggle = findPreference(ZeroOneDialerPrefs.KEY_LOCAL_VOICEMAIL_ENABLED);
+    if (vmToggle != null) {
+      vmToggle.setOnPreferenceChangeListener((p, newVal) -> {
+        if (Boolean.TRUE.equals(newVal)) {
+          ZeroOneLocalVoicemailManager.ensureTtsGreetingReadyAsync(requireContext(), null);
+        }
+        return true;
+      });
+    }
+
+    Preference vmGreeting = findPreference("zo_local_voicemail_greeting");
+    if (vmGreeting != null) {
+      updateVmGreetingSummary(vmGreeting);
+      vmGreeting.setOnPreferenceClickListener(p -> {
+        ZeroOneVoicemailGreetingDialog.show(
+            requireContext(), () -> updateVmGreetingSummary(vmGreeting));
+        return true;
+      });
+    }
+
+    Preference openVm = findPreference("zo_open_voicemails");
+    if (openVm != null) {
+      openVm.setOnPreferenceClickListener(p -> {
+        Intent i = new Intent(requireContext(), ZeroOneRecordingsActivity.class);
+        i.putExtra(ZeroOneRecordingsActivity.EXTRA_INITIAL_TAB,
+            ZeroOneRecordingsActivity.TAB_VOICEMAILS);
+        startActivity(i);
+        return true;
+      });
+    }
+
     bindNumberListPref(
         ZeroOneDialerPrefs.KEY_AUTO_RECORD_FILTER_NUMBERS,
         R.string.zo_auto_record_filter_title,
@@ -74,6 +105,18 @@ public class ZeroOneDialerSettingsFragment extends PreferenceFragmentCompat {
         showSpeedDialPicker();
         return true;
       });
+    }
+  }
+
+  private void updateVmGreetingSummary(@NonNull Preference pref) {
+    Context ctx = requireContext();
+    if (ZeroOneDialerPrefs.isLocalVoicemailCustomGreeting(ctx)
+        && ZeroOneLocalVoicemailStore.getCustomGreetingFile(ctx).exists()) {
+      pref.setSummary(R.string.zo_vm_greeting_summary_custom);
+    } else {
+      pref.setSummary(getString(
+          R.string.zo_vm_greeting_summary_tts,
+          ZeroOneDialerPrefs.getLocalVoicemailGreetingText(ctx)));
     }
   }
 

@@ -62,6 +62,9 @@ import com.android.dialer.common.MathUtil;
 import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.ViewUtil;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
+import com.android.dialer.zeroone.ZeroOneLocalVoicemailManager;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.answer.impl.CreateCustomSmsDialogFragment.CreateCustomSmsHolder;
 import com.android.incallui.answer.impl.SmsBottomSheetFragment.SmsSheetHolder;
 import com.android.incallui.answer.impl.affordance.SwipeButtonHelper.Callback;
@@ -702,6 +705,19 @@ public class AnswerFragment extends Fragment
 
     initSecondaryButton();
     initChips();
+
+    View vmBtn = view.findViewById(R.id.zo_send_to_voicemail_btn);
+    if (vmBtn != null && getContext() != null
+        && !isVideoCall() && !isVideoUpgradeRequest()
+        && ZeroOneDialerPrefs.isLocalVoicemailEnabled(getContext())) {
+      vmBtn.setVisibility(View.VISIBLE);
+      vmBtn.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(getContext(), true));
+      if (vmBtn instanceof TextView) {
+        ((TextView) vmBtn).setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(getContext()));
+      }
+      vmBtn.setOnClickListener(v ->
+          ZeroOneLocalVoicemailManager.getInstance(getContext()).sendCurrentIncomingToVoicemail());
+    }
 
     int flags = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
     if (!isInMultiWindowMode

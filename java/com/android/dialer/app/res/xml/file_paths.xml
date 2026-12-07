@@ -22,4 +22,8 @@
   <files-path
     name="voicemails"
     path="voicemails/"/>
+  <!-- Offer access to ZeroOne local voicemails folder under Context.getFilesDir() -->
+  <files-path
+    name="zeroone_voicemails"
+    path="zeroone_voicemails/"/>
 </paths>

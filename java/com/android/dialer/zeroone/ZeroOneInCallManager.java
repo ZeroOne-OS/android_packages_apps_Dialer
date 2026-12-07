@@ -127,11 +127,15 @@ public class ZeroOneInCallManager
     if (newState.isIncoming()) {
       maybeStartFlashBlink();
       maybeAnnounceCaller(call);
+      ZeroOneLocalVoicemailManager.getInstance(mContext).onIncomingCall(call);
     }
   }
 
   @Override
   public void onStateChange(InCallState oldState, InCallState newState, CallList callList) {
+    ZeroOneLocalVoicemailManager vm = ZeroOneLocalVoicemailManager.getInstance(mContext);
+    vm.onStateChange(newState, callList);
+
     if (!newState.isIncoming()) {
       stopFlashBlink();
       stopAnnouncement();
@@ -142,6 +146,7 @@ public class ZeroOneInCallManager
         newState == InCallState.INCALL
             && activeCall != null
             && !activeCall.isVideoCall()
+            && !vm.isVoicemailSessionActive()
             && ZeroOneDialerPrefs.isAutoSpeakerProximityEnabled(mContext);
 
     if (shouldMonitorProximity) {

@@ -56,6 +56,13 @@ public final class ZeroOneDialerPrefs {
   public static final String KEY_BLOCK_PREFIXES = "zo_block_prefixes";
   public static final String KEY_VIP_WHITELIST = "zo_vip_whitelist";
 
+  public static final String KEY_LOCAL_VOICEMAIL_ENABLED = "zo_local_voicemail_enabled";
+  public static final String KEY_LOCAL_VOICEMAIL_DELAY = "zo_local_voicemail_delay";
+  public static final String KEY_LOCAL_VOICEMAIL_MAX_DURATION = "zo_local_voicemail_max_duration";
+  public static final String KEY_LOCAL_VOICEMAIL_GREETING_TEXT = "zo_local_voicemail_greeting_text";
+  public static final String KEY_LOCAL_VOICEMAIL_USE_CUSTOM_WAV =
+      "zo_local_voicemail_use_custom_wav";
+
   private static final String KEY_SPEED_DIAL_PREFIX = "zo_speed_dial_";
   private static final String KEY_CALL_NOTE_PREFIX = "zo_call_note_";
 
@@ -251,5 +258,53 @@ public final class ZeroOneDialerPrefs {
   @NonNull
   public static String stripLeadingPlus(@NonNull String s) {
     return s.startsWith("+") ? s.substring(1) : s;
+  }
+
+  // ---- Local Voicemail (On-Device Answering Machine) ----
+
+  public static boolean isLocalVoicemailEnabled(@NonNull Context context) {
+    return getPrefs(context).getBoolean(KEY_LOCAL_VOICEMAIL_ENABLED, false);
+  }
+
+  public static int getLocalVoicemailDelaySeconds(@NonNull Context context) {
+    String val = getPrefs(context).getString(KEY_LOCAL_VOICEMAIL_DELAY, "15");
+    try {
+      return Math.max(0, Integer.parseInt(val));
+    } catch (NumberFormatException ignored) {
+      return 15;
+    }
+  }
+
+  public static int getLocalVoicemailMaxDurationSeconds(@NonNull Context context) {
+    String val = getPrefs(context).getString(KEY_LOCAL_VOICEMAIL_MAX_DURATION, "60");
+    try {
+      int sec = Integer.parseInt(val);
+      return Math.max(15, Math.min(180, sec));
+    } catch (NumberFormatException ignored) {
+      return 60;
+    }
+  }
+
+  @NonNull
+  public static String getLocalVoicemailGreetingText(@NonNull Context context) {
+    String stored = getPrefs(context).getString(KEY_LOCAL_VOICEMAIL_GREETING_TEXT, "");
+    if (!TextUtils.isEmpty(stored)) {
+      return stored;
+    }
+    return context.getString(com.android.dialer.R.string.zo_vm_default_greeting_text);
+  }
+
+  public static void setLocalVoicemailGreetingText(
+      @NonNull Context context, @NonNull String text) {
+    getPrefs(context).edit().putString(KEY_LOCAL_VOICEMAIL_GREETING_TEXT, text.trim()).apply();
+  }
+
+  public static boolean isLocalVoicemailCustomGreeting(@NonNull Context context) {
+    return getPrefs(context).getBoolean(KEY_LOCAL_VOICEMAIL_USE_CUSTOM_WAV, false);
+  }
+
+  public static void setLocalVoicemailCustomGreeting(
+      @NonNull Context context, boolean useCustom) {
+    getPrefs(context).edit().putBoolean(KEY_LOCAL_VOICEMAIL_USE_CUSTOM_WAV, useCustom).apply();
   }
 }

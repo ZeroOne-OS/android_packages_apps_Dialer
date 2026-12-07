@@ -125,4 +125,67 @@
   <string name="zo_vault_hero_title">Brankas Panggilan</string>
   <string name="zo_vault_hero_subtitle">%1$d rekaman · Rekam otomatis: %2$s</string>
   <string name="zo_vault_open_studio">Studio</string>
+
+  <!-- Local Voicemail (On-Device Answering Machine) -->
+  <string name="zo_cat_local_voicemail">Pesan Suara Lokal (On-Device)</string>
+  <string name="zo_vm_enabled_title">Aktifkan Pesan Suara Lokal</string>
+  <string name="zo_vm_enabled_summary">Jawab panggilan tak terjawab di perangkat, putar salam, lalu rekam pesan penelepon secara lokal tanpa operator</string>
+  <string name="zo_vm_delay_title">Jeda Jawab Otomatis</string>
+  <string name="zo_vm_max_dur_title">Durasi Maksimal Pesan</string>
+  <string name="zo_vm_greeting_title">Pesan Sambutan</string>
+  <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+  <string name="zo_vm_greeting_summary_custom">Rekaman suara sambutan kustom</string>
+  <string name="zo_vm_open_inbox_title">Kotak Masuk Pesan Suara Lokal</string>
+  <string name="zo_vm_open_inbox_summary">Dengarkan pesan suara yang tersimpan di perangkat</string>
+  <string name="zo_vm_default_greeting_text">Halo, saya sedang tidak bisa mengangkat telepon. Silakan tinggalkan pesan setelah bunyi bip.</string>
+  <string name="zo_vm_send_btn">🎙 Pesan Suara</string>
+  <string name="zo_vm_live_greeting">🎙 Memutar salam pesan suara…</string>
+  <string name="zo_vm_live_recording">🎙 Merekam pesan suara · %1$dd</string>
+  <string name="zo_vm_pickup_btn">Angkat</string>
+  <string name="zo_vm_channel_name">Pesan Suara Lokal</string>
+  <string name="zo_vm_unknown_caller">Penelepon Tak Dikenal</string>
+  <string name="zo_vm_notif_title">Pesan suara baru dari %1$s</string>
+  <string name="zo_vm_notif_body">%1$d dtk · Ketuk untuk dengarkan di Brankas</string>
+  <string name="zo_vm_greeting_mode_tts">Salam Text-to-Speech (TTS)</string>
+  <string name="zo_vm_greeting_mode_custom">Rekam Suara Sendiri</string>
+  <string name="zo_vm_greeting_text_label">Teks salam (TTS offline):</string>
+  <string name="zo_vm_record_greeting">Rekam</string>
+  <string name="zo_vm_stop_recording">Berhenti</string>
+  <string name="zo_vm_preview_greeting">Pratinjau</string>
+  <string name="zo_vm_custom_greeting_saved">Rekaman salam suara tersimpan</string>
+  <string name="zo_vm_no_custom_greeting">Belum ada rekaman suara kustom</string>
+  <string name="zo_vm_synthesizing_tts">Menyiapkan salam TTS…</string>
+  <string name="zo_vm_mic_permission_needed">Izin mikrofon diperlukan untuk merekam salam</string>
+  <string name="zo_vault_tab_recordings">Rekaman</string>
+  <string name="zo_vault_tab_voicemails">Pesan Suara (%1$d)</string>
+  <string name="zo_vm_empty">Belum ada pesan suara lokal. Aktifkan di pengaturan Studio.</string>
+  <string name="zo_vm_hero_subtitle">%1$d pesan suara · %2$d belum dibaca · Lokal</string>
+
+  <string-array name="zo_vm_delay_entries">
+    <item>Tombol manual saja</item>
+    <item>Setelah 10 detik</item>
+    <item>Setelah 15 detik</item>
+    <item>Setelah 20 detik</item>
+    <item>Setelah 30 detik</item>
+  </string-array>
+  <string-array name="zo_vm_delay_values">
+    <item>0</item>
+    <item>10</item>
+    <item>15</item>
+    <item>20</item>
+    <item>30</item>
+  </string-array>
+
+  <string-array name="zo_vm_max_dur_entries">
+    <item>30 detik</item>
+    <item>60 detik</item>
+    <item>90 detik</item>
+    <item>120 detik</item>
+  </string-array>
+  <string-array name="zo_vm_max_dur_values">
+    <item>30</item>
+    <item>60</item>
+    <item>90</item>
+    <item>120</item>
+  </string-array>
 </resources>

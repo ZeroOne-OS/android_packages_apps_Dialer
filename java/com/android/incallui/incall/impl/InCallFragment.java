@@ -61,6 +61,7 @@ import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.widget.LockableViewPager;
 import com.android.dialer.zeroone.ZeroOneCallBlocker;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneLocalVoicemailManager;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
 import com.android.incallui.call.CallList;
@@ -278,6 +279,27 @@ public class InCallFragment extends Fragment
     inCallScreenDelegate.onInCallScreenResumed();
   }
 
+  private View zoVoicemailBanner;
+  private TextView zoVoicemailStatusText;
+  private TextView zoVoicemailPickupBtn;
+  private final ZeroOneLocalVoicemailManager.Listener zoVoicemailListener =
+      (state, elapsedSec, callerLabel) -> {
+        if (zoVoicemailBanner == null || getContext() == null) return;
+        if (state == ZeroOneLocalVoicemailManager.State.IDLE) {
+          zoVoicemailBanner.setVisibility(View.GONE);
+          return;
+        }
+        zoVoicemailBanner.setVisibility(View.VISIBLE);
+        if (zoVoicemailStatusText != null) {
+          if (state == ZeroOneLocalVoicemailManager.State.RECORDING) {
+            zoVoicemailStatusText.setText(
+                getContext().getString(R.string.zo_vm_live_recording, elapsedSec));
+          } else {
+            zoVoicemailStatusText.setText(R.string.zo_vm_live_greeting);
+          }
+        }
+      };
+
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle bundle) {
     LogUtil.i("InCallFragment.onViewCreated", null);
@@ -305,6 +327,23 @@ public class InCallFragment extends Fragment
 
     inCallScreenDelegate.onInCallScreenDelegateInit(this);
     inCallScreenDelegate.onInCallScreenReady();
+
+    zoVoicemailBanner = view.findViewById(R.id.zo_voicemail_live_banner);
+    zoVoicemailStatusText = view.findViewById(R.id.zo_voicemail_status_text);
+    zoVoicemailPickupBtn = view.findViewById(R.id.zo_voicemail_pickup_btn);
+    if (zoVoicemailBanner != null && getContext() != null) {
+      zoVoicemailBanner.setBackground(
+          ZeroOneStyleEngine.createCardBackground(getContext(), true, 22f, 22f));
+      if (zoVoicemailPickupBtn != null) {
+        zoVoicemailPickupBtn.setBackground(
+            ZeroOneStyleEngine.createHeaderPillBackground(getContext(), true));
+        zoVoicemailPickupBtn.setTextColor(
+            ZeroOneStyleEngine.getOnPrimaryContainer(getContext()));
+        zoVoicemailPickupBtn.setOnClickListener(v ->
+            ZeroOneLocalVoicemailManager.getInstance(getContext()).pickUpActiveVoicemail());
+      }
+      ZeroOneLocalVoicemailManager.getInstance(getContext()).addListener(zoVoicemailListener);
+    }
   }
 
   @Override
@@ -315,6 +354,9 @@ public class InCallFragment extends Fragment
 
   @Override
   public void onDestroyView() {
+    if (getContext() != null) {
+      ZeroOneLocalVoicemailManager.getInstance(getContext()).removeListener(zoVoicemailListener);
+    }
     super.onDestroyView();
     inCallScreenDelegate.onInCallScreenUnready();
   }
