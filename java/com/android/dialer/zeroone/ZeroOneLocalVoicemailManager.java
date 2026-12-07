@@ -185,7 +185,11 @@ public final class ZeroOneLocalVoicemailManager {
     }
     mActiveCallId = call.getId();
     mActivePhoneNumber = call.getNumber();
-    mActiveCallerName = !TextUtils.isEmpty(call.getName()) ? call.getName() : call.getNumber();
+    String callerName = ZeroOneCallBlocker.lookupDisplayName(mContext, mActivePhoneNumber);
+    if (TextUtils.isEmpty(callerName)) {
+      callerName = call.getCnapName();
+    }
+    mActiveCallerName = !TextUtils.isEmpty(callerName) ? callerName : mActivePhoneNumber;
     mState = State.PENDING_ANSWER;
     notifyListeners(0L);
 
