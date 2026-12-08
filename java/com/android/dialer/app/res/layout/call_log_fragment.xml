@@ -238,7 +238,7 @@
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1"
-    android:paddingBottom="108dp"
+    android:paddingBottom="16dp"
     android:paddingStart="@dimen/call_log_horizontal_margin"
     android:paddingEnd="@dimen/call_log_horizontal_margin"
     android:clipToPadding="false"/>

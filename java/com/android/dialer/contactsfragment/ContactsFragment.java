@@ -25,6 +25,7 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.ContactsContract.CommonDataKinds.Phone;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnScrollChangeListener;
@@ -108,6 +109,10 @@ public class ContactsFragment extends Fragment
   private boolean hasPhoneNumbers;
   private String query;
 
+  private final java.util.concurrent.ExecutorService phoneNumberExecutor =
+      java.util.concurrent.Executors.newSingleThreadExecutor();
+  private int phoneNumbersGeneration;
+
   /**
    * Used to get a configured instance of ContactsFragment.
    *
@@ -171,6 +176,12 @@ public class ContactsFragment extends Fragment
     fastScroller = view.findViewById(R.id.fast_scroller);
     anchoredHeader = view.findViewById(R.id.header);
     recyclerView = view.findViewById(R.id.recycler_view);
+    // Clear the floating bottom dock by its real height (incl. the nav bar), not a fixed dp.
+    if (getActivity() != null) {
+      org.zeroone.support.appstyle.ZeroOneDockInsets.keepClearOfDock(
+          recyclerView, getActivity().findViewById(R.id.bottom_nav_bar),
+          recyclerView.getPaddingBottom(), 12f);
+    }
     adapter =
         new ContactsAdapter(
             getContext(), header, FragmentUtils.getParent(this, OnContactSelectedListener.class));
@@ -237,9 +248,60 @@ public class ContactsFragment extends Fragment
       emptyContentView.setVisibility(View.GONE);
       recyclerView.setVisibility(View.VISIBLE);
       adapter.updateCursor(cursor);
+      loadPhoneNumbers();
 
       fastScroller.setup(adapter, manager);
     }
+  }
+
+  /**
+   * Looks up each contact's primary number (super-primary first, else the first one) in one
+   * query, off the main thread, so rows can show it and offer a one-tap call.
+   */
+  private void loadPhoneNumbers() {
+    final Context appContext = getContext() == null ? null : getContext().getApplicationContext();
+    if (appContext == null || !PermissionsUtil.hasContactsReadPermissions(appContext)) {
+      return;
+    }
+    final int generation = ++phoneNumbersGeneration;
+    phoneNumberExecutor.execute(
+        () -> {
+          java.util.Map<Long, String> numbers = new java.util.HashMap<>();
+          try (Cursor c =
+              appContext
+                  .getContentResolver()
+                  .query(
+                      Phone.CONTENT_URI,
+                      new String[] {Phone.CONTACT_ID, Phone.NUMBER},
+                      null,
+                      null,
+                      Phone.IS_SUPER_PRIMARY + " DESC, " + Phone.IS_PRIMARY + " DESC")) {
+            while (c != null && c.moveToNext()) {
+              long id = c.getLong(0);
+              String n = c.getString(1);
+              if (n != null && !numbers.containsKey(id)) {
+                numbers.put(id, n);
+              }
+            }
+          } catch (RuntimeException e) {
+            LogUtil.e("ContactsFragment.loadPhoneNumbers", "query failed", e);
+            return;
+          }
+          if (recyclerView != null) {
+            recyclerView.post(
+                () -> {
+                  if (adapter != null && generation == phoneNumbersGeneration) {
+                    adapter.setPhoneNumbers(numbers);
+                  }
+                });
+          }
+        });
+  }
+
+  @Override
+  public void onDestroy() {
+    phoneNumberExecutor.shutdownNow();
+    super.onDestroy();
   }
 
   @Override

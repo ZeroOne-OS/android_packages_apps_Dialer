@@ -340,6 +340,12 @@ public class CallLogFragment extends Fragment
 
   protected void setupView(View view) {
     recyclerView = (RecyclerView) view.findViewById(R.id.recycler_view);
+    // Clear the floating bottom dock by its real height (incl. the nav bar), not a fixed dp.
+    if (getActivity() != null) {
+      org.zeroone.support.appstyle.ZeroOneDockInsets.keepClearOfDock(
+          recyclerView, getActivity().findViewById(R.id.bottom_nav_bar),
+          recyclerView.getPaddingBottom(), 12f);
+    }
     SimpleCallback simpleCallback = new SimpleCallback(50, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
 
         @Override

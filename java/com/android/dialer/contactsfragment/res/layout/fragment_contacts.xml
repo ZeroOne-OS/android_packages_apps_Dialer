@@ -26,7 +26,7 @@
       android:layout_height="match_parent"
       android:background="@android:color/transparent"
       android:paddingTop="4dp"
-      android:paddingBottom="104dp"
+      android:paddingBottom="16dp"
       android:clipToPadding="false"/>
 
   <!-- Scrollbars are always on the right side of the screen. Layouts should use Rights/Left instead

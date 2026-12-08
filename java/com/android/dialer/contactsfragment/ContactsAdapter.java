@@ -63,6 +63,8 @@ final class ContactsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
   private int[] counts = new int[0];
   // Cursor with list of contacts
   private Cursor cursor;
+  // Primary phone number per contact id, filled in by ContactsFragment off the main thread.
+  private java.util.Map<Long, String> phoneNumbers = java.util.Collections.emptyMap();
 
   ContactsAdapter(
       Context context, @Header int header, OnContactSelectedListener onContactSelectedListener) {
@@ -86,6 +88,11 @@ final class ContactsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             "ContactsAdapter", "Count sum (%d) != cursor count (%d).", sum, cursor.getCount());
       }
     }
+    notifyDataSetChanged();
+  }
+
+  void setPhoneNumbers(java.util.Map<Long, String> phoneNumbers) {
+    this.phoneNumbers = phoneNumbers;
     notifyDataSetChanged();
   }
 
@@ -139,7 +146,9 @@ final class ContactsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     // it to the previous element and only show the anchored header if the row elements fall into
     // the same sublists.
     boolean showHeader = position == 0 || !header.equals(getHeaderString(position - 1));
-    contactViewHolder.bind(header, name, contactUri, getContactId(cursor), showHeader);
+    long contactId = getContactId(cursor);
+    contactViewHolder.bind(
+        header, name, contactUri, contactId, showHeader, phoneNumbers.get(contactId));
   }
 
   /**

@@ -46,17 +46,46 @@
         android:clickable="false"
         android:forceDarkAllowed="false" />
 
-    <com.android.dialer.widget.BidiTextView
-        android:id="@+id/contact_name"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
         android:paddingStart="14dp"
-        android:paddingEnd="@dimen/text_padding_end"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:gravity="center_vertical"
-        android:textSize="15.5sp"
-        android:textColor="?android:attr/textColorPrimary"
-        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"/>
+        android:paddingEnd="8dp">
+
+      <com.android.dialer.widget.BidiTextView
+          android:id="@+id/contact_name"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:maxLines="1"
+          android:ellipsize="end"
+          android:textSize="15.5sp"
+          android:textColor="?android:attr/textColorPrimary"
+          android:fontFamily="@*android:string/config_headlineFontFamilyMedium"/>
+
+      <TextView
+          android:id="@+id/contact_number"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="1dp"
+          android:maxLines="1"
+          android:ellipsize="end"
+          android:textDirection="ltr"
+          android:textAlignment="viewStart"
+          android:textSize="12.5sp"
+          android:textColor="?android:attr/textColorSecondary"
+          android:visibility="gone"/>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/contact_call_button"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:padding="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/quantum_ic_call_vd_theme_24"
+        android:contentDescription="@string/zo_contact_call_desc"
+        android:visibility="gone"/>
   </LinearLayout>
 </FrameLayout>

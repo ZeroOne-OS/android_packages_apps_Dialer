@@ -248,4 +248,5 @@
     <item>90</item>
     <item>120</item>
   </string-array>
+  <string name="zo_contact_call_desc">Call</string>
 </resources>
