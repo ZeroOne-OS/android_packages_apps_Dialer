@@ -41,7 +41,6 @@ public final class ZeroOneDialerPrefs {
   public static final String UI_STYLE_SOFT_DEPTH = "soft_depth";
 
   public static final String KEY_UI_STYLE = "zo_ui_style";
-  public static final String KEY_AMOLED_DARK = "zo_amoled_dark";
 
   public static final String KEY_AUTO_RECORD_MODE = "zo_call_record_auto_mode";
   public static final String KEY_AUTO_RECORD_FILTER_NUMBERS = "zo_call_record_filter_numbers";
@@ -97,14 +96,6 @@ public final class ZeroOneDialerPrefs {
     String next = isSoftDepthStyle(context) ? UI_STYLE_EXPRESSIVE : UI_STYLE_SOFT_DEPTH;
     setUiStyle(context, next);
     return next;
-  }
-
-  public static boolean isAmoledDarkEnabled(@NonNull Context context) {
-    return getPrefs(context).getBoolean(KEY_AMOLED_DARK, false);
-  }
-
-  public static void setAmoledDarkEnabled(@NonNull Context context, boolean enabled) {
-    getPrefs(context).edit().putBoolean(KEY_AMOLED_DARK, enabled).apply();
   }
 
   @NonNull

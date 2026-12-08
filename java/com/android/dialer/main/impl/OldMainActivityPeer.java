@@ -179,7 +179,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     LogUtil.enterBlock("OldMainActivityPeer.onActivityCreate");
     setTheme();
     appliedUiStyle = ZeroOneDialerPrefs.getUiStyle(activity);
-    appliedAmoledDark = ZeroOneDialerPrefs.isAmoledDarkEnabled(activity);
+    appliedAmoledDark = ZeroOneStyleEngine.isAmoled(activity);
     activity.setContentView(R.layout.main_activity);
     initUiListeners();
     initLayout(savedInstanceState);
@@ -454,7 +454,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   public void onActivityResume() {
     LogUtil.enterBlock("MainBottomNavBarBottomNavTabListener.onActivityResume");
     String currentStyle = ZeroOneDialerPrefs.getUiStyle(activity);
-    boolean currentAmoled = ZeroOneDialerPrefs.isAmoledDarkEnabled(activity);
+    boolean currentAmoled = ZeroOneStyleEngine.isAmoled(activity);
     if (!currentStyle.equals(appliedUiStyle) || currentAmoled != appliedAmoledDark) {
       appliedUiStyle = currentStyle;
       appliedAmoledDark = currentAmoled;

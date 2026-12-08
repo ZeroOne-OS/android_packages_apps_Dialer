@@ -138,7 +138,7 @@
     <item>soft_depth</item>
   </string-array>
   <string name="zo_amoled_dark_title">AMOLED pure black</string>
-  <string name="zo_amoled_dark_summary">Use true black background in dark mode</string>
+  <string name="zo_amoled_dark_summary">Follows Settings › Dark theme › Pure black</string>
 
   <string name="zo_style_pill_expressive">✦ Expressive</string>
   <string name="zo_style_pill_soft_depth">◈ Soft</string>
