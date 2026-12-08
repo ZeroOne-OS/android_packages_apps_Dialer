@@ -214,6 +214,7 @@ android_app {
     ],
     static_libs: [
         "android-common",
+        "ZeroOneAppStyle",
         "androidx.annotation_annotation",
         "androidx.appcompat_appcompat",
         "androidx.cardview_cardview",
