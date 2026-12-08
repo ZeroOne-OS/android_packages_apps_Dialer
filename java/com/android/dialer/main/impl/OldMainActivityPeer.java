@@ -37,6 +37,7 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.view.ActionMode;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -105,6 +106,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import org.zeroone.support.appstyle.ZeroOneTabSwipe;
 
 /**
  * OldMainActivityPeer which implements all of the old fragments we know and love <3
@@ -131,6 +133,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   // Dialpad and Search
   private MainDialpadFragmentHost dialpadFragmentHostInterface;
   private MainSearchController searchController;
+  @Nullable private ZeroOneTabSwipe tabSwipe;
   private MainOnDialpadQueryChangedListener onDialpadQueryChangedListener;
   private MainDialpadListener dialpadListener;
   private MainSearchFragmentListener searchFragmentListener;
@@ -280,6 +283,21 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
 
     searchController = getNewMainSearchController(bottomNav, fab, toolbar, snackbarContainer);
     toolbar.setSearchBarListener(searchController);
+
+    tabSwipe =
+        new ZeroOneTabSwipe(
+            activity,
+            new ZeroOneTabSwipe.Callback() {
+              @Override
+              public boolean isSwipeEnabled() {
+                return canSwipeTabs();
+              }
+
+              @Override
+              public boolean onSwipe(int direction) {
+                return bottomNav != null && bottomNav.selectAdjacentTab(direction);
+              }
+            });
 
     onDialpadQueryChangedListener = getNewOnDialpadQueryChangedListener(searchController);
     dialpadListener =
@@ -503,6 +521,27 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     bundle.putString(KEY_SAVED_LANGUAGE_CODE, LocaleUtils.getLocale(activity).getISO3Language());
     bundle.putInt(KEY_CURRENT_TAB, bottomNav.getSelectedTab());
     searchController.onSaveInstanceState(bundle);
+  }
+
+  @Override
+  public boolean onDispatchTouchEvent(MotionEvent ev) {
+    return tabSwipe != null && tabSwipe.onDispatchTouchEvent(ev);
+  }
+
+  /** Tabs follow a swipe only on the plain tab pages, not over search, dialpad or selection. */
+  private boolean canSwipeTabs() {
+    if (bottomNav == null || searchController == null) {
+      return false;
+    } else if (bottomNav.getVisibility() != View.VISIBLE) {
+      return false;
+    } else if (searchController.isInSearch()) {
+      return false;
+    } else if (callLogAdapterOnActionModeStateChangedListener != null
+        && callLogAdapterOnActionModeStateChangedListener.isActionModeStateEnabled()) {
+      return false;
+    } else {
+      return !activity.isFinishing() && !activity.isDestroyed();
+    }
   }
 
   @Override

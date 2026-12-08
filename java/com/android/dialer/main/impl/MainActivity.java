@@ -19,6 +19,7 @@ package com.android.dialer.main.impl;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MotionEvent;
 
 import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -103,6 +104,14 @@ public class MainActivity extends TransactionSafeActivity
   protected void onSaveInstanceState(@NonNull Bundle bundle) {
     super.onSaveInstanceState(bundle);
     activePeer.onSaveInstanceState(bundle);
+  }
+
+  @Override
+  public boolean dispatchTouchEvent(MotionEvent ev) {
+    if (activePeer != null && activePeer.onDispatchTouchEvent(ev)) {
+      return true;
+    }
+    return super.dispatchTouchEvent(ev);
   }
 
   @Override

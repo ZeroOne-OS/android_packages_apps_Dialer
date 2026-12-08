@@ -18,6 +18,7 @@ package com.android.dialer.main;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MotionEvent;
 
 /** Interface for peers of MainActivity. */
 public interface MainActivityPeer {
@@ -37,6 +38,15 @@ public interface MainActivityPeer {
   void onSaveInstanceState(Bundle bundle);
 
   boolean onBackPressed();
+
+  /**
+   * Sees every touch before the activity's views.
+   *
+   * @return true to consume the event
+   */
+  default boolean onDispatchTouchEvent(MotionEvent ev) {
+    return false;
+  }
 
   /** Supplies the MainActivityPeer */
   interface PeerSupplier {

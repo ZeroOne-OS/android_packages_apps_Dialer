@@ -173,6 +173,45 @@ public final class BottomNavBar extends LinearLayout {
   }
 
   /**
+   * Selects the tab next to the current one, in the order shown in the bar. The Vault item opens
+   * another screen and hidden tabs (voicemail without a voicemail source) are skipped.
+   *
+   * @param direction +1 for the next tab, -1 for the previous one
+   * @return whether the selected tab changed
+   */
+  public boolean selectAdjacentTab(int direction) {
+    if (direction != 1 && direction != -1) {
+      return false;
+    }
+    List<BottomNavItem> items = new ArrayList<>();
+    List<Integer> tabs = new ArrayList<>();
+    addIfShown(items, tabs, speedDial, TabIndex.SPEED_DIAL);
+    addIfShown(items, tabs, callLog, TabIndex.CALL_LOG);
+    addIfShown(items, tabs, contacts, TabIndex.CONTACTS);
+    addIfShown(items, tabs, voicemail, TabIndex.VOICEMAIL);
+
+    int current = tabs.indexOf(selectedTab);
+    if (current < 0) {
+      return false;
+    }
+    int target = current + direction;
+    if (target < 0 || target >= tabs.size()) {
+      return false;
+    }
+    ZeroOneStyleEngine.animateSpringBounce(items.get(target));
+    selectTab(tabs.get(target));
+    return true;
+  }
+
+  private static void addIfShown(
+      List<BottomNavItem> items, List<Integer> tabs, @Nullable BottomNavItem item, int tab) {
+    if (item != null && item.getVisibility() == View.VISIBLE) {
+      items.add(item);
+      tabs.add(tab);
+    }
+  }
+
+  /**
    * Displays or hides the voicemail tab.
    *
    * <p>In the event that the voicemail tab was earlier visible but is now no longer visible, we
