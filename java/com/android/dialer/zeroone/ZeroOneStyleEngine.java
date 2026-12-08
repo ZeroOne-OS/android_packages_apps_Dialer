@@ -644,7 +644,7 @@ public final class ZeroOneStyleEngine {
   @NonNull
   public static Drawable createInCallTileBackground(@NonNull Context context) {
     boolean soft = isSoftDepth(context);
-    int primary = sysColor(context, android.R.color.system_accent1_200);
+    int primary = context.getColor(android.R.color.system_accent1_200);
 
     Drawable unchecked;
     if (soft) {
