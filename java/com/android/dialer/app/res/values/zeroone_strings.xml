@@ -140,10 +140,6 @@
   <string name="zo_amoled_dark_title">AMOLED pure black</string>
   <string name="zo_amoled_dark_summary">Follows Settings › Dark theme › Pure black</string>
 
-  <string name="zo_style_pill_expressive">✦ Expressive</string>
-  <string name="zo_style_pill_soft_depth">◈ Soft</string>
-  <string name="zo_style_switched_expressive">Switched to Material 3 Expressive</string>
-  <string name="zo_style_switched_soft_depth">Switched to Soft Depth UI</string>
   <string name="zo_header_phone">Phone</string>
   <string name="zo_shield_pill">Shield</string>
   <string name="zo_shield_pill_desc">Anti-spam shield &amp; ZeroOne call studio</string>

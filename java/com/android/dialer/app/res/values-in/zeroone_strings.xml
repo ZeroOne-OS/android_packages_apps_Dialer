@@ -106,10 +106,6 @@
   <string name="zo_amoled_dark_title">Hitam pekat AMOLED</string>
   <string name="zo_amoled_dark_summary">Mengikuti Setelan › Tema gelap › Hitam</string>
 
-  <string name="zo_style_pill_expressive">✦ Expressive</string>
-  <string name="zo_style_pill_soft_depth">◈ Soft</string>
-  <string name="zo_style_switched_expressive">Beralih ke Material 3 Expressive</string>
-  <string name="zo_style_switched_soft_depth">Beralih ke Soft Depth UI</string>
   <string name="zo_header_phone">Telepon</string>
   <string name="zo_shield_pill">Perisai</string>
   <string name="zo_shield_pill_desc">Perisai anti-spam &amp; studio panggilan ZeroOne</string>

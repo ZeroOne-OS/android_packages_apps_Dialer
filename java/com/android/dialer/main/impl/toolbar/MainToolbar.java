@@ -57,7 +57,6 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   @Nullable private View slidContainer;
   @Nullable private View zoHeaderRow;
   @Nullable private TextView zoHeaderTitle;
-  @Nullable private TextView zoStyleTogglePill;
   @Nullable private View zoShieldPill;
   @Nullable private ImageView zoShieldPillIcon;
   @Nullable private TextView zoShieldPillText;
@@ -80,7 +79,6 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     searchBar = findViewById(R.id.search_view_container);
     zoHeaderRow = findViewById(R.id.zo_header_row);
     zoHeaderTitle = findViewById(R.id.zo_header_title);
-    zoStyleTogglePill = findViewById(R.id.zo_style_toggle_pill);
     zoShieldPill = findViewById(R.id.zo_shield_pill);
     zoShieldPillIcon = findViewById(R.id.zo_shield_pill_icon);
     zoShieldPillText = findViewById(R.id.zo_shield_pill_text);
@@ -94,23 +92,17 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     if (zoHeaderTitle != null) {
       zoHeaderTitle.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
     }
-    if (zoStyleTogglePill != null) {
-      zoStyleTogglePill.setText(
-          soft ? R.string.zo_style_pill_soft_depth : R.string.zo_style_pill_expressive);
-      zoStyleTogglePill.setTextColor(ZeroOneStyleEngine.getOnTertiaryContainer(ctx));
-      zoStyleTogglePill.setBackground(
-          ZeroOneStyleEngine.createTertiaryPillBackground(ctx));
-      zoStyleTogglePill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
-    }
     if (zoShieldPill != null) {
-      int onTertiary = ZeroOneStyleEngine.getOnTertiaryContainer(ctx);
-      zoShieldPill.setBackground(ZeroOneStyleEngine.createTertiaryPillBackground(ctx));
+      // Primary container, like every other accent pill; tertiary is kept for avatars/badges.
+      int onAccent = ZeroOneStyleEngine.getOnPrimaryContainer(ctx);
+      zoShieldPill.setBackground(
+          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ true));
       zoShieldPill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
       if (zoShieldPillIcon != null) {
-        zoShieldPillIcon.setImageTintList(ColorStateList.valueOf(onTertiary));
+        zoShieldPillIcon.setImageTintList(ColorStateList.valueOf(onAccent));
       }
       if (zoShieldPillText != null) {
-        zoShieldPillText.setTextColor(onTertiary);
+        zoShieldPillText.setTextColor(onAccent);
       }
     }
     if (zoVaultPill != null) {
@@ -128,12 +120,6 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   public void setHeaderTitle(@StringRes int titleRes) {
     if (zoHeaderTitle != null) {
       zoHeaderTitle.setText(titleRes);
-    }
-  }
-
-  public void setOnStyleToggleClickListener(@Nullable OnClickListener clickListener) {
-    if (zoStyleTogglePill != null) {
-      zoStyleTogglePill.setOnClickListener(clickListener);
     }
   }
 

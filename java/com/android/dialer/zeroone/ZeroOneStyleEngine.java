@@ -418,24 +418,6 @@ public final class ZeroOneStyleEngine {
     return solid;
   }
 
-  /** Tertiary tinted pill for Expressive / Shield header actions. */
-  @NonNull
-  public static Drawable createTertiaryPillBackground(@NonNull Context context) {
-    float r = dp(context, 999f);
-    int container = getTertiaryContainer(context);
-    Drawable content;
-    if (isSoftDepth(context)) {
-      int top = ColorUtils.blendARGB(container, Color.WHITE, isNightMode(context) ? 0.10f : 0.22f);
-      content = buildCeramicSurface(context, top, container, uniformRadii(r));
-    } else {
-      GradientDrawable solid = new GradientDrawable();
-      solid.setCornerRadius(r);
-      solid.setColor(container);
-      content = solid;
-    }
-    return new RippleDrawable(ColorStateList.valueOf(getRippleColor(context)), content, null);
-  }
-
   /** Compact micro badge pill (REC, VIP, SPAM, SIM 1). */
   @NonNull
   public static Drawable createMiniBadgeBackground(@NonNull Context context, @ColorInt int bgColor) {

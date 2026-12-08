@@ -41,7 +41,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -241,17 +240,6 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
 
     MainToolbar toolbar = activity.findViewById(R.id.toolbar);
     toolbar.maybeShowSimulator(activity);
-    toolbar.setOnStyleToggleClickListener(
-        v -> {
-          ZeroOneStyleEngine.animateSpringBounce(v);
-          String nextStyle = ZeroOneDialerPrefs.toggleUiStyle(activity);
-          int msgRes =
-              ZeroOneDialerPrefs.UI_STYLE_SOFT_DEPTH.equals(nextStyle)
-                  ? R.string.zo_style_switched_soft_depth
-                  : R.string.zo_style_switched_expressive;
-          Toast.makeText(activity, msgRes, Toast.LENGTH_SHORT).show();
-          activity.recreate();
-        });
     toolbar.setOnShieldClickListener(
         v -> {
           ZeroOneStyleEngine.animateSpringBounce(v);
