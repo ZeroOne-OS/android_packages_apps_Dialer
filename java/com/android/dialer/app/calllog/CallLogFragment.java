@@ -526,6 +526,73 @@ public class CallLogFragment extends Fragment
         });
   }
 
+  /** Whether the Recents filter chips are shown, so a sideways swipe can move between them. */
+  public boolean canSwipeZeroOneFilters() {
+    return isAdded()
+        && !isCallLogActivity
+        && zoFilterChipsScroll != null
+        && zoFilterChipsScroll.getVisibility() == View.VISIBLE;
+  }
+
+  /**
+   * Selects the filter chip next to the current one (All, Missed, Blocked, Incoming, Outgoing,
+   * in the order shown). Recordings opens another screen and is skipped, as are hidden chips.
+   *
+   * @param direction +1 for the next chip, -1 for the previous one
+   * @return whether the filter changed
+   */
+  public boolean selectAdjacentZeroOneFilter(int direction) {
+    if ((direction != 1 && direction != -1) || !canSwipeZeroOneFilters()) {
+      return false;
+    }
+    TextView[] chips = {zoChipAll, zoChipMissed, zoChipBlocked, zoChipIncoming, zoChipOutgoing};
+    int[] filters = {
+      CallLogQueryHandler.CALL_TYPE_ALL,
+      Calls.MISSED_TYPE,
+      Calls.BLOCKED_TYPE,
+      Calls.INCOMING_TYPE,
+      Calls.OUTGOING_TYPE
+    };
+    java.util.List<Integer> shown = new java.util.ArrayList<>();
+    int current = -1;
+    for (int i = 0; i < chips.length; i++) {
+      if (chips[i] == null || chips[i].getVisibility() != View.VISIBLE) {
+        continue;
+      }
+      if (filters[i] == callTypeFilter) {
+        current = shown.size();
+      }
+      shown.add(i);
+    }
+    if (current < 0) {
+      return false;
+    }
+    int target = current + direction;
+    if (target < 0 || target >= shown.size()) {
+      return false;
+    }
+    int index = shown.get(target);
+    TextView chip = chips[index];
+    ZeroOneStyleEngine.animateSpringBounce(chip);
+    callTypeFilter = filters[index];
+    refreshDataRequired = true;
+    updateEmptyMessage(callTypeFilter);
+    updateZeroOneFilterChipStyles();
+    refreshData();
+    // Keep the new chip in view when the row is wider than the screen.
+    if (zoFilterChipsScroll instanceof android.widget.HorizontalScrollView) {
+      android.widget.HorizontalScrollView row =
+          (android.widget.HorizontalScrollView) zoFilterChipsScroll;
+      row.post(
+          () -> {
+            View parent = (View) chip.getParent();
+            int left = chip.getLeft() + (parent != null ? parent.getLeft() : 0);
+            row.smoothScrollTo(Math.max(0, left - row.getPaddingStart()), 0);
+          });
+    }
+    return true;
+  }
+
   private void updateZeroOneFilterChipStyles() {
     Context ctx = getContext();
     if (ctx == null || zoFilterChipsScroll == null || zoFilterChipsScroll.getVisibility() != View.VISIBLE) {

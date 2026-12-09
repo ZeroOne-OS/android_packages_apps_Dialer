@@ -295,7 +295,8 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
 
               @Override
               public boolean onSwipe(int direction) {
-                return bottomNav != null && bottomNav.selectAdjacentTab(direction);
+                CallLogFragment callLog = visibleCallLogFragment();
+                return callLog != null && callLog.selectAdjacentZeroOneFilter(direction);
               }
             });
 
@@ -528,20 +529,40 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     return tabSwipe != null && tabSwipe.onDispatchTouchEvent(ev);
   }
 
-  /** Tabs follow a swipe only on the plain tab pages, not over search, dialpad or selection. */
+  /**
+   * A sideways swipe moves between the filter chips at the top of Recents (All, Missed, ...).
+   * Off on the other tabs, over search, dialpad or selection.
+   */
   private boolean canSwipeTabs() {
     if (bottomNav == null || searchController == null) {
       return false;
-    } else if (bottomNav.getVisibility() != View.VISIBLE) {
+    } else if (bottomNav.getVisibility() != View.VISIBLE
+        || bottomNav.getSelectedTab() != TabIndex.CALL_LOG) {
       return false;
     } else if (searchController.isInSearch()) {
       return false;
     } else if (callLogAdapterOnActionModeStateChangedListener != null
         && callLogAdapterOnActionModeStateChangedListener.isActionModeStateEnabled()) {
       return false;
+    } else if (activity.isFinishing() || activity.isDestroyed()) {
+      return false;
     } else {
-      return !activity.isFinishing() && !activity.isDestroyed();
+      CallLogFragment callLog = visibleCallLogFragment();
+      return callLog != null && callLog.canSwipeZeroOneFilters();
     }
+  }
+
+  /** The Recents fragment while it is the shown tab, or null. */
+  @Nullable
+  private CallLogFragment visibleCallLogFragment() {
+    androidx.fragment.app.Fragment fragment =
+        activity
+            .getSupportFragmentManager()
+            .findFragmentByTag(MainBottomNavBarBottomNavTabListener.CALL_LOG_TAG);
+    if (fragment instanceof CallLogFragment && fragment.isVisible()) {
+      return (CallLogFragment) fragment;
+    }
+    return null;
   }
 
   @Override
