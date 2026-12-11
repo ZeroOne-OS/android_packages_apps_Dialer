@@ -707,17 +707,25 @@ public class AnswerFragment extends Fragment
     initSecondaryButton();
     initChips();
 
+    View incomingTopCapsule = view.findViewById(R.id.zo_incoming_top_capsule);
+    if (incomingTopCapsule != null && getContext() != null) {
+      incomingTopCapsule.setBackground(
+          ZeroOneStyleEngine.createInCallCapsuleBackground(getContext(), false));
+    }
+
     View vmBtn = view.findViewById(R.id.zo_send_to_voicemail_btn);
     if (vmBtn != null && getContext() != null
         && !isVideoCall() && !isVideoUpgradeRequest()
         && ZeroOneDialerPrefs.isLocalVoicemailEnabled(getContext())) {
       vmBtn.setVisibility(View.VISIBLE);
-      vmBtn.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(getContext(), true));
+      vmBtn.setBackground(ZeroOneStyleEngine.createInCallCapsuleBackground(getContext(), false));
       if (vmBtn instanceof TextView) {
-        ((TextView) vmBtn).setTextColor(ZeroOneStyleEngine.getOnPrimaryContainer(getContext()));
+        ((TextView) vmBtn).setTextColor(0xFFF4F6FC);
       }
-      vmBtn.setOnClickListener(v ->
-          ZeroOneLocalVoicemailManager.getInstance(getContext()).sendCurrentIncomingToVoicemail());
+      vmBtn.setOnClickListener(v -> {
+        ZeroOneStyleEngine.animateSpringBounce(v);
+        ZeroOneLocalVoicemailManager.getInstance(getContext()).sendCurrentIncomingToVoicemail();
+      });
     }
 
     int flags = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;

@@ -179,9 +179,11 @@
 
   <com.android.incallui.answer.impl.affordance.SwipeButtonView
       android:id="@+id/incoming_secondary_button"
-      android:layout_width="56dp"
-      android:layout_height="56dp"
+      android:layout_width="54dp"
+      android:layout_height="54dp"
       android:layout_gravity="bottom|start"
+      android:layout_marginStart="20dp"
+      android:layout_marginBottom="118dp"
       android:scaleType="center"
       android:src="@drawable/quantum_ic_message_vd_theme_24"
       android:visibility="invisible"
@@ -189,9 +191,11 @@
 
   <com.android.incallui.answer.impl.affordance.SwipeButtonView
       android:id="@+id/incoming_secondary_button2"
-      android:layout_width="56dp"
-      android:layout_height="56dp"
+      android:layout_width="54dp"
+      android:layout_height="54dp"
       android:layout_gravity="bottom|end"
+      android:layout_marginEnd="20dp"
+      android:layout_marginBottom="118dp"
       android:scaleType="center"
       android:src="@drawable/ic_end_answer_32"
       android:visibility="invisible"

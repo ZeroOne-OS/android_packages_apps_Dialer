@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (C) 2016 The Android Open Source Project
+  ~ SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
   ~ you may not use this file except in compliance with the License.
@@ -14,84 +15,106 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License
   -->
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:gravity="bottom|center_horizontal"
-  android:orientation="vertical">
-  <TextView
-    android:id="@+id/two_button_hint_text"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="32dp"
-    android:accessibilityLiveRegion="polite"
-    android:alpha="0"/>
-
-  <LinearLayout
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/two_button_bottom_padding"
+    android:layout_height="match_parent"
     android:gravity="bottom|center_horizontal"
-    android:orientation="horizontal">
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="28dp">
 
-    <LinearLayout
+  <TextView
+      android:id="@+id/two_button_hint_text"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginEnd="88dp"
+      android:layout_marginBottom="16dp"
+      android:accessibilityLiveRegion="polite"
+      android:alpha="0"
+      android:gravity="center"
+      android:textColor="#D7DDF0"
+      android:textSize="13.5sp"
+      android:textStyle="bold"/>
+
+  <!-- Floating Expressive Incoming Action Pill Bar -->
+  <LinearLayout
+      android:id="@+id/zo_incoming_dock"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
       android:clipChildren="false"
       android:clipToPadding="false"
-      android:padding="@dimen/incall_call_button_elevation"
-      android:gravity="center_horizontal"
-      android:orientation="vertical">
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:padding="12dp">
 
-      <ImageButton
+    <LinearLayout
         android:id="@+id/two_button_decline_button"
-        style="@style/Answer.Button.Decline"
-        android:layout_width="@dimen/two_button_button_size"
-        android:layout_height="@dimen/two_button_button_size"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:clickable="true"
         android:contentDescription="@string/a11y_call_incoming_decline_description"
-        android:src="@drawable/quantum_ic_call_end_vd_theme_24"/>
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+      <ImageView
+          android:layout_width="22dp"
+          android:layout_height="22dp"
+          android:layout_marginEnd="8dp"
+          android:contentDescription="@null"
+          android:src="@drawable/quantum_ic_call_end_vd_theme_24"
+          android:tint="#FF6B74"
+          tools:ignore="UseAppTint"/>
 
       <TextView
-        android:id="@+id/two_button_decline_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/two_button_label_padding"
-        android:importantForAccessibility="no"
-        android:text="@string/call_incoming_decline"
-        android:textColor="#ffffffff"
-        android:textSize="@dimen/two_button_label_size"/>
-
+          android:id="@+id/two_button_decline_label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:importantForAccessibility="no"
+          android:text="@string/call_incoming_decline"
+          android:textColor="#FF6B74"
+          android:textSize="15sp"
+          android:textStyle="bold"/>
     </LinearLayout>
 
     <LinearLayout
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:clipChildren="false"
-      android:clipToPadding="false"
-      android:padding="@dimen/incall_call_button_elevation"
-      android:gravity="center_horizontal"
-      android:orientation="vertical">
-
-      <ImageButton
         android:id="@+id/two_button_answer_button"
-        style="@style/Answer.Button.Answer"
-        android:layout_width="@dimen/two_button_button_size"
-        android:layout_height="@dimen/two_button_button_size"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_weight="1"
+        android:clickable="true"
         android:contentDescription="@string/a11y_call_incoming_answer_description"
-        android:src="@drawable/quantum_ic_call_vd_theme_24"/>
+        android:elevation="6dp"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+      <ImageView
+          android:layout_width="22dp"
+          android:layout_height="22dp"
+          android:layout_marginEnd="8dp"
+          android:contentDescription="@null"
+          android:src="@drawable/quantum_ic_call_vd_theme_24"
+          android:tint="#042815"
+          tools:ignore="UseAppTint"/>
 
       <TextView
-        android:id="@+id/two_button_answer_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/two_button_label_padding"
-        android:importantForAccessibility="no"
-        android:text="@string/call_incoming_answer"
-        android:textColor="#ffffffff"
-        android:textSize="@dimen/two_button_label_size"/>
-
+          android:id="@+id/two_button_answer_label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:importantForAccessibility="no"
+          android:text="@string/call_incoming_answer"
+          android:textColor="#042815"
+          android:textSize="15sp"
+          android:textStyle="bold"/>
     </LinearLayout>
   </LinearLayout>
 </LinearLayout>

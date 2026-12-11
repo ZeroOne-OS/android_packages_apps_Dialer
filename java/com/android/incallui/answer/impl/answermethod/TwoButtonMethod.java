@@ -41,6 +41,7 @@ import androidx.annotation.Nullable;
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.answer.impl.answermethod.FlingUpDownTouchHandler.OnProgressChangedListener;
 import com.android.incallui.util.AccessibilityUtil;
 
@@ -91,6 +92,16 @@ public class TwoButtonMethod extends AnswerMethod
     answerLabel = view.findViewById(R.id.two_button_answer_label);
     declineButton = view.findViewById(R.id.two_button_decline_button);
     declineLabel = view.findViewById(R.id.two_button_decline_label);
+
+    View incomingDock = view.findViewById(R.id.zo_incoming_dock);
+    if (incomingDock != null) {
+      incomingDock.setBackground(
+          ZeroOneStyleEngine.createInCallDockBackground(requireContext()));
+    }
+    answerButton.setBackground(
+        ZeroOneStyleEngine.createInCallAnswerPillBackground(requireContext(), true));
+    declineButton.setBackground(
+        ZeroOneStyleEngine.createInCallAnswerPillBackground(requireContext(), false));
 
     boolean showLabels = getResources().getBoolean(R.bool.two_button_show_button_labels);
     answerLabel.setVisibility(showLabels ? View.VISIBLE : View.GONE);

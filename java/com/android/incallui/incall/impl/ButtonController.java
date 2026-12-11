@@ -63,6 +63,7 @@ interface ButtonController {
       if (button != null) {
         button.setOnCheckedChangeListener(null);
         button.setOnClickListener(null);
+        button.setDangerCheckedStyle(false);
       }
     }
   }
@@ -491,6 +492,7 @@ interface ButtonController {
         }
         button.setEnabled(isEnabled);
         button.setVisibility(isAllowed ? View.VISIBLE : View.INVISIBLE);
+        button.setDangerCheckedStyle(true);
         button.setChecked(isChecked);
         button.setOnClickListener(this);
         button.setIconDrawable(R.drawable.quantum_ic_record_white_36);

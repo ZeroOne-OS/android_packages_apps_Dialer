@@ -215,4 +215,11 @@
     <item>120</item>
   </string-array>
   <string name="zo_contact_call_desc">Telepon</string>
+
+  <!-- ZeroOne In-Call UI 2.0 -->
+  <string name="zo_incall_end_call">Akhiri</string>
+  <string name="zo_incall_add_note_hint">Ketuk untuk catatan cepat</string>
+  <string name="zo_incall_rec_live">REC %1$s</string>
+  <string name="zo_incall_rec_active">REC</string>
+  <string name="zo_incall_swap_action">Tukar</string>
 </resources>

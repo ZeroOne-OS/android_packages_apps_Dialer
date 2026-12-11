@@ -638,51 +638,198 @@ public final class ZeroOneStyleEngine {
   }
 
   /**
-   * Shape-morphing In-Call control tile background (Circle 36dp unchecked <-> Squircle 18dp checked
-   * in M3 Expressive; Ceramic frosted 24dp <-> Accent squircle 18dp in Soft Depth).
+   * Shape-morphing In-Call control tile background (36dp pill unchecked <-> 20dp squircle checked
+   * in M3 Expressive; Ceramic frosted 26dp <-> Accent squircle 20dp in Soft Depth).
    */
   @NonNull
   public static Drawable createInCallTileBackground(@NonNull Context context) {
+    return createInCallTileBackground(context, false);
+  }
+
+  /**
+   * Shape-morphing In-Call control tile background with optional crimson danger state when checked
+   * (used for active Call Recording).
+   */
+  @NonNull
+  public static Drawable createInCallTileBackground(
+      @NonNull Context context, boolean dangerWhenChecked) {
     boolean soft = isSoftDepth(context);
+    boolean amoled = isAmoled(context);
     int primary = context.getColor(android.R.color.system_accent1_200);
+    int danger = 0xFFFF525E;
+
+    Drawable disabled;
+    {
+      GradientDrawable d = new GradientDrawable();
+      d.setCornerRadius(dp(context, soft ? 24f : 36f));
+      d.setColor(amoled ? 0xFF10121A : 0x0CFFFFFF);
+      disabled = d;
+    }
 
     Drawable unchecked;
     if (soft) {
       float r = dp(context, 24f);
       GradientDrawable base =
           new GradientDrawable(
-              GradientDrawable.Orientation.TOP_BOTTOM, new int[] {0x38FFFFFF, 0x1EFFFFFF});
+              GradientDrawable.Orientation.TOP_BOTTOM,
+              amoled ? new int[] {0xFF1F2330, 0xFF151822} : new int[] {0x2EFFFFFF, 0x18FFFFFF});
       base.setCornerRadius(r);
-      base.setStroke(Math.max(1, dpInt(context, 1f)), 0x28FFFFFF);
+      base.setStroke(Math.max(1, dpInt(context, 1f)), 0x26FFFFFF);
       unchecked = base;
     } else {
-      GradientDrawable circle = new GradientDrawable();
-      circle.setCornerRadius(dp(context, 36f));
-      circle.setColor(0x28FFFFFF);
-      unchecked = circle;
+      GradientDrawable pill = new GradientDrawable();
+      pill.setCornerRadius(dp(context, 36f));
+      pill.setColor(amoled ? 0xFF1A1D28 : 0x1CFFFFFF);
+      unchecked = pill;
     }
 
+    int checkedFill = dangerWhenChecked ? danger : primary;
     Drawable checked;
-    float checkedR = dp(context, 18f);
+    float checkedR = dp(context, 20f);
     if (soft) {
-      int top = ColorUtils.blendARGB(primary, Color.WHITE, 0.16f);
+      int top = ColorUtils.blendARGB(checkedFill, Color.WHITE, 0.16f);
       GradientDrawable grad =
-          new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {top, primary});
+          new GradientDrawable(
+              GradientDrawable.Orientation.TOP_BOTTOM, new int[] {top, checkedFill});
       grad.setCornerRadius(checkedR);
       grad.setStroke(Math.max(1, dpInt(context, 1f)), 0x38FFFFFF);
       checked = grad;
     } else {
       GradientDrawable squircle = new GradientDrawable();
       squircle.setCornerRadius(checkedR);
-      squircle.setColor(primary);
+      squircle.setColor(checkedFill);
       checked = squircle;
     }
 
     StateListDrawable states = new StateListDrawable();
+    states.addState(new int[] {-android.R.attr.state_enabled}, disabled);
     states.addState(new int[] {android.R.attr.state_checked}, checked);
     states.addState(new int[] {}, unchecked);
 
     return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), states, null);
+  }
+
+  /** Floating bottom control dock for InCallUI 2.0 (30dp expressive card / frosted ceramic). */
+  @NonNull
+  public static Drawable createInCallDockBackground(@NonNull Context context) {
+    boolean soft = isSoftDepth(context);
+    boolean amoled = isAmoled(context);
+    float r = dp(context, 30f);
+    if (soft) {
+      int top = amoled ? 0xF2171A24 : 0xEB222636;
+      int bottom = amoled ? 0xF80D0F16 : 0xF2151824;
+      GradientDrawable grad =
+          new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {top, bottom});
+      grad.setCornerRadius(r);
+      grad.setStroke(Math.max(1, dpInt(context, 1f)), 0x26FFFFFF);
+      return grad;
+    }
+    GradientDrawable solid = new GradientDrawable();
+    solid.setCornerRadius(r);
+    solid.setColor(amoled ? 0xF20F1118 : 0xE8171A26);
+    solid.setStroke(Math.max(1, dpInt(context, 1f)), 0x1AFFFFFF);
+    return solid;
+  }
+
+  /** Full-width vibrant crimson pill for the End Call primary action. */
+  @NonNull
+  public static Drawable createInCallEndCallPillBackground(@NonNull Context context) {
+    GradientDrawable enabled =
+        new GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT, new int[] {0xFFFF5864, 0xFFDC2D3C});
+    enabled.setCornerRadius(dp(context, 999f));
+
+    GradientDrawable disabled = new GradientDrawable();
+    disabled.setCornerRadius(dp(context, 999f));
+    disabled.setColor(0x66DC2D3C);
+
+    StateListDrawable states = new StateListDrawable();
+    states.addState(new int[] {-android.R.attr.state_enabled}, disabled);
+    states.addState(new int[] {}, enabled);
+    return new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), states, null);
+  }
+
+  /** Balanced 60dp squircle button for Quick Call Notes next to the End Call pill. */
+  @NonNull
+  public static Drawable createInCallQuickNoteBackground(
+      @NonNull Context context, boolean hasNote) {
+    boolean amoled = isAmoled(context);
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 22f));
+    if (hasNote) {
+      int accent = context.getColor(android.R.color.system_accent1_200);
+      bg.setColor(ColorUtils.setAlphaComponent(accent, 0x38));
+      bg.setStroke(Math.max(1, dpInt(context, 1f)), ColorUtils.setAlphaComponent(accent, 0x80));
+    } else {
+      bg.setColor(amoled ? 0xFF1A1D28 : 0x1CFFFFFF);
+      bg.setStroke(Math.max(1, dpInt(context, 1f)), 0x1FFFFFFF);
+    }
+    return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), bg, null);
+  }
+
+  /** Rounded capsule for top status bar (`Calling via XL`), REC badge, and note context chip. */
+  @NonNull
+  public static Drawable createInCallCapsuleBackground(
+      @NonNull Context context, boolean isDanger) {
+    boolean amoled = isAmoled(context);
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 999f));
+    if (isDanger) {
+      bg.setColor(0x36FF525E);
+      bg.setStroke(Math.max(1, dpInt(context, 1f)), 0x66FF525E);
+    } else {
+      bg.setColor(amoled ? 0xCC161924 : 0x20FFFFFF);
+      bg.setStroke(Math.max(1, dpInt(context, 1f)), 0x1EFFFFFF);
+    }
+    return new RippleDrawable(ColorStateList.valueOf(0x28FFFFFF), bg, null);
+  }
+
+  /** Soft glowing expressive squircle backdrop behind the caller avatar. */
+  @NonNull
+  public static Drawable createInCallAvatarHaloBackground(
+      @NonNull Context context, boolean isSpam) {
+    int baseColor = isSpam ? 0xFFFF525E : context.getColor(android.R.color.system_accent1_300);
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 38f));
+    bg.setColor(ColorUtils.setAlphaComponent(baseColor, isSpam ? 0x30 : 0x26));
+    bg.setStroke(
+        Math.max(1, dpInt(context, 1.5f)),
+        ColorUtils.setAlphaComponent(baseColor, isSpam ? 0x88 : 0x55));
+    return bg;
+  }
+
+  /** Rounded pill background for incoming Answer / Decline expressive buttons. */
+  @NonNull
+  public static Drawable createInCallAnswerPillBackground(
+      @NonNull Context context, boolean isAnswer) {
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 999f));
+    if (isAnswer) {
+      bg.setColor(0xFF4BE395);
+    } else {
+      bg.setColor(0x36FF525E);
+      bg.setStroke(Math.max(1, dpInt(context, 1f)), 0x66FF525E);
+    }
+    return new RippleDrawable(ColorStateList.valueOf(0x40FFFFFF), bg, null);
+  }
+
+  /** Floating rounded banner for secondary call On Hold header. */
+  @NonNull
+  public static Drawable createInCallOnHoldBannerBackground(@NonNull Context context) {
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 22f));
+    bg.setColor(isAmoled(context) ? 0xEB151822 : 0xE0212534);
+    bg.setStroke(Math.max(1, dpInt(context, 1f)), 0x2AFFFFFF);
+    return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), bg, null);
+  }
+
+  /** Small amber/accent badge pill for ON HOLD label. */
+  @NonNull
+  public static Drawable createInCallBadgeBackground(@NonNull Context context, @ColorInt int color) {
+    GradientDrawable bg = new GradientDrawable();
+    bg.setCornerRadius(dp(context, 999f));
+    bg.setColor(ColorUtils.setAlphaComponent(color, 0x33));
+    return bg;
   }
 
   /** Hero card for ZeroOne Recordings Vault. */

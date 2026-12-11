@@ -86,14 +86,22 @@
         android:gravity="top|center_horizontal"
         android:orientation="vertical">
 
-      <include
-          android:id="@id/contactgrid_top_row"
-          layout="@layout/incall_contactgrid_top_row"
+      <LinearLayout
+          android:id="@+id/zo_incoming_top_capsule"
           android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:layout_marginBottom="8dp"
-          android:layout_marginStart="24dp"
-          android:layout_marginEnd="24dp"/>
+          android:layout_height="34dp"
+          android:layout_marginBottom="16dp"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingStart="14dp"
+          android:paddingEnd="14dp">
+
+        <include
+            android:id="@id/contactgrid_top_row"
+            layout="@layout/incall_contactgrid_top_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+      </LinearLayout>
 
       <!-- We have to keep deprecated singleLine to allow long text being truncated with ellipses.
            a bug -->
@@ -101,15 +109,18 @@
           android:id="@id/contactgrid_contact_name"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:layout_marginBottom="8dp"
+          android:layout_marginBottom="6dp"
           android:layout_marginStart="@dimen/incall_window_margin_horizontal"
           android:layout_marginEnd="@dimen/incall_window_margin_horizontal"
           android:gravity="center"
           android:ellipsize="end"
+          android:letterSpacing="-0.02"
           android:maxLines="2"
           android:singleLine="false"
           android:textAppearance="@style/Dialer.Incall.TextAppearance.Large"
-          android:textSize="@dimen/answer_contact_name_text_size"
+          android:textColor="#F6F8FF"
+          android:textSize="32sp"
+          android:textStyle="bold"
           app:autoResizeText_minTextSize="@dimen/answer_contact_name_min_size"
           tools:ignore="Deprecated"
           tools:text="Jake Peralta"/>
@@ -195,9 +206,11 @@
 
   <com.android.incallui.answer.impl.affordance.SwipeButtonView
       android:id="@+id/incoming_secondary_button"
-      android:layout_width="56dp"
-      android:layout_height="56dp"
+      android:layout_width="54dp"
+      android:layout_height="54dp"
       android:layout_gravity="bottom|start"
+      android:layout_marginStart="20dp"
+      android:layout_marginBottom="118dp"
       android:scaleType="center"
       android:src="@drawable/quantum_ic_message_vd_theme_24"
       android:visibility="invisible"
@@ -205,9 +218,11 @@
 
   <com.android.incallui.answer.impl.affordance.SwipeButtonView
       android:id="@+id/incoming_secondary_button2"
-      android:layout_width="56dp"
-      android:layout_height="56dp"
+      android:layout_width="54dp"
+      android:layout_height="54dp"
       android:layout_gravity="bottom|end"
+      android:layout_marginEnd="20dp"
+      android:layout_marginBottom="118dp"
       android:scaleType="center"
       android:src="@drawable/ic_end_answer_32"
       android:visibility="invisible"

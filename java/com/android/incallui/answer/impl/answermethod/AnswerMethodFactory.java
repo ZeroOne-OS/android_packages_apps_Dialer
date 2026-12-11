@@ -30,21 +30,11 @@ public class AnswerMethodFactory {
 
   @NonNull
   public static AnswerMethod createAnswerMethod(@NonNull Activity activity) {
-    if (needTwoButton(activity)) {
-      return new TwoButtonMethod();
-    } else {
-      return new FlingUpDownMethod();
-    }
+    return new TwoButtonMethod();
   }
 
   public static boolean needsReplacement(@Nullable Fragment answerMethod) {
-    //noinspection SimplifiableIfStatement
-    if (answerMethod == null) {
-      return true;
-    }
-    // If we have already started showing TwoButtonMethod, we should keep showing TwoButtonMethod.
-    // Otherwise check if we need to change to TwoButtonMethod
-    return !(answerMethod instanceof TwoButtonMethod) && needTwoButton(answerMethod.getActivity());
+    return !(answerMethod instanceof TwoButtonMethod);
   }
 
   private static boolean needTwoButton(@NonNull Activity activity) {

@@ -20,18 +20,23 @@ package com.android.incallui.incall.impl;
 import android.Manifest;
 import android.Manifest.permission;
 import android.annotation.SuppressLint;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.telecom.CallAudioState;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -62,11 +67,13 @@ import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.widget.LockableViewPager;
 import com.android.dialer.zeroone.ZeroOneCallBlocker;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneLocalVoicemailManager;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
 import com.android.incallui.call.CallList;
 import com.android.incallui.call.DialerCall;
+import com.android.incallui.call.state.DialerCallState;
 import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment.AudioRouteSelectorPresenter;
 import com.android.incallui.contactgrid.ContactGridManager;
 import com.android.incallui.hold.OnHoldFragment;
@@ -117,6 +124,22 @@ public class InCallFragment extends Fragment
   private boolean userDeniedBluetooth;
   private View topPhoneContainer;
   private boolean isFullscreenPhoto = false;
+  private boolean isDialpadShowing = false;
+  private boolean isPrimarySpam = false;
+  @Nullable private String currentCallerNumber;
+  @Nullable private String currentCallerName;
+  @Nullable private View zoTopStatusCapsule;
+  @Nullable private View zoStatusDot;
+  @Nullable private View zoRecLivePill;
+  @Nullable private View zoRecLiveDot;
+  @Nullable private TextView zoRecLiveText;
+  @Nullable private View zoAvatarFrame;
+  @Nullable private View zoAvatarHalo;
+  @Nullable private TextView zoCallerNoteChip;
+  @Nullable private View zoControlDock;
+  @Nullable private View quickNotesButton;
+  @Nullable private ObjectAnimator avatarHaloAnimator;
+  @Nullable private ObjectAnimator recDotAnimator;
 
   private final ActivityResultLauncher<String[]> permissionLauncher = registerForActivityResult(
           new ActivityResultContracts.RequestMultiplePermissions(),
@@ -221,25 +244,60 @@ public class InCallFragment extends Fragment
         });
 
     endCallButton = view.findViewById(R.id.incall_end_call);
+    endCallButton.setBackground(ZeroOneStyleEngine.createInCallEndCallPillBackground(requireContext()));
     endCallButton.setOnClickListener(this);
 
-    View quickNotesButton = view.findViewById(R.id.incall_quick_notes);
+    zoControlDock = view.findViewById(R.id.zo_incall_control_dock);
+    if (zoControlDock != null) {
+      zoControlDock.setBackground(ZeroOneStyleEngine.createInCallDockBackground(requireContext()));
+    }
+
+    zoTopStatusCapsule = view.findViewById(R.id.zo_top_status_capsule);
+    zoStatusDot = view.findViewById(R.id.zo_status_dot);
+    if (zoTopStatusCapsule != null) {
+      zoTopStatusCapsule.setBackground(
+          ZeroOneStyleEngine.createInCallCapsuleBackground(requireContext(), false));
+    }
+    if (zoStatusDot != null) {
+      GradientDrawable dot = new GradientDrawable();
+      dot.setShape(GradientDrawable.OVAL);
+      dot.setColor(0xFF4BE395);
+      zoStatusDot.setBackground(dot);
+    }
+
+    zoRecLivePill = view.findViewById(R.id.zo_rec_live_pill);
+    zoRecLiveDot = view.findViewById(R.id.zo_rec_live_dot);
+    zoRecLiveText = view.findViewById(R.id.zo_rec_live_text);
+    if (zoRecLivePill != null) {
+      zoRecLivePill.setBackground(
+          ZeroOneStyleEngine.createInCallCapsuleBackground(requireContext(), true));
+    }
+    if (zoRecLiveDot != null) {
+      GradientDrawable rdot = new GradientDrawable();
+      rdot.setShape(GradientDrawable.OVAL);
+      rdot.setColor(0xFFFF525E);
+      zoRecLiveDot.setBackground(rdot);
+    }
+
+    zoAvatarFrame = view.findViewById(R.id.zo_avatar_frame);
+    zoAvatarHalo = view.findViewById(R.id.zo_avatar_halo);
+    if (zoAvatarHalo != null) {
+      zoAvatarHalo.setBackground(
+          ZeroOneStyleEngine.createInCallAvatarHaloBackground(requireContext(), false));
+    }
+
+    zoCallerNoteChip = view.findViewById(R.id.zo_caller_note_chip);
+    if (zoCallerNoteChip != null) {
+      zoCallerNoteChip.setBackground(
+          ZeroOneStyleEngine.createInCallCapsuleBackground(requireContext(), false));
+      zoCallerNoteChip.setOnClickListener(v -> openQuickNotesDialog(v));
+    }
+
+    quickNotesButton = view.findViewById(R.id.incall_quick_notes);
     if (quickNotesButton != null) {
       quickNotesButton.setBackground(
-          ZeroOneStyleEngine.createInCallTileBackground(requireContext()));
-      quickNotesButton.setOnClickListener(v -> {
-        ZeroOneStyleEngine.animateSpringBounce(v);
-        DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
-        if (call == null) {
-          call = CallList.getInstance().getFirstCall();
-        }
-        String number = call != null ? call.getNumber() : null;
-        String name = ZeroOneCallBlocker.lookupDisplayName(requireContext(), number);
-        if (TextUtils.isEmpty(name) && call != null) {
-          name = call.getCnapName();
-        }
-        ZeroOneCallNotesDialog.show(requireContext(), number, name);
-      });
+          ZeroOneStyleEngine.createInCallQuickNoteBackground(requireContext(), false));
+      quickNotesButton.setOnClickListener(v -> openQuickNotesDialog(v));
     }
 
     if (ContextCompat.checkSelfPermission(getContext(), permission.READ_PHONE_STATE)
@@ -355,6 +413,7 @@ public class InCallFragment extends Fragment
 
   @Override
   public void onDestroyView() {
+    stopPulseAnimators();
     if (getContext() != null) {
       ZeroOneLocalVoicemailManager.getInstance(getContext()).removeListener(zoVoicemailListener);
     }
@@ -362,9 +421,130 @@ public class InCallFragment extends Fragment
     inCallScreenDelegate.onInCallScreenUnready();
   }
 
+  private void openQuickNotesDialog(@NonNull View anchor) {
+    ZeroOneStyleEngine.animateSpringBounce(anchor);
+    if (getContext() == null) {
+      return;
+    }
+    DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
+    if (call == null) {
+      call = CallList.getInstance().getFirstCall();
+    }
+    String number = call != null ? call.getNumber() : currentCallerNumber;
+    String name = ZeroOneCallBlocker.lookupDisplayName(requireContext(), number);
+    if (TextUtils.isEmpty(name) && call != null) {
+      name = call.getCnapName();
+    }
+    if (TextUtils.isEmpty(name)) {
+      name = currentCallerName;
+    }
+    ZeroOneCallNotesDialog.show(requireContext(), number, name, this::refreshCallerNoteUi);
+  }
+
+  private void refreshCallerNoteUi() {
+    if (getContext() == null) {
+      return;
+    }
+    String number = currentCallerNumber;
+    if (TextUtils.isEmpty(number)) {
+      DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
+      if (call == null) {
+        call = CallList.getInstance().getFirstCall();
+      }
+      number = call != null ? call.getNumber() : null;
+    }
+    String note =
+        !TextUtils.isEmpty(number) ? ZeroOneDialerPrefs.getCallNote(getContext(), number) : null;
+    boolean hasNote = !TextUtils.isEmpty(note);
+
+    if (quickNotesButton != null) {
+      quickNotesButton.setBackground(
+          ZeroOneStyleEngine.createInCallQuickNoteBackground(getContext(), hasNote));
+    }
+    if (zoCallerNoteChip != null) {
+      if (isDialpadShowing || TextUtils.isEmpty(number)) {
+        zoCallerNoteChip.setVisibility(View.GONE);
+      } else {
+        zoCallerNoteChip.setVisibility(View.VISIBLE);
+        zoCallerNoteChip.setBackground(
+            ZeroOneStyleEngine.createInCallCapsuleBackground(getContext(), isPrimarySpam));
+        if (hasNote) {
+          zoCallerNoteChip.setText(getContext().getString(R.string.zo_note_prefix, note.trim()));
+          zoCallerNoteChip.setTextColor(0xFFF4F6FC);
+        } else {
+          zoCallerNoteChip.setText(R.string.zo_incall_add_note_hint);
+          zoCallerNoteChip.setTextColor(isPrimarySpam ? 0xFFFF7A82 : 0xFFC5CCE0);
+        }
+      }
+    }
+  }
+
+  private void updateDialingPulse(boolean pulsing) {
+    if (zoAvatarHalo == null) {
+      return;
+    }
+    if (pulsing) {
+      if (avatarHaloAnimator == null) {
+        avatarHaloAnimator =
+            ObjectAnimator.ofPropertyValuesHolder(
+                zoAvatarHalo,
+                PropertyValuesHolder.ofFloat(View.SCALE_X, 0.96f, 1.07f),
+                PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.96f, 1.07f),
+                PropertyValuesHolder.ofFloat(View.ALPHA, 0.65f, 1.0f));
+        avatarHaloAnimator.setDuration(1100L);
+        avatarHaloAnimator.setRepeatMode(ValueAnimator.REVERSE);
+        avatarHaloAnimator.setRepeatCount(ValueAnimator.INFINITE);
+      }
+      if (!avatarHaloAnimator.isRunning()) {
+        avatarHaloAnimator.start();
+      }
+    } else {
+      if (avatarHaloAnimator != null) {
+        avatarHaloAnimator.cancel();
+      }
+      zoAvatarHalo.setScaleX(1f);
+      zoAvatarHalo.setScaleY(1f);
+      zoAvatarHalo.setAlpha(1f);
+    }
+  }
+
+  private void updateRecDotPulse(boolean recording) {
+    if (zoRecLiveDot == null) {
+      return;
+    }
+    if (recording) {
+      if (recDotAnimator == null) {
+        recDotAnimator = ObjectAnimator.ofFloat(zoRecLiveDot, View.ALPHA, 1f, 0.25f);
+        recDotAnimator.setDuration(750L);
+        recDotAnimator.setRepeatMode(ValueAnimator.REVERSE);
+        recDotAnimator.setRepeatCount(ValueAnimator.INFINITE);
+      }
+      if (!recDotAnimator.isRunning()) {
+        recDotAnimator.start();
+      }
+    } else {
+      if (recDotAnimator != null) {
+        recDotAnimator.cancel();
+      }
+      zoRecLiveDot.setAlpha(1f);
+    }
+  }
+
+  private void stopPulseAnimators() {
+    if (avatarHaloAnimator != null) {
+      avatarHaloAnimator.cancel();
+      avatarHaloAnimator = null;
+    }
+    if (recDotAnimator != null) {
+      recDotAnimator.cancel();
+      recDotAnimator = null;
+    }
+  }
+
   @Override
   public void onClick(View view) {
     if (view == endCallButton) {
+      ZeroOneStyleEngine.animateSpringBounce(view);
       LogUtil.i("InCallFragment.onClick", "end call button clicked");
       inCallScreenDelegate.onEndCallClicked();
     } else {
@@ -379,10 +559,29 @@ public class InCallFragment extends Fragment
     setAdapterMedia(primaryInfo.multimediaData(), primaryInfo.showInCallButtonGrid());
     contactGridManager.setPrimary(primaryInfo);
 
+    currentCallerNumber = primaryInfo.number();
+    currentCallerName = primaryInfo.name();
+    isPrimarySpam = primaryInfo.isSpam();
+    if (getContext() != null) {
+      if (zoAvatarHalo != null) {
+        zoAvatarHalo.setBackground(
+            ZeroOneStyleEngine.createInCallAvatarHaloBackground(getContext(), isPrimarySpam));
+      }
+      if (zoTopStatusCapsule != null) {
+        zoTopStatusCapsule.setBackground(
+            ZeroOneStyleEngine.createInCallCapsuleBackground(getContext(), isPrimarySpam));
+      }
+      if (zoStatusDot != null && zoStatusDot.getBackground() instanceof GradientDrawable) {
+        ((GradientDrawable) zoStatusDot.getBackground())
+            .setColor(isPrimarySpam ? 0xFFFF525E : 0xFF4BE395);
+      }
+    }
+    refreshCallerNoteUi();
+
     if (topPhoneContainer != null) {
       boolean hasPhoto = primaryInfo.photo() != null && primaryInfo.photoType() == ContactPhotoType.CONTACT;
       if (hasPhoto) {
-        topPhoneContainer.setBackgroundColor(0x55000000);
+        topPhoneContainer.setBackgroundColor(0x66000000);
       } else {
         topPhoneContainer.setBackgroundColor(Color.TRANSPARENT);
       }
@@ -439,6 +638,10 @@ public class InCallFragment extends Fragment
   public void setCallState(@NonNull PrimaryCallState primaryCallState) {
     LogUtil.i("InCallFragment.setCallState", primaryCallState.toString());
     contactGridManager.setCallState(primaryCallState);
+    int callState = primaryCallState.state();
+    boolean isDialing =
+        DialerCallState.isDialing(callState) || callState == DialerCallState.CONNECTING;
+    updateDialingPulse(isDialing && !isDialpadShowing);
     getButtonController(InCallButtonIds.BUTTON_SWITCH_TO_SECONDARY)
         .setAllowed(primaryCallState.swapToSecondaryButtonState() != ButtonState.NOT_SUPPORT);
     getButtonController(InCallButtonIds.BUTTON_SWITCH_TO_SECONDARY)
@@ -485,6 +688,7 @@ public class InCallFragment extends Fragment
   @Override
   public void onInCallScreenDialpadVisibilityChange(boolean isShowing) {
     LogUtil.i("InCallFragment.onInCallScreenDialpadVisibilityChange", "isShowing: " + isShowing);
+    isDialpadShowing = isShowing;
     // Take note that the dialpad button isShowing
     getButtonController(InCallButtonIds.BUTTON_DIALPAD).setChecked(isShowing);
 
@@ -495,11 +699,24 @@ public class InCallFragment extends Fragment
       // Update the Android Button's state to isShowing.
       inCallButtonGridFragment.onInCallScreenDialpadVisibilityChange(isShowing);
     }
+    if (pager != null) {
+      pager.setVisibility(isShowing ? View.GONE : View.VISIBLE);
+    }
+    if (paginator != null && isShowing) {
+      paginator.setVisibility(View.GONE);
+    }
+    if (zoAvatarFrame != null) {
+      zoAvatarFrame.setVisibility(isShowing ? View.GONE : View.VISIBLE);
+    }
+    if (isShowing) {
+      updateDialingPulse(false);
+    }
+    refreshCallerNoteUi();
     Activity activity = getActivity();
-    Window window = activity.getWindow();
-    window.setNavigationBarColor(
-        activity.getColor(
-            isShowing ? android.R.color.background_dark : android.R.color.transparent));
+    if (activity != null) {
+      Window window = activity.getWindow();
+      window.setNavigationBarColor(activity.getColor(android.R.color.transparent));
+    }
   }
 
   @Override
@@ -567,12 +784,24 @@ public class InCallFragment extends Fragment
   public void setCallRecordingState(boolean isRecording) {
     ((CallRecordButtonController) getButtonController(InCallButtonIds.BUTTON_RECORD_CALL))
         .setRecordingState(isRecording);
+    if (zoRecLivePill != null) {
+      zoRecLivePill.setVisibility(isRecording ? View.VISIBLE : View.GONE);
+      if (isRecording && zoRecLiveText != null) {
+        zoRecLiveText.setText(R.string.zo_incall_rec_active);
+      }
+      updateRecDotPulse(isRecording);
+    }
   }
 
   @Override
   public void setCallRecordingDuration(long durationMs) {
     ((CallRecordButtonController) getButtonController(InCallButtonIds.BUTTON_RECORD_CALL))
         .setRecordingDuration(durationMs);
+    if (zoRecLiveText != null && getContext() != null) {
+      long seconds = (durationMs + 500) / 1000;
+      CharSequence formatted = DateUtils.formatElapsedTime(seconds);
+      zoRecLiveText.setText(getContext().getString(R.string.zo_incall_rec_live, formatted));
+    }
   }
 
   @Override
@@ -592,9 +821,19 @@ public class InCallFragment extends Fragment
         inCallButtonGridFragment.updateButtonStates(
             buttonControllers, buttonChooser, voiceNetworkType, phoneType);
 
-    int visibility = numVisibleButtons == 0 ? View.GONE : View.VISIBLE;
+    int visibility = (numVisibleButtons == 0 || isDialpadShowing) ? View.GONE : View.VISIBLE;
     pager.setVisibility(visibility);
-    if (adapter != null
+    if (getContext() != null && numVisibleButtons > 0) {
+      int targetHeightDp = numVisibleButtons <= 3 ? 88 : 172;
+      int targetHeightPx = ZeroOneStyleEngine.dpInt(getContext(), targetHeightDp);
+      ViewGroup.LayoutParams lp = pager.getLayoutParams();
+      if (lp != null && lp.height != targetHeightPx) {
+        lp.height = targetHeightPx;
+        pager.setLayoutParams(lp);
+      }
+    }
+    if (!isDialpadShowing
+        && adapter != null
         && adapter.getCount() > 1
         && getResources().getInteger(R.integer.incall_num_rows) > 1) {
       paginator.setVisibility(View.VISIBLE);

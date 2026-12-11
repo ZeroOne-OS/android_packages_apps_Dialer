@@ -36,6 +36,7 @@ import androidx.fragment.app.Fragment;
 
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.incall.protocol.SecondaryInfo;
 
 /** Shows banner UI for background call */
@@ -58,6 +59,17 @@ public class OnHoldFragment extends Fragment {
   public View onCreateView(
       LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
     final View view = layoutInflater.inflate(R.layout.incall_on_hold_banner, viewGroup, false);
+
+    View holdCard = view.findViewById(R.id.zo_on_hold_card);
+    if (holdCard != null) {
+      holdCard.setBackground(
+          ZeroOneStyleEngine.createInCallOnHoldBannerBackground(requireContext()));
+    }
+    View holdBadge = view.findViewById(R.id.zo_on_hold_badge);
+    if (holdBadge != null) {
+      holdBadge.setBackground(
+          ZeroOneStyleEngine.createInCallBadgeBackground(requireContext(), 0xFFFFBE55));
+    }
 
     SecondaryInfo secondaryInfo = getArguments().getParcelable(ARG_INFO, SecondaryInfo.class);
     secondaryInfo = Assert.isNotNull(secondaryInfo);

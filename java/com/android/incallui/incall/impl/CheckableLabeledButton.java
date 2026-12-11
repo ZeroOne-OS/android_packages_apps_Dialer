@@ -46,9 +46,10 @@ import com.android.dialer.zeroone.ZeroOneStyleEngine;
 public class CheckableLabeledButton extends LinearLayout implements Checkable {
 
   private static final int[] CHECKED_STATE_SET = {android.R.attr.state_checked};
-  private static final float DISABLED_STATE_OPACITY = .3f;
+  private static final float DISABLED_STATE_OPACITY = .42f;
   private boolean broadcasting;
   private boolean isChecked;
+  private boolean dangerCheckedStyle;
   private OnCheckedChangeListener onCheckedChangeListener;
   private ImageView iconView;
   @DrawableRes
@@ -56,6 +57,7 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
   private TextView labelView;
   private Drawable background;
   private Drawable backgroundMore;
+  private Drawable dangerBackground;
 
   public CheckableLabeledButton(Context context, AttributeSet attrs) {
     super(context, attrs);
@@ -68,13 +70,14 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
 
   private void init(Context context, AttributeSet attrs) {
     setOrientation(VERTICAL);
-    setGravity(Gravity.CENTER_HORIZONTAL);
+    setGravity(Gravity.CENTER);
     Drawable icon;
     CharSequence labelText;
     boolean enabled;
 
-    backgroundMore = ZeroOneStyleEngine.createInCallTileBackground(context);
-    background = ZeroOneStyleEngine.createInCallTileBackground(context);
+    background = ZeroOneStyleEngine.createInCallTileBackground(context, false);
+    backgroundMore = ZeroOneStyleEngine.createInCallTileBackground(context, false);
+    dangerBackground = ZeroOneStyleEngine.createInCallTileBackground(context, true);
 
     TypedArray typedArray =
         context.obtainStyledAttributes(attrs, R.styleable.CheckableLabeledButton);
@@ -83,66 +86,98 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
     enabled = typedArray.getBoolean(R.styleable.CheckableLabeledButton_android_enabled, true);
     typedArray.recycle();
 
-    int paddingSize = getResources().getDimensionPixelOffset(R.dimen.incall_button_padding);
-    setPadding(paddingSize, paddingSize, paddingSize, paddingSize);
+    int padH = ZeroOneStyleEngine.dpInt(context, 6f);
+    int padV = ZeroOneStyleEngine.dpInt(context, 10f);
+    setPadding(padH, padV, padH, padV);
+    setMinimumHeight(ZeroOneStyleEngine.dpInt(context, 74f));
+    setBackground(background);
 
-    int iconSize = getResources().getDimensionPixelSize(R.dimen.incall_labeled_button_size);
-    int imageSize = getResources().getDimensionPixelSize(R.dimen.incall_labeled_button_icon_size);
-    int iconPadding = (iconSize - imageSize) / 2;
+    int imageSize = ZeroOneStyleEngine.dpInt(context, 24f);
 
-    iconView = new ImageView(context, null, android.R.style.Widget_Material_Button_Colored);
+    iconView = new ImageView(context);
     LayoutParams iconParams = generateDefaultLayoutParams();
-    iconParams.width = iconSize;
-    iconParams.height = iconSize;
+    iconParams.width = imageSize;
+    iconParams.height = imageSize;
     iconView.setLayoutParams(iconParams);
-    iconView.setPadding(iconPadding, iconPadding, iconPadding, iconPadding);
+    iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);
     iconView.setImageDrawable(icon);
     iconView.setImageTintMode(Mode.SRC_IN);
-    iconView.setImageTintList(
-        getResources().getColorStateList(R.color.incall_button_icon, context.getTheme()));
-
-    iconView.setBackground(background);
     iconView.setDuplicateParentStateEnabled(true);
-    iconView.setElevation(getResources().getDimension(R.dimen.incall_button_elevation));
-    iconView.setStateListAnimator(
-        AnimatorInflater.loadStateListAnimator(context, R.animator.incall_button_elevation));
     addView(iconView);
 
     labelView = new TextView(context);
     LayoutParams labelParams = generateDefaultLayoutParams();
-    labelParams.width = LayoutParams.WRAP_CONTENT;
+    labelParams.width = LayoutParams.MATCH_PARENT;
     labelParams.height = LayoutParams.WRAP_CONTENT;
-    labelParams.topMargin =
-        context.getResources().getDimensionPixelOffset(R.dimen.incall_button_label_margin);
+    labelParams.topMargin = ZeroOneStyleEngine.dpInt(context, 5f);
     labelView.setLayoutParams(labelParams);
-    labelView.setTextAppearance(R.style.Dialer_Incall_TextAppearance_Label);
+    labelView.setTextSize(11.5f);
+    labelView.setTypeface(labelView.getTypeface(), android.graphics.Typeface.BOLD);
     labelView.setText(labelText);
-    labelView.setSingleLine(false);
-    labelView.setMaxLines(2);
-    labelView.setMaxEms(9);
+    labelView.setSingleLine(true);
+    labelView.setMaxLines(1);
     labelView.setEllipsize(TruncateAt.END);
     labelView.setGravity(Gravity.CENTER);
     labelView.setDuplicateParentStateEnabled(true);
     addView(labelView);
 
+    applyContentColors();
+
     setFocusable(true);
     setClickable(true);
     setEnabled(enabled);
-    setOutlineProvider(null);
+  }
+
+  private void applyContentColors() {
+    Context ctx = getContext();
+    int checkedColor =
+        dangerCheckedStyle
+            ? Color.WHITE
+            : ctx.getColor(android.R.color.system_accent1_900);
+    int uncheckedIcon = 0xFFF4F6FC;
+    int uncheckedLabel = 0xFFE2E6F2;
+
+    iconView.setImageTintList(
+        new ColorStateList(
+            new int[][] {new int[] {android.R.attr.state_checked}, new int[] {}},
+            new int[] {checkedColor, uncheckedIcon}));
+    labelView.setTextColor(
+        new ColorStateList(
+            new int[][] {new int[] {android.R.attr.state_checked}, new int[] {}},
+            new int[] {checkedColor, uncheckedLabel}));
+  }
+
+  public void setDangerCheckedStyle(boolean danger) {
+    if (dangerCheckedStyle == danger) {
+      return;
+    }
+    dangerCheckedStyle = danger;
+    setBackground(danger ? dangerBackground : background);
+    applyContentColors();
+    refreshDrawableState();
   }
 
   @Override
   public void refreshDrawableState() {
     super.refreshDrawableState();
-    iconView.setAlpha(isEnabled() ? 1f : DISABLED_STATE_OPACITY);
-    labelView.setAlpha(isEnabled() ? 1f : DISABLED_STATE_OPACITY);
+    float alpha = isEnabled() ? 1f : DISABLED_STATE_OPACITY;
+    if (iconView != null) {
+      iconView.setAlpha(alpha);
+    }
+    if (labelView != null) {
+      labelView.setAlpha(alpha);
+    }
   }
 
   public void setCheckedColor(@ColorInt int color) {
     iconView.setImageTintList(
         new ColorStateList(
             new int[][] {new int[] {android.R.attr.state_checked}, new int[] {}},
-            new int[] {color, Color.WHITE}));
+            new int[] {color, 0xFFF4F6FC}));
+    labelView.setTextColor(
+        new ColorStateList(
+            new int[][] {new int[] {android.R.attr.state_checked}, new int[] {}},
+            new int[] {color, 0xFFE2E6F2}));
   }
 
   public Drawable getIconDrawable() {
@@ -166,7 +201,9 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
 
   /** Shows or hides a little down arrow to indicate that the button will pop up a menu. */
   public void setShouldShowMoreIndicator(boolean shouldShow) {
-    iconView.setBackground(shouldShow ? backgroundMore : background);
+    if (!dangerCheckedStyle) {
+      setBackground(shouldShow ? backgroundMore : background);
+    }
   }
 
   @Override
@@ -205,9 +242,7 @@ public class CheckableLabeledButton extends LinearLayout implements Checkable {
 
   @Override
   public boolean performClick() {
-    if (iconView != null) {
-      ZeroOneStyleEngine.animateSpringBounce(iconView);
-    }
+    ZeroOneStyleEngine.animateSpringBounce(this);
     if (!isCheckable()) {
       return super.performClick();
     }

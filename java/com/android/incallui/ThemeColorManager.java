@@ -22,10 +22,12 @@ import android.content.Context;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
 
 import com.android.contacts.common.util.MaterialColorMapUtils;
 import com.android.contacts.common.util.MaterialColorMapUtils.MaterialPalette;
 import com.android.dialer.R;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.call.DialerCall;
 
 /**
@@ -55,19 +57,29 @@ public class ThemeColorManager {
 
   private void updateThemeColors(Context context, boolean isSpam) {
     MaterialPalette palette;
+    boolean amoled = ZeroOneStyleEngine.isAmoled(context);
     if (isSpam) {
       palette =
           colorMap.calculatePrimaryAndSecondaryColor(R.color.incall_call_spam_background_color);
-      backgroundColorTop = context.getColor(R.color.incall_background_gradient_spam_top);
-      backgroundColorMiddle = context.getColor(R.color.incall_background_gradient_spam_middle);
-      backgroundColorBottom = context.getColor(R.color.incall_background_gradient_spam_bottom);
-      backgroundColorSolid = context.getColor(R.color.incall_background_multiwindow_spam);
+      backgroundColorTop = amoled ? 0xFF2B070C : 0xFF3E0B14;
+      backgroundColorMiddle = amoled ? 0xFF140407 : 0xFF22070C;
+      backgroundColorBottom = amoled ? 0xFF000000 : 0xFF0F0608;
+      backgroundColorSolid = amoled ? 0xFF140407 : 0xFF22070C;
     } else {
       palette = colorMap.calculatePrimaryAndSecondaryColor(NO_HIGHLIGHT_COLOR);
-      backgroundColorTop = context.getColor(R.color.incall_background_gradient_top);
-      backgroundColorMiddle = context.getColor(R.color.incall_background_gradient_middle);
-      backgroundColorBottom = context.getColor(R.color.incall_background_gradient_bottom);
-      backgroundColorSolid = context.getColor(R.color.incall_background_multiwindow);
+      int accentTop = context.getColor(android.R.color.system_accent1_500);
+      int accentMid = context.getColor(android.R.color.system_accent1_700);
+      if (amoled) {
+        backgroundColorTop = ColorUtils.blendARGB(0xFF000000, accentTop, 0.20f);
+        backgroundColorMiddle = ColorUtils.blendARGB(0xFF000000, accentMid, 0.08f);
+        backgroundColorBottom = 0xFF000000;
+        backgroundColorSolid = 0xFF000000;
+      } else {
+        backgroundColorTop = ColorUtils.blendARGB(0xFF0D0F18, accentTop, 0.28f);
+        backgroundColorMiddle = ColorUtils.blendARGB(0xFF0C0E16, accentMid, 0.14f);
+        backgroundColorBottom = 0xFF0A0B11;
+        backgroundColorSolid = 0xFF0D0F18;
+      }
     }
 
     primaryColor = palette.mPrimaryColor;

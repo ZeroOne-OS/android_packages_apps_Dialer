@@ -18,6 +18,7 @@
 package com.android.incallui;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.telephony.PhoneNumberUtils;
 import android.util.ArrayMap;
@@ -30,6 +31,7 @@ import android.view.View.OnClickListener;
 import android.view.View.OnKeyListener;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 
 import com.android.dialer.R;
@@ -154,7 +156,39 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
     View backButton = dialpadView.findViewById(R.id.dialpad_back);
     backButton.setVisibility(View.VISIBLE);
     backButton.setOnClickListener(this);
+    if (backButton instanceof ImageButton) {
+      ((ImageButton) backButton).setColorFilter(0xFFF4F6FC);
+    }
     endCallSpace = dialpadView.findViewById(R.id.end_call_space);
+
+    // ZeroOne In-Call 2.0: blend DTMF pad cleanly inside the floating bottom control dock
+    dialpadView.setBackgroundColor(Color.TRANSPARENT);
+    dialpadView.setElevation(0f);
+    dialpadView.setPadding(0, 0, 0, 0);
+    if (dialpadView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+      ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) dialpadView.getLayoutParams();
+      lp.setMargins(0, 0, 0, 0);
+      dialpadView.setLayoutParams(lp);
+    }
+    View t9Scroll = dialpadView.findViewById(R.id.zo_dialpad_t9_scroll);
+    if (t9Scroll != null) {
+      t9Scroll.setVisibility(View.GONE);
+    }
+    View dialpadActions = dialpadView.findViewById(R.id.zo_dialpad_actions_row);
+    if (dialpadActions != null) {
+      dialpadActions.setVisibility(View.GONE);
+    }
+    View handle = dialpadView.findViewById(R.id.zo_dialpad_handle);
+    if (handle != null) {
+      handle.setOnClickListener(v -> {
+        if (getActivity() != null) {
+          getActivity().onBackPressed();
+        }
+      });
+    }
+    if (dtmfDialerField != null) {
+      dtmfDialerField.setTextColor(0xFFF4F6FC);
+    }
 
     return parent;
   }
@@ -162,7 +196,9 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
   @Override
   public void onResume() {
     super.onResume();
-    endCallSpace.setVisibility(shouldShowEndCallSpace ? View.VISIBLE : View.GONE);
+    if (endCallSpace != null) {
+      endCallSpace.setVisibility(View.GONE);
+    }
   }
 
   @Override
