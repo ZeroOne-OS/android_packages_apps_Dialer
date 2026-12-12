@@ -22,6 +22,7 @@ import android.content.Intent;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.ViewGroup;
 
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,6 +31,7 @@ import com.android.dialer.clipboard.ClipboardUtils;
 import com.android.dialer.common.Assert;
 import com.android.dialer.util.CallUtil;
 import com.android.dialer.util.DialerUtils;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** ViewHolder for the footer in {@link OldCallDetailsActivity} or {@link CallDetailsActivity}. */
 final class CallDetailsFooterViewHolder extends RecyclerView.ViewHolder implements OnClickListener {
@@ -58,6 +60,16 @@ final class CallDetailsFooterViewHolder extends RecyclerView.ViewHolder implemen
     edit.setOnClickListener(this);
     reportCallerId.setOnClickListener(this);
     delete.setOnClickListener(this);
+
+    Context ctx = view.getContext();
+    view.setBackground(ZeroOneStyleEngine.createCardBackground(ctx, false, 22f, 22f));
+    int padV = ZeroOneStyleEngine.dpInt(ctx, 6f);
+    view.setPadding(0, padV, 0, padV);
+    if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+      ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+      lp.topMargin = ZeroOneStyleEngine.dpInt(ctx, 12f);
+      view.setLayoutParams(lp);
+    }
   }
 
   public void setPhoneNumber(String number) {

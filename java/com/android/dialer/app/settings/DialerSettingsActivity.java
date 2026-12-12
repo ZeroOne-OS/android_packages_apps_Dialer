@@ -47,6 +47,7 @@ import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.voicemail.settings.VoicemailSettingsFragment;
 import com.android.dialer.zeroone.ZeroOneDialerSettingsFragment;
 import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.voicemail.VoicemailClient;
 
 /** Activity for dialer settings. */
@@ -62,6 +63,11 @@ public class DialerSettingsActivity extends BaseActivity implements
     preferences = PreferenceManager.getDefaultSharedPreferences(this.getApplicationContext());
 
     setContentView(R.layout.activity_settings);
+    ZeroOneStyleEngine.applyActivityChrome(this);
+    android.view.View mainLayout = findViewById(R.id.main_layout);
+    if (mainLayout != null) {
+      mainLayout.setBackgroundColor(ZeroOneStyleEngine.getCanvasColor(this));
+    }
 
     Intent intent = getIntent();
     Uri data = intent.getData();

@@ -49,6 +49,7 @@ import com.android.dialer.glidephotomanager.GlidePhotoManagerComponent;
 import com.android.dialer.phonenumberutil.PhoneNumberHelper;
 import com.android.dialer.util.DialerUtils;
 import com.android.dialer.widget.BidiTextView;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /**
  * ViewHolder for the header in {@link OldCallDetailsActivity} or {@link CallDetailsActivity}.
@@ -88,6 +89,22 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
     assistedDialingInternationalDirectDialCodeAndCountryCodeText =
         container.findViewById(R.id.assisted_dialing_text);
     assistedDialingContainer = container.findViewById(R.id.assisted_dialing_container);
+
+    // ZeroOne Phone 2.0 expressive card styling for call details header
+    container.setBackground(ZeroOneStyleEngine.createCardBackground(context, true, 24f, 24f));
+    int padH = ZeroOneStyleEngine.dpInt(context, 16f);
+    int padV = ZeroOneStyleEngine.dpInt(context, 14f);
+    container.setPadding(padH, padV, padH, padV);
+    if (nameView != null) {
+      nameView.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+    }
+    if (numberView != null) {
+      numberView.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
+    if (callbackButton != null) {
+      callbackButton.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(context, true));
+      callbackButton.setColorFilter(ZeroOneStyleEngine.getOnPrimaryContainer(context));
+    }
 
     assistedDialingContainer.setOnClickListener(
         callDetailsHeaderListener::openAssistedDialingSettings);

@@ -28,6 +28,7 @@ import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.view.Menu;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.MimeTypeMap;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -48,6 +49,7 @@ import com.android.dialer.callrecord.CallRecordingDataStore;
 import com.android.dialer.callrecord.impl.CallRecorderService;
 import com.android.dialer.glidephotomanager.PhotoInfo;
 import com.android.dialer.oem.MotorolaUtils;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -78,6 +80,15 @@ public class CallDetailsEntryViewHolder extends RecyclerView.ViewHolder {
       View container, CallDetailsEntryListener callDetailsEntryListener) {
     super(container);
     context = container.getContext();
+    container.setBackground(ZeroOneStyleEngine.createCardBackground(context, false, 18f, 18f));
+    int padH = ZeroOneStyleEngine.dpInt(context, 14f);
+    int padV = ZeroOneStyleEngine.dpInt(context, 12f);
+    container.setPadding(padH, padV, padH, padV);
+    if (container.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+      ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) container.getLayoutParams();
+      lp.topMargin = ZeroOneStyleEngine.dpInt(context, 8f);
+      container.setLayoutParams(lp);
+    }
 
     callTypeIcon = (CallTypeIconsView) container.findViewById(R.id.call_direction);
     callTypeText = (TextView) container.findViewById(R.id.call_type);

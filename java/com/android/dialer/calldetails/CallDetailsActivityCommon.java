@@ -21,6 +21,7 @@ import android.Manifest.permission;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.provider.CallLog;
 import android.provider.CallLog.Calls;
@@ -56,6 +57,7 @@ import com.android.dialer.precall.PreCall;
 import com.android.dialer.rtt.RttTranscriptActivity;
 import com.android.dialer.rtt.RttTranscriptUtil;
 import com.android.dialer.theme.base.ThemeComponent;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
@@ -115,9 +117,31 @@ abstract class CallDetailsActivityCommon extends BaseActivity {
     setTheme(ThemeComponent.get(this).theme().getApplicationThemeRes());
     setContentView(R.layout.call_details_activity);
     setupInsets(findViewById(R.id.main_layout));
+    ZeroOneStyleEngine.applyActivityChrome(this);
+    int canvas = ZeroOneStyleEngine.getCanvasColor(this);
+    int textPrimary = ZeroOneStyleEngine.getTextPrimary(this);
+    View mainLayout = findViewById(R.id.main_layout);
+    if (mainLayout != null) {
+      mainLayout.setBackgroundColor(canvas);
+    }
     Toolbar toolbar = findViewById(R.id.toolbar);
     toolbar.setTitle(R.string.call_details);
+    toolbar.setBackgroundColor(canvas);
+    toolbar.setElevation(0f);
+    toolbar.setTitleTextColor(textPrimary);
+    Drawable navIcon = toolbar.getNavigationIcon();
+    if (navIcon != null) {
+      navIcon.mutate().setTint(textPrimary);
+    }
     toolbar.setNavigationOnClickListener(v -> finish());
+    RecyclerView rv = findViewById(R.id.recycler_view);
+    if (rv != null) {
+      rv.setBackgroundColor(canvas);
+      int padH = ZeroOneStyleEngine.dpInt(this, 14f);
+      int padB = ZeroOneStyleEngine.dpInt(this, 24f);
+      rv.setPadding(padH, ZeroOneStyleEngine.dpInt(this, 8f), padH, padB);
+      rv.setClipToPadding(false);
+    }
     checkRttTranscriptAvailabilityListener =
         DialerExecutorComponent.get(this)
             .createUiListener(getSupportFragmentManager(), "Query RTT transcript availability");
