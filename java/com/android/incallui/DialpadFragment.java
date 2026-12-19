@@ -174,6 +174,13 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
     if (t9Scroll != null) {
       t9Scroll.setVisibility(View.GONE);
     }
+    // The empty-digits hint of the shared dialpad layout ("Tap digits or hold 2–9 for Speed
+    // Dial") belongs to the dialer: only its DialpadFragment hides it once digits are typed, so
+    // here it stayed on top of the DTMF digits, and speed dial does not apply during a call.
+    View digitsHint = dialpadView.getDigitsHint();
+    if (digitsHint != null) {
+      digitsHint.setVisibility(View.GONE);
+    }
     View dialpadActions = dialpadView.findViewById(R.id.zo_dialpad_actions_row);
     if (dialpadActions != null) {
       dialpadActions.setVisibility(View.GONE);
