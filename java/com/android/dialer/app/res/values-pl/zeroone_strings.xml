@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">Funkcje ZeroOne</string>
+    <string name="zo_features_summary">Inteligentne nagrywanie, błysk przy dzwonieniu, auto-głośnik, antyspam i szybkie wybieranie</string>
+    <string name="zo_recordings_title">Nagrania rozmów</string>
+    <string name="zo_recordings_summary">Słuchaj, udostępniaj i zarządzaj nagranymi rozmowami</string>
+    <string name="zo_recordings_empty">Brak nagrań rozmów</string>
+    <string name="zo_recordings_play_error">Nie można odtworzyć nagrania</string>
+    <string name="zo_recordings_delete_confirm">Usunąć nagranie %1$s?</string>
+    <string name="zo_play">Odtwórz</string>
+    <string name="zo_pause">Wstrzymaj</string>
+    <string name="zo_share">Udostępnij</string>
+    <string name="zo_delete">Usuń</string>
+    <string name="zo_save">Zapisz</string>
+    <string name="zo_copy">Kopiuj</string>
+    <string name="zo_copied">Skopiowano do schowka</string>
+    <string name="zo_clear">Wyczyść</string>
+    <string name="zo_cat_recording">Nagrywanie rozmów Pro</string>
+    <string name="zo_auto_record_mode_title">Reguła automatycznego nagrywania</string>
+    <string name="zo_auto_record_filter_title">Numery filtra nagrywania</string>
+    <string name="zo_auto_record_filter_summary_empty">Brak numerów (używane w trybach Wybrane / Oprócz)</string>
+    <string name="zo_auto_record_filter_hint">Wpisz numery oddzielone przecinkami lub nowymi liniami</string>
+    <string name="zo_record_retention_title">Automatycznie usuwaj stare nagrania</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Wszystkie rozmowy</item>
+        <item>Tylko nieznane numery (spoza kontaktów)</item>
+        <item>Tylko zapisane kontakty</item>
+        <item>Tylko wybrane numery</item>
+        <item>Wszystkie oprócz wybranych numerów</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Nigdy</item>
+        <item>Po 7 dniach</item>
+        <item>Po 30 dniach</item>
+        <item>Po 90 dniach</item>
+    </string-array>
+    <string name="zo_cat_incall">Inteligentne sterowanie podczas rozmowy</string>
+    <string name="zo_flash_on_ring_title">Latarka przy dzwonieniu</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Wył.</item>
+        <item>Zawsze</item>
+        <item>Tylko w trybie cichym i wibracji</item>
+        <item>Tylko przy wyłączonym ekranie</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Auto-głośnik zbliżeniowy</string>
+    <string name="zo_auto_speaker_summary">Włącza głośnik z dala od ucha i słuchawkę przy uchu (pomija zestawy słuchawkowe)</string>
+    <string name="zo_caller_announce_title">Odczytywanie nazwy dzwoniącego</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Wył.</item>
+        <item>Tylko słuchawki i Bluetooth</item>
+        <item>Zawsze</item>
+    </string-array>
+    <string name="zo_cat_antispam">Antyspam i inteligentne blokowanie</string>
+    <string name="zo_block_private_title">Blokuj numery prywatne i ukryte</string>
+    <string name="zo_block_private_summary">Automatycznie odrzucaj połączenia z ukrytym numerem</string>
+    <string name="zo_block_unknown_title">Blokuj nieznane spoza kontaktów</string>
+    <string name="zo_block_unknown_summary">Odrzucaj osoby spoza Kontaktów (ponowne połączenie w ciągu 5 min jest przepuszczane w nagłych sytuacjach)</string>
+    <string name="zo_block_prefixes_title">Blokowane prefiksy numerów</string>
+    <string name="zo_block_prefixes_summary_empty">Brak (np. 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Wpisz prefiksy oddzielone przecinkami lub nowymi liniami (np. 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">Biała lista numerów VIP</string>
+    <string name="zo_vip_whitelist_summary_empty">Kontakty, które zawsze omijają lokalną blokadę połączeń</string>
+    <string name="zo_vip_whitelist_hint">Wpisz numery VIP oddzielone przecinkami lub nowymi liniami</string>
+    <string name="zo_list_count_summary">Ustawione: %1$d</string>
+    <string name="zo_cat_productivity">Klawiatura i produktywność</string>
+    <string name="zo_speed_dial_title">Klawisze szybkiego wybierania (2–9)</string>
+    <string name="zo_speed_dial_summary">Przytrzymaj cyfry 2–9 na klawiaturze, aby szybko zadzwonić</string>
+    <string name="zo_speed_dial_key_label">Klawisz %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Nie ustawiono</string>
+    <string name="zo_speed_dial_edit_title">Szybkie wybieranie dla klawisza %1$d</string>
+    <string name="zo_speed_dial_edit_hint">Numer telefonu (zostaw puste, aby wyczyścić)</string>
+    <string name="zo_menu_whatsapp">Otwórz w WhatsAppie</string>
+    <string name="zo_menu_telegram">Otwórz w Telegramie</string>
+    <string name="zo_menu_call_notes">Notatki do rozmowy</string>
+    <string name="zo_direct_chat_invalid_number">Najpierw wpisz prawidłowy numer</string>
+    <string name="zo_whatsapp_not_found">WhatsApp lub przeglądarka niedostępna</string>
+    <string name="zo_telegram_not_found">Telegram lub przeglądarka niedostępna</string>
+    <string name="zo_call_notes_button">Szybkie notatki</string>
+    <string name="zo_call_notes_title">Notatki · %1$s</string>
+    <string name="zo_call_notes_hint">Napisz szybką notatkę (numer konta, adres, przypomnienie)…</string>
+    <string name="zo_call_notes_saved">Zapisano notatkę do rozmowy</string>
+    <string name="zo_call_notes_no_number">Brak numeru telefonu dla notatek</string>
+    <string name="zo_cat_appearance">Wygląd</string>
+    <string name="zo_ui_style_title">Wygląd aplikacji Telefon</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">Czysta czerń AMOLED</string>
+    <string name="zo_amoled_dark_summary">Zgodnie z Ustawienia › Ciemny motyw › Czysta czerń</string>
+    <string name="zo_header_phone">Telefon</string>
+    <string name="zo_shield_pill">Tarcza</string>
+    <string name="zo_shield_pill_desc">Tarcza antyspamowa i studio rozmów ZeroOne</string>
+    <string name="zo_vault_pill_desc">Nagrania rozmów i sejf ZeroOne</string>
+    <string name="zo_search_hint">Szukaj połączeń, notatek, numerów…</string>
+    <string name="zo_tab_recents">Ostatnie</string>
+    <string name="zo_tab_vault">Sejf</string>
+    <string name="zo_vip_section_title">Szybkie wybieranie VIP</string>
+    <string name="zo_vip_tap_to_call">Dotknij, aby zadzwonić</string>
+    <string name="zo_vip_add_label">Dodaj VIP</string>
+    <string name="zo_vip_slot_picker_title">Przypisz szybkie wybieranie VIP (2–9)</string>
+    <string name="zo_vip_speed_label">Szybki %1$d</string>
+    <string name="zo_filter_all">Wszystkie</string>
+    <string name="zo_filter_missed">Nieodebrane</string>
+    <string name="zo_filter_incoming">Przychodzące</string>
+    <string name="zo_filter_outgoing">Wychodzące</string>
+    <string name="zo_filter_recordings">Nagrane</string>
+    <string name="zo_filter_blocked">Zablokowane</string>
+    <string name="zo_filter_notes">Notatki</string>
+    <string name="zo_day_count_one">1 połączenie</string>
+    <string name="zo_day_count_many">Połączenia: %1$d</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">SPAM</string>
+    <string name="zo_note_prefix">Notatka: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Notatka</string>
+    <string name="zo_quick_block">Zablokuj</string>
+    <string name="zo_quick_unblock">Zezwól</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Szczegóły</string>
+    <string name="zo_quick_save_contact">Dodaj kontakt</string>
+    <string name="zo_dialpad_empty_hint">Dotykaj cyfr lub przytrzymaj 2–9 dla szybkiego wybierania</string>
+    <string name="zo_dialpad_call_btn">Zadzwoń</string>
+    <string name="zo_dialpad_new_contact">Nowy kontakt (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Sejf rozmów</string>
+    <string name="zo_vault_hero_subtitle">Nagrania: %1$d · Auto-nagrywanie: %2$s</string>
+    <string name="zo_vault_open_studio">Studio</string>
+    <string name="zo_cat_local_voicemail">Lokalna poczta głosowa (na urządzeniu)</string>
+    <string name="zo_vm_enabled_title">Włącz lokalną pocztę głosową</string>
+    <string name="zo_vm_enabled_summary">Odbieraj nieodebrane połączenia na urządzeniu, odtwarzaj powitanie i nagrywaj wiadomości lokalnie bez poczty głosowej operatora</string>
+    <string name="zo_vm_delay_title">Opóźnienie odebrania</string>
+    <string name="zo_vm_max_dur_title">Maksymalna długość wiadomości</string>
+    <string name="zo_vm_greeting_title">Powitanie</string>
+    <string name="zo_vm_greeting_summary_tts">Synteza mowy: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Powitanie nagrane własnym głosem</string>
+    <string name="zo_vm_open_inbox_title">Skrzynka lokalnej poczty głosowej</string>
+    <string name="zo_vm_open_inbox_summary">Odsłuchaj wiadomości głosowe zapisane na urządzeniu</string>
+    <string name="zo_vm_default_greeting_text">Dzień dobry, nie mogę teraz odebrać. Zostaw wiadomość po sygnale.</string>
+    <string name="zo_vm_send_btn">🎙 Poczta głosowa</string>
+    <string name="zo_vm_live_greeting">🎙 Odtwarzanie powitania…</string>
+    <string name="zo_vm_live_recording">🎙 Nagrywanie wiadomości · %1$d s</string>
+    <string name="zo_vm_pickup_btn">Odbierz</string>
+    <string name="zo_vm_channel_name">Lokalne wiadomości głosowe</string>
+    <string name="zo_vm_unknown_caller">Nieznany rozmówca</string>
+    <string name="zo_vm_notif_title">Nowa wiadomość głosowa od %1$s</string>
+    <string name="zo_vm_notif_body">%1$d s · Dotknij, aby odsłuchać w sejfie rozmów</string>
+    <string name="zo_vm_greeting_mode_tts">Powitanie syntezą mowy</string>
+    <string name="zo_vm_greeting_mode_custom">Nagraj własny głos</string>
+    <string name="zo_vm_greeting_text_label">Tekst powitania (synteza mowy offline):</string>
+    <string name="zo_vm_record_greeting">Nagraj</string>
+    <string name="zo_vm_stop_recording">Zatrzymaj</string>
+    <string name="zo_vm_preview_greeting">Odsłuchaj</string>
+    <string name="zo_vm_custom_greeting_saved">Zapisano własne powitanie</string>
+    <string name="zo_vm_no_custom_greeting">Nie nagrano jeszcze własnego głosu</string>
+    <string name="zo_vm_synthesizing_tts">Przygotowywanie powitania…</string>
+    <string name="zo_vm_mic_permission_needed">Do nagrania powitania potrzebne jest uprawnienie do mikrofonu</string>
+    <string name="zo_vault_tab_recordings">Nagrania</string>
+    <string name="zo_vault_tab_voicemails">Wiadomości głosowe (%1$d)</string>
+    <string name="zo_vm_empty">Brak lokalnych wiadomości głosowych. Włącz lokalną pocztę głosową w ustawieniach Studia.</string>
+    <string name="zo_vm_hero_subtitle">Wiadomości: %1$d · Nowe: %2$d · Na urządzeniu</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Tylko przyciskiem</item>
+        <item>Po 10 sekundach</item>
+        <item>Po 15 sekundach</item>
+        <item>Po 20 sekundach</item>
+        <item>Po 30 sekundach</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 sekund</item>
+        <item>60 sekund</item>
+        <item>90 sekund</item>
+        <item>120 sekund</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Zadzwoń</string>
+    <string name="zo_incall_end_call">Zakończ połączenie</string>
+    <string name="zo_incall_add_note_hint">Dotknij, aby dodać szybką notatkę</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Zamień</string>
+</resources>

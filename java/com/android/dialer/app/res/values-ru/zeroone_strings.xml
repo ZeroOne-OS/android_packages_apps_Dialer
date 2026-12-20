@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">Функции ZeroOne</string>
+    <string name="zo_features_summary">Умная запись, вспышка при звонке, авто-громкая связь, антиспам и быстрый набор</string>
+    <string name="zo_recordings_title">Записи звонков</string>
+    <string name="zo_recordings_summary">Прослушивайте, отправляйте и управляйте записями звонков</string>
+    <string name="zo_recordings_empty">Записей звонков пока нет</string>
+    <string name="zo_recordings_play_error">Не удалось воспроизвести запись</string>
+    <string name="zo_recordings_delete_confirm">Удалить запись %1$s?</string>
+    <string name="zo_play">Воспроизвести</string>
+    <string name="zo_pause">Пауза</string>
+    <string name="zo_share">Поделиться</string>
+    <string name="zo_delete">Удалить</string>
+    <string name="zo_save">Сохранить</string>
+    <string name="zo_copy">Копировать</string>
+    <string name="zo_copied">Скопировано в буфер обмена</string>
+    <string name="zo_clear">Очистить</string>
+    <string name="zo_cat_recording">Запись звонков Pro</string>
+    <string name="zo_auto_record_mode_title">Правило автозаписи</string>
+    <string name="zo_auto_record_filter_title">Номера для фильтра записи</string>
+    <string name="zo_auto_record_filter_summary_empty">Номера не заданы (для режимов «Выбранные» / «Кроме»)</string>
+    <string name="zo_auto_record_filter_hint">Введите номера через запятую или с новой строки</string>
+    <string name="zo_record_retention_title">Автоудаление старых записей</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Все звонки</item>
+        <item>Только неизвестные номера (не из контактов)</item>
+        <item>Только сохранённые контакты</item>
+        <item>Только выбранные номера</item>
+        <item>Все, кроме выбранных номеров</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Никогда</item>
+        <item>Через 7 дней</item>
+        <item>Через 30 дней</item>
+        <item>Через 90 дней</item>
+    </string-array>
+    <string name="zo_cat_incall">Умное управление во время звонка</string>
+    <string name="zo_flash_on_ring_title">Фонарик при звонке</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Выкл.</item>
+        <item>Всегда</item>
+        <item>Только в беззвучном режиме и вибрации</item>
+        <item>Только при выключенном экране</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Авто-громкая связь по датчику приближения</string>
+    <string name="zo_auto_speaker_summary">Включать динамик, когда телефон далеко от уха, и разговорный динамик у уха (не для гарнитур)</string>
+    <string name="zo_caller_announce_title">Озвучивание имени звонящего</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Выкл.</item>
+        <item>Только гарнитура и Bluetooth</item>
+        <item>Всегда</item>
+    </string-array>
+    <string name="zo_cat_antispam">Антиспам и умная блокировка</string>
+    <string name="zo_block_private_title">Блокировать скрытые номера</string>
+    <string name="zo_block_private_summary">Автоматически отклонять звонки со скрытым номером</string>
+    <string name="zo_block_unknown_title">Блокировать неизвестные номера</string>
+    <string name="zo_block_unknown_summary">Отклонять звонки не из контактов (повторный звонок в течение 5 мин пропускается для экстренных случаев)</string>
+    <string name="zo_block_prefixes_title">Блокируемые префиксы номеров</string>
+    <string name="zo_block_prefixes_summary_empty">Не заданы (например, 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Введите префиксы через запятую или с новой строки (например, 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">Белый список VIP-номеров</string>
+    <string name="zo_vip_whitelist_summary_empty">Контакты, которые всегда обходят локальную блокировку</string>
+    <string name="zo_vip_whitelist_hint">Введите VIP-номера через запятую или с новой строки</string>
+    <string name="zo_list_count_summary">Задано: %1$d</string>
+    <string name="zo_cat_productivity">Клавиатура и продуктивность</string>
+    <string name="zo_speed_dial_title">Клавиши быстрого набора (2–9)</string>
+    <string name="zo_speed_dial_summary">Удерживайте цифры 2–9 на клавиатуре для быстрого звонка</string>
+    <string name="zo_speed_dial_key_label">Клавиша %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Не задано</string>
+    <string name="zo_speed_dial_edit_title">Быстрый набор для клавиши %1$d</string>
+    <string name="zo_speed_dial_edit_hint">Номер телефона (оставьте пустым для очистки)</string>
+    <string name="zo_menu_whatsapp">Открыть в WhatsApp</string>
+    <string name="zo_menu_telegram">Открыть в Telegram</string>
+    <string name="zo_menu_call_notes">Заметки к звонку</string>
+    <string name="zo_direct_chat_invalid_number">Сначала введите действительный номер</string>
+    <string name="zo_whatsapp_not_found">WhatsApp или браузер недоступен</string>
+    <string name="zo_telegram_not_found">Telegram или браузер недоступен</string>
+    <string name="zo_call_notes_button">Быстрые заметки</string>
+    <string name="zo_call_notes_title">Заметки · %1$s</string>
+    <string name="zo_call_notes_hint">Напишите заметку (номер счёта, адрес, напоминание)…</string>
+    <string name="zo_call_notes_saved">Заметка к звонку сохранена</string>
+    <string name="zo_call_notes_no_number">Нет номера телефона для заметок</string>
+    <string name="zo_cat_appearance">Внешний вид</string>
+    <string name="zo_ui_style_title">Оформление Телефона</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">Чистый чёрный AMOLED</string>
+    <string name="zo_amoled_dark_summary">Следует Настройки › Тёмная тема › Чистый чёрный</string>
+    <string name="zo_header_phone">Телефон</string>
+    <string name="zo_shield_pill">Защита</string>
+    <string name="zo_shield_pill_desc">Антиспам-защита и студия звонков ZeroOne</string>
+    <string name="zo_vault_pill_desc">Записи звонков и сейф ZeroOne</string>
+    <string name="zo_search_hint">Поиск звонков, заметок, номеров…</string>
+    <string name="zo_tab_recents">Недавние</string>
+    <string name="zo_tab_vault">Сейф</string>
+    <string name="zo_vip_section_title">VIP быстрый набор</string>
+    <string name="zo_vip_tap_to_call">Нажмите для звонка</string>
+    <string name="zo_vip_add_label">Добавить VIP</string>
+    <string name="zo_vip_slot_picker_title">Назначить VIP быстрый набор (2–9)</string>
+    <string name="zo_vip_speed_label">Быстрый %1$d</string>
+    <string name="zo_filter_all">Все</string>
+    <string name="zo_filter_missed">Пропущенные</string>
+    <string name="zo_filter_incoming">Входящие</string>
+    <string name="zo_filter_outgoing">Исходящие</string>
+    <string name="zo_filter_recordings">С записью</string>
+    <string name="zo_filter_blocked">Заблокированные</string>
+    <string name="zo_filter_notes">Заметки</string>
+    <string name="zo_day_count_one">1 звонок</string>
+    <string name="zo_day_count_many">Звонков: %1$d</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">СПАМ</string>
+    <string name="zo_note_prefix">Заметка: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Заметка</string>
+    <string name="zo_quick_block">Блокировать</string>
+    <string name="zo_quick_unblock">Разрешить</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Сведения</string>
+    <string name="zo_quick_save_contact">Добавить контакт</string>
+    <string name="zo_dialpad_empty_hint">Нажимайте цифры или удерживайте 2–9 для быстрого набора</string>
+    <string name="zo_dialpad_call_btn">Позвонить</string>
+    <string name="zo_dialpad_new_contact">Новый контакт (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Сейф звонков</string>
+    <string name="zo_vault_hero_subtitle">Записей: %1$d · Автозапись: %2$s</string>
+    <string name="zo_vault_open_studio">Студия</string>
+    <string name="zo_cat_local_voicemail">Локальная голосовая почта (на устройстве)</string>
+    <string name="zo_vm_enabled_title">Включить локальную голосовую почту</string>
+    <string name="zo_vm_enabled_summary">Отвечать на пропущенные звонки на устройстве, проигрывать приветствие и записывать сообщения локально без голосовой почты оператора</string>
+    <string name="zo_vm_delay_title">Задержка ответа</string>
+    <string name="zo_vm_max_dur_title">Максимальная длина сообщения</string>
+    <string name="zo_vm_greeting_title">Приветствие</string>
+    <string name="zo_vm_greeting_summary_tts">Синтез речи: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Приветствие, записанное вашим голосом</string>
+    <string name="zo_vm_open_inbox_title">Входящие локальной голосовой почты</string>
+    <string name="zo_vm_open_inbox_summary">Прослушать голосовые сообщения, сохранённые на устройстве</string>
+    <string name="zo_vm_default_greeting_text">Здравствуйте, я сейчас не могу ответить. Оставьте сообщение после сигнала.</string>
+    <string name="zo_vm_send_btn">🎙 Голосовая почта</string>
+    <string name="zo_vm_live_greeting">🎙 Воспроизводится приветствие…</string>
+    <string name="zo_vm_live_recording">🎙 Запись сообщения · %1$d с</string>
+    <string name="zo_vm_pickup_btn">Ответить</string>
+    <string name="zo_vm_channel_name">Локальная голосовая почта</string>
+    <string name="zo_vm_unknown_caller">Неизвестный абонент</string>
+    <string name="zo_vm_notif_title">Новое голосовое сообщение от %1$s</string>
+    <string name="zo_vm_notif_body">%1$d с · Нажмите, чтобы прослушать в сейфе звонков</string>
+    <string name="zo_vm_greeting_mode_tts">Приветствие синтезом речи</string>
+    <string name="zo_vm_greeting_mode_custom">Записать свой голос</string>
+    <string name="zo_vm_greeting_text_label">Текст приветствия (офлайн-синтез речи):</string>
+    <string name="zo_vm_record_greeting">Записать</string>
+    <string name="zo_vm_stop_recording">Стоп</string>
+    <string name="zo_vm_preview_greeting">Прослушать</string>
+    <string name="zo_vm_custom_greeting_saved">Своё приветствие сохранено</string>
+    <string name="zo_vm_no_custom_greeting">Свой голос ещё не записан</string>
+    <string name="zo_vm_synthesizing_tts">Подготовка приветствия…</string>
+    <string name="zo_vm_mic_permission_needed">Для записи приветствия нужен доступ к микрофону</string>
+    <string name="zo_vault_tab_recordings">Записи</string>
+    <string name="zo_vault_tab_voicemails">Голосовая почта (%1$d)</string>
+    <string name="zo_vm_empty">Локальных голосовых сообщений пока нет. Включите локальную голосовую почту в настройках Студии.</string>
+    <string name="zo_vm_hero_subtitle">Сообщений: %1$d · Новых: %2$d · На устройстве</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Только вручную</item>
+        <item>Через 10 секунд</item>
+        <item>Через 15 секунд</item>
+        <item>Через 20 секунд</item>
+        <item>Через 30 секунд</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 секунд</item>
+        <item>60 секунд</item>
+        <item>90 секунд</item>
+        <item>120 секунд</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Позвонить</string>
+    <string name="zo_incall_end_call">Завершить звонок</string>
+    <string name="zo_incall_add_note_hint">Нажмите, чтобы добавить заметку</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Переключить</string>
+</resources>

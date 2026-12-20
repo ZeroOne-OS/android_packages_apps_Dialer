@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne özellikleri</string>
+    <string name="zo_features_summary">Akıllı kayıt, flaş uyarısı, otomatik hoparlör, spam engelleme ve hızlı arama</string>
+    <string name="zo_recordings_title">Arama kayıtları</string>
+    <string name="zo_recordings_summary">Kaydedilen aramaları dinle, paylaş veya yönet</string>
+    <string name="zo_recordings_empty">Henüz arama kaydı yok</string>
+    <string name="zo_recordings_play_error">Kayıt oynatılamıyor</string>
+    <string name="zo_recordings_delete_confirm">%1$s kaydı silinsin mi?</string>
+    <string name="zo_play">Oynat</string>
+    <string name="zo_pause">Duraklat</string>
+    <string name="zo_share">Paylaş</string>
+    <string name="zo_delete">Sil</string>
+    <string name="zo_save">Kaydet</string>
+    <string name="zo_copy">Kopyala</string>
+    <string name="zo_copied">Panoya kopyalandı</string>
+    <string name="zo_clear">Temizle</string>
+    <string name="zo_cat_recording">Arama kaydı Pro</string>
+    <string name="zo_auto_record_mode_title">Otomatik kayıt kuralı</string>
+    <string name="zo_auto_record_filter_title">Kayıt filtresi numaraları</string>
+    <string name="zo_auto_record_filter_summary_empty">Numara ayarlanmadı (Seçilenler / Hariç modlarında kullanılır)</string>
+    <string name="zo_auto_record_filter_hint">Numaraları virgül veya yeni satırla ayırarak gir</string>
+    <string name="zo_record_retention_title">Eski kayıtları otomatik sil</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Tüm aramalar</item>
+        <item>Yalnızca bilinmeyen numaralar (kişi olmayanlar)</item>
+        <item>Yalnızca kayıtlı kişiler</item>
+        <item>Yalnızca seçilen numaralar</item>
+        <item>Seçilen numaralar hariç tümü</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Asla</item>
+        <item>7 gün sonra</item>
+        <item>30 gün sonra</item>
+        <item>90 gün sonra</item>
+    </string-array>
+    <string name="zo_cat_incall">Arama sırasında akıllı kontroller</string>
+    <string name="zo_flash_on_ring_title">Çalarken el feneri</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Kapalı</item>
+        <item>Her zaman</item>
+        <item>Yalnızca sessiz ve titreşimde</item>
+        <item>Yalnızca ekran kapalıyken</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Yakınlıkla otomatik hoparlör</string>
+    <string name="zo_auto_speaker_summary">Kulaktan uzaklaşınca hoparlöre, kulağa yaklaşınca ahizeye geç (kulaklıklarda çalışmaz)</string>
+    <string name="zo_caller_announce_title">Arayan adını seslendirme</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Kapalı</item>
+        <item>Yalnızca kulaklık ve Bluetooth</item>
+        <item>Her zaman</item>
+    </string-array>
+    <string name="zo_cat_antispam">Spam engelleme ve akıllı engelleme</string>
+    <string name="zo_block_private_title">Gizli numaraları engelle</string>
+    <string name="zo_block_private_summary">Numarası gizli gelen aramaları otomatik reddet</string>
+    <string name="zo_block_unknown_title">Kişilerde olmayan bilinmeyenleri engelle</string>
+    <string name="zo_block_unknown_summary">Kişiler\'de kayıtlı olmayanları reddet (acil durumlar için 5 dk içinde tekrar arayana izin verir)</string>
+    <string name="zo_block_prefixes_title">Engellenen numara önekleri</string>
+    <string name="zo_block_prefixes_summary_empty">Ayarlanmadı (ör. 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Önekleri virgül veya yeni satırla ayırarak gir (ör. 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">VIP beyaz liste numaraları</string>
+    <string name="zo_vip_whitelist_summary_empty">Yerel arama engellemesini her zaman aşan kişiler</string>
+    <string name="zo_vip_whitelist_hint">VIP telefon numaralarını virgül veya yeni satırla ayırarak gir</string>
+    <string name="zo_list_count_summary">%1$d ayarlandı</string>
+    <string name="zo_cat_productivity">Tuş takımı ve verimlilik</string>
+    <string name="zo_speed_dial_title">Hızlı arama tuşları (2–9)</string>
+    <string name="zo_speed_dial_summary">Hızlı aramak için tuş takımında 2–9 rakamlarına uzun bas</string>
+    <string name="zo_speed_dial_key_label">Tuş %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Ayarlanmadı</string>
+    <string name="zo_speed_dial_edit_title">%1$d tuşu için hızlı arama ayarla</string>
+    <string name="zo_speed_dial_edit_hint">Telefon numarası (silmek için boş bırak)</string>
+    <string name="zo_menu_whatsapp">WhatsApp\'ta aç</string>
+    <string name="zo_menu_telegram">Telegram\'da aç</string>
+    <string name="zo_menu_call_notes">Arama notları</string>
+    <string name="zo_direct_chat_invalid_number">Önce geçerli bir telefon numarası gir</string>
+    <string name="zo_whatsapp_not_found">WhatsApp veya tarayıcı kullanılamıyor</string>
+    <string name="zo_telegram_not_found">Telegram veya tarayıcı kullanılamıyor</string>
+    <string name="zo_call_notes_button">Hızlı notlar</string>
+    <string name="zo_call_notes_title">Notlar · %1$s</string>
+    <string name="zo_call_notes_hint">Hızlı bir not yaz (hesap no., adres, hatırlatma)…</string>
+    <string name="zo_call_notes_saved">Arama notu kaydedildi</string>
+    <string name="zo_call_notes_no_number">Notlar için telefon numarası yok</string>
+    <string name="zo_cat_appearance">Görünüm</string>
+    <string name="zo_ui_style_title">Telefon görünümü</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED saf siyah</string>
+    <string name="zo_amoled_dark_summary">Ayarlar › Koyu tema › Saf siyah ayarını izler</string>
+    <string name="zo_header_phone">Telefon</string>
+    <string name="zo_shield_pill">Kalkan</string>
+    <string name="zo_shield_pill_desc">Spam kalkanı ve ZeroOne arama stüdyosu</string>
+    <string name="zo_vault_pill_desc">Arama kayıtları ve ZeroOne kasası</string>
+    <string name="zo_search_hint">Arama, not veya numara ara…</string>
+    <string name="zo_tab_recents">Son aramalar</string>
+    <string name="zo_tab_vault">Kasa</string>
+    <string name="zo_vip_section_title">VIP hızlı arama</string>
+    <string name="zo_vip_tap_to_call">Aramak için dokun</string>
+    <string name="zo_vip_add_label">VIP ekle</string>
+    <string name="zo_vip_slot_picker_title">VIP hızlı arama ata (2–9)</string>
+    <string name="zo_vip_speed_label">Hızlı %1$d</string>
+    <string name="zo_filter_all">Tümü</string>
+    <string name="zo_filter_missed">Cevapsız</string>
+    <string name="zo_filter_incoming">Gelen</string>
+    <string name="zo_filter_outgoing">Giden</string>
+    <string name="zo_filter_recordings">Kaydedilen</string>
+    <string name="zo_filter_blocked">Engellenen</string>
+    <string name="zo_filter_notes">Notlar</string>
+    <string name="zo_day_count_one">1 arama</string>
+    <string name="zo_day_count_many">%1$d arama</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">SPAM</string>
+    <string name="zo_note_prefix">Not: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Not</string>
+    <string name="zo_quick_block">Engelle</string>
+    <string name="zo_quick_unblock">İzin ver</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Ayrıntılar</string>
+    <string name="zo_quick_save_contact">Kişi ekle</string>
+    <string name="zo_dialpad_empty_hint">Rakamlara dokun veya hızlı arama için 2–9\'u basılı tut</string>
+    <string name="zo_dialpad_call_btn">Ara</string>
+    <string name="zo_dialpad_new_contact">Yeni kişi (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Arama kasası</string>
+    <string name="zo_vault_hero_subtitle">%1$d kayıt · Otomatik kayıt: %2$s</string>
+    <string name="zo_vault_open_studio">Stüdyo</string>
+    <string name="zo_cat_local_voicemail">Yerel sesli mesaj (cihazda)</string>
+    <string name="zo_vm_enabled_title">Yerel sesli mesajı etkinleştir</string>
+    <string name="zo_vm_enabled_summary">Cevapsız aramaları cihazda yanıtla, karşılama mesajı çal ve operatör sesli mesajı olmadan mesajları yerel olarak kaydet</string>
+    <string name="zo_vm_delay_title">Yanıtlama gecikmesi</string>
+    <string name="zo_vm_max_dur_title">Maksimum mesaj süresi</string>
+    <string name="zo_vm_greeting_title">Karşılama mesajı</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Kendi sesinle kaydedilmiş karşılama</string>
+    <string name="zo_vm_open_inbox_title">Yerel sesli mesaj gelen kutusu</string>
+    <string name="zo_vm_open_inbox_summary">Cihazda kayıtlı sesli mesajları dinle</string>
+    <string name="zo_vm_default_greeting_text">Merhaba, şu anda telefona çıkamıyorum. Lütfen sinyal sesinden sonra mesaj bırakın.</string>
+    <string name="zo_vm_send_btn">🎙 Sesli mesaj</string>
+    <string name="zo_vm_live_greeting">🎙 Karşılama mesajı çalınıyor…</string>
+    <string name="zo_vm_live_recording">🎙 Sesli mesaj kaydediliyor · %1$d sn</string>
+    <string name="zo_vm_pickup_btn">Aç</string>
+    <string name="zo_vm_channel_name">Yerel sesli mesajlar</string>
+    <string name="zo_vm_unknown_caller">Bilinmeyen arayan</string>
+    <string name="zo_vm_notif_title">%1$s kişisinden yeni sesli mesaj</string>
+    <string name="zo_vm_notif_body">%1$d sn · Arama kasasında dinlemek için dokun</string>
+    <string name="zo_vm_greeting_mode_tts">Metin okuma ile karşılama</string>
+    <string name="zo_vm_greeting_mode_custom">Kendi sesimi kaydet</string>
+    <string name="zo_vm_greeting_text_label">Okunacak karşılama metni (çevrimdışı TTS):</string>
+    <string name="zo_vm_record_greeting">Kaydet</string>
+    <string name="zo_vm_stop_recording">Durdur</string>
+    <string name="zo_vm_preview_greeting">Önizle</string>
+    <string name="zo_vm_custom_greeting_saved">Kendi karşılama sesin kaydedildi</string>
+    <string name="zo_vm_no_custom_greeting">Henüz kendi sesin kaydedilmedi</string>
+    <string name="zo_vm_synthesizing_tts">TTS karşılaması hazırlanıyor…</string>
+    <string name="zo_vm_mic_permission_needed">Karşılamayı kaydetmek için mikrofon izni gerekli</string>
+    <string name="zo_vault_tab_recordings">Kayıtlar</string>
+    <string name="zo_vault_tab_voicemails">Sesli mesajlar (%1$d)</string>
+    <string name="zo_vm_empty">Henüz yerel sesli mesaj yok. Stüdyo ayarlarından yerel sesli mesajı etkinleştir.</string>
+    <string name="zo_vm_hero_subtitle">%1$d sesli mesaj · %2$d okunmamış · Cihazda</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Yalnızca manuel düğme</item>
+        <item>10 saniye sonra</item>
+        <item>15 saniye sonra</item>
+        <item>20 saniye sonra</item>
+        <item>30 saniye sonra</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 saniye</item>
+        <item>60 saniye</item>
+        <item>90 saniye</item>
+        <item>120 saniye</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Ara</string>
+    <string name="zo_incall_end_call">Aramayı sonlandır</string>
+    <string name="zo_incall_add_note_hint">Hızlı not eklemek için dokun</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Değiştir</string>
+</resources>

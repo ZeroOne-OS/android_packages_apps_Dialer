@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne-functies</string>
+    <string name="zo_features_summary">Slim opnemen, flitsmelding, automatische luidspreker, anti-spam en snelkiezen</string>
+    <string name="zo_recordings_title">Gespreksopnamen</string>
+    <string name="zo_recordings_summary">Beluister, deel of beheer opgenomen gesprekken</string>
+    <string name="zo_recordings_empty">Nog geen gespreksopnamen</string>
+    <string name="zo_recordings_play_error">Kan opname niet afspelen</string>
+    <string name="zo_recordings_delete_confirm">Opname %1$s verwijderen?</string>
+    <string name="zo_play">Afspelen</string>
+    <string name="zo_pause">Pauzeren</string>
+    <string name="zo_share">Delen</string>
+    <string name="zo_delete">Verwijderen</string>
+    <string name="zo_save">Opslaan</string>
+    <string name="zo_copy">Kopiëren</string>
+    <string name="zo_copied">Gekopieerd naar klembord</string>
+    <string name="zo_clear">Wissen</string>
+    <string name="zo_cat_recording">Gespreksopname Pro</string>
+    <string name="zo_auto_record_mode_title">Regel voor automatisch opnemen</string>
+    <string name="zo_auto_record_filter_title">Nummers voor opnamefilter</string>
+    <string name="zo_auto_record_filter_summary_empty">Geen nummers ingesteld (voor de modi Geselecteerd / Behalve)</string>
+    <string name="zo_auto_record_filter_hint">Voer nummers in, gescheiden door komma\'s of nieuwe regels</string>
+    <string name="zo_record_retention_title">Oude opnamen automatisch verwijderen</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Alle gesprekken</item>
+        <item>Alleen onbekende nummers (geen contacten)</item>
+        <item>Alleen opgeslagen contacten</item>
+        <item>Alleen geselecteerde nummers</item>
+        <item>Alle behalve geselecteerde nummers</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Nooit</item>
+        <item>Na 7 dagen</item>
+        <item>Na 30 dagen</item>
+        <item>Na 90 dagen</item>
+    </string-array>
+    <string name="zo_cat_incall">Slimme bediening tijdens gesprek</string>
+    <string name="zo_flash_on_ring_title">Zaklamp bij overgaan</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Uit</item>
+        <item>Altijd</item>
+        <item>Alleen stil en trillen</item>
+        <item>Alleen met scherm uit</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Automatische luidspreker via nabijheid</string>
+    <string name="zo_auto_speaker_summary">Schakel naar luidspreker weg van het oor en terug naar oortelefoon bij het oor (niet bij headsets)</string>
+    <string name="zo_caller_announce_title">Naam van beller omroepen</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Uit</item>
+        <item>Alleen headset en bluetooth</item>
+        <item>Altijd</item>
+    </string-array>
+    <string name="zo_cat_antispam">Anti-spam en slim blokkeren</string>
+    <string name="zo_block_private_title">Privé- en verborgen nummers blokkeren</string>
+    <string name="zo_block_private_summary">Inkomende gesprekken zonder nummerweergave automatisch weigeren</string>
+    <string name="zo_block_unknown_title">Onbekende niet-contacten blokkeren</string>
+    <string name="zo_block_unknown_summary">Weiger bellers die niet in Contacten staan (herhaalde oproep binnen 5 min toegestaan voor noodgevallen)</string>
+    <string name="zo_block_prefixes_title">Geblokkeerde nummervoorvoegsels</string>
+    <string name="zo_block_prefixes_summary_empty">Niets ingesteld (bijv. 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Voer voorvoegsels in, gescheiden door komma\'s of nieuwe regels (bijv. 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">VIP-whitelist</string>
+    <string name="zo_vip_whitelist_summary_empty">Contacten die de lokale gespreksblokkering altijd omzeilen</string>
+    <string name="zo_vip_whitelist_hint">Voer VIP-nummers in, gescheiden door komma\'s of nieuwe regels</string>
+    <string name="zo_list_count_summary">%1$d ingesteld</string>
+    <string name="zo_cat_productivity">Kiestoetsen en productiviteit</string>
+    <string name="zo_speed_dial_title">Snelkiestoetsen (2–9)</string>
+    <string name="zo_speed_dial_summary">Houd cijfers 2–9 op het toetsenblok ingedrukt om snel te bellen</string>
+    <string name="zo_speed_dial_key_label">Toets %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Niet ingesteld</string>
+    <string name="zo_speed_dial_edit_title">Snelkiezen instellen voor toets %1$d</string>
+    <string name="zo_speed_dial_edit_hint">Telefoonnummer (leeg laten om te wissen)</string>
+    <string name="zo_menu_whatsapp">Openen in WhatsApp</string>
+    <string name="zo_menu_telegram">Openen in Telegram</string>
+    <string name="zo_menu_call_notes">Gespreksnotities</string>
+    <string name="zo_direct_chat_invalid_number">Voer eerst een geldig telefoonnummer in</string>
+    <string name="zo_whatsapp_not_found">WhatsApp of browser niet beschikbaar</string>
+    <string name="zo_telegram_not_found">Telegram of browser niet beschikbaar</string>
+    <string name="zo_call_notes_button">Snelle notities</string>
+    <string name="zo_call_notes_title">Notities · %1$s</string>
+    <string name="zo_call_notes_hint">Schrijf een snelle notitie (rekeningnummer, adres, herinnering)…</string>
+    <string name="zo_call_notes_saved">Gespreksnotitie opgeslagen</string>
+    <string name="zo_call_notes_no_number">Geen telefoonnummer beschikbaar voor notities</string>
+    <string name="zo_cat_appearance">Weergave</string>
+    <string name="zo_ui_style_title">Weergave van Telefoon</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED puur zwart</string>
+    <string name="zo_amoled_dark_summary">Volgt Instellingen › Donker thema › Puur zwart</string>
+    <string name="zo_header_phone">Telefoon</string>
+    <string name="zo_shield_pill">Schild</string>
+    <string name="zo_shield_pill_desc">Anti-spamschild en ZeroOne gespreksstudio</string>
+    <string name="zo_vault_pill_desc">Gespreksopnamen en ZeroOne-kluis</string>
+    <string name="zo_search_hint">Zoek gesprekken, notities, nummers…</string>
+    <string name="zo_tab_recents">Recent</string>
+    <string name="zo_tab_vault">Kluis</string>
+    <string name="zo_vip_section_title">VIP-snelkiezen</string>
+    <string name="zo_vip_tap_to_call">Tik om te bellen</string>
+    <string name="zo_vip_add_label">VIP toevoegen</string>
+    <string name="zo_vip_slot_picker_title">VIP-snelkiezen toewijzen (2–9)</string>
+    <string name="zo_vip_speed_label">Snel %1$d</string>
+    <string name="zo_filter_all">Alle</string>
+    <string name="zo_filter_missed">Gemist</string>
+    <string name="zo_filter_incoming">Inkomend</string>
+    <string name="zo_filter_outgoing">Uitgaand</string>
+    <string name="zo_filter_recordings">Opgenomen</string>
+    <string name="zo_filter_blocked">Geblokkeerd</string>
+    <string name="zo_filter_notes">Notities</string>
+    <string name="zo_day_count_one">1 gesprek</string>
+    <string name="zo_day_count_many">%1$d gesprekken</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">SPAM</string>
+    <string name="zo_note_prefix">Notitie: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Notitie</string>
+    <string name="zo_quick_block">Blokkeren</string>
+    <string name="zo_quick_unblock">Toestaan</string>
+    <string name="zo_quick_sms">Sms</string>
+    <string name="zo_quick_details">Details</string>
+    <string name="zo_quick_save_contact">Contact toevoegen</string>
+    <string name="zo_dialpad_empty_hint">Tik op cijfers of houd 2–9 ingedrukt voor snelkiezen</string>
+    <string name="zo_dialpad_call_btn">Bellen</string>
+    <string name="zo_dialpad_new_contact">Nieuw contact (%1$s)</string>
+    <string name="zo_dialpad_sim_label">Simkaart %1$d</string>
+    <string name="zo_vault_hero_title">Gesprekskluis</string>
+    <string name="zo_vault_hero_subtitle">%1$d opnamen · Automatisch opnemen: %2$s</string>
+    <string name="zo_vault_open_studio">Studio</string>
+    <string name="zo_cat_local_voicemail">Lokale voicemail (op apparaat)</string>
+    <string name="zo_vm_enabled_title">Lokale voicemail inschakelen</string>
+    <string name="zo_vm_enabled_summary">Beantwoord gemiste oproepen op het apparaat, speel een begroeting af en neem berichten lokaal op zonder voicemail van de provider</string>
+    <string name="zo_vm_delay_title">Antwoordvertraging</string>
+    <string name="zo_vm_max_dur_title">Maximale berichtduur</string>
+    <string name="zo_vm_greeting_title">Begroeting</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Zelf opgenomen begroeting</string>
+    <string name="zo_vm_open_inbox_title">Inbox lokale voicemail</string>
+    <string name="zo_vm_open_inbox_summary">Beluister voicemailberichten die op het apparaat zijn opgeslagen</string>
+    <string name="zo_vm_default_greeting_text">Hallo, ik kan nu niet opnemen. Laat een bericht achter na de piep.</string>
+    <string name="zo_vm_send_btn">🎙 Voicemail</string>
+    <string name="zo_vm_live_greeting">🎙 Voicemailbegroeting afspelen…</string>
+    <string name="zo_vm_live_recording">🎙 Voicemail opnemen · %1$d s</string>
+    <string name="zo_vm_pickup_btn">Opnemen</string>
+    <string name="zo_vm_channel_name">Lokale voicemails</string>
+    <string name="zo_vm_unknown_caller">Onbekende beller</string>
+    <string name="zo_vm_notif_title">Nieuwe voicemail van %1$s</string>
+    <string name="zo_vm_notif_body">%1$d s · Tik om te beluisteren in de gesprekskluis</string>
+    <string name="zo_vm_greeting_mode_tts">Begroeting via tekst-naar-spraak</string>
+    <string name="zo_vm_greeting_mode_custom">Mijn eigen stem opnemen</string>
+    <string name="zo_vm_greeting_text_label">Gesproken begroetingstekst (offline TTS):</string>
+    <string name="zo_vm_record_greeting">Opnemen</string>
+    <string name="zo_vm_stop_recording">Stoppen</string>
+    <string name="zo_vm_preview_greeting">Voorbeeld</string>
+    <string name="zo_vm_custom_greeting_saved">Eigen begroeting opgeslagen</string>
+    <string name="zo_vm_no_custom_greeting">Nog geen eigen stem opgenomen</string>
+    <string name="zo_vm_synthesizing_tts">TTS-begroeting voorbereiden…</string>
+    <string name="zo_vm_mic_permission_needed">Microfoontoestemming is nodig om de begroeting op te nemen</string>
+    <string name="zo_vault_tab_recordings">Opnamen</string>
+    <string name="zo_vault_tab_voicemails">Voicemails (%1$d)</string>
+    <string name="zo_vm_empty">Nog geen lokale voicemails. Schakel lokale voicemail in bij de Studio-instellingen.</string>
+    <string name="zo_vm_hero_subtitle">%1$d voicemails · %2$d ongelezen · Op apparaat</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Alleen handmatige knop</item>
+        <item>Na 10 seconden</item>
+        <item>Na 15 seconden</item>
+        <item>Na 20 seconden</item>
+        <item>Na 30 seconden</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 seconden</item>
+        <item>60 seconden</item>
+        <item>90 seconden</item>
+        <item>120 seconden</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Bellen</string>
+    <string name="zo_incall_end_call">Gesprek beëindigen</string>
+    <string name="zo_incall_add_note_hint">Tik om een snelle notitie toe te voegen</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Wisselen</string>
+</resources>

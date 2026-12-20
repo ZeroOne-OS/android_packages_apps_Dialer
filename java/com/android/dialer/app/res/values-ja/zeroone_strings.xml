@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne の機能</string>
+    <string name="zo_features_summary">スマート録音、着信フラッシュ、自動スピーカー、迷惑電話対策、短縮ダイヤル</string>
+    <string name="zo_recordings_title">通話録音</string>
+    <string name="zo_recordings_summary">録音した通話を再生、共有、管理</string>
+    <string name="zo_recordings_empty">通話録音はまだありません</string>
+    <string name="zo_recordings_play_error">録音を再生できません</string>
+    <string name="zo_recordings_delete_confirm">録音 %1$s を削除しますか？</string>
+    <string name="zo_play">再生</string>
+    <string name="zo_pause">一時停止</string>
+    <string name="zo_share">共有</string>
+    <string name="zo_delete">削除</string>
+    <string name="zo_save">保存</string>
+    <string name="zo_copy">コピー</string>
+    <string name="zo_copied">クリップボードにコピーしました</string>
+    <string name="zo_clear">クリア</string>
+    <string name="zo_cat_recording">通話録音 Pro</string>
+    <string name="zo_auto_record_mode_title">自動録音のルール</string>
+    <string name="zo_auto_record_filter_title">録音フィルタの番号</string>
+    <string name="zo_auto_record_filter_summary_empty">番号が設定されていません ([選択した番号] / [除外] モードで使用)</string>
+    <string name="zo_auto_record_filter_hint">番号をカンマまたは改行で区切って入力</string>
+    <string name="zo_record_retention_title">古い録音を自動削除</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>すべての通話</item>
+        <item>不明な番号のみ (連絡先以外)</item>
+        <item>保存済みの連絡先のみ</item>
+        <item>選択した番号のみ</item>
+        <item>選択した番号以外すべて</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>しない</item>
+        <item>7 日後</item>
+        <item>30 日後</item>
+        <item>90 日後</item>
+    </string-array>
+    <string name="zo_cat_incall">通話中のスマート操作</string>
+    <string name="zo_flash_on_ring_title">着信時にライトを点灯</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>オフ</item>
+        <item>常に</item>
+        <item>マナーモードとバイブのみ</item>
+        <item>画面オフ時のみ</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">近接センサーで自動スピーカー</string>
+    <string name="zo_auto_speaker_summary">耳から離すとスピーカー、耳に近づけると受話口に切り替え (ヘッドセット使用時は除く)</string>
+    <string name="zo_caller_announce_title">発信者名の読み上げ</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>オフ</item>
+        <item>ヘッドセットと Bluetooth のみ</item>
+        <item>常に</item>
+    </string-array>
+    <string name="zo_cat_antispam">迷惑電話対策とスマートブロック</string>
+    <string name="zo_block_private_title">非通知・番号非表示をブロック</string>
+    <string name="zo_block_private_summary">番号非通知の着信を自動で拒否します</string>
+    <string name="zo_block_unknown_title">連絡先にない不明な番号をブロック</string>
+    <string name="zo_block_unknown_summary">連絡先に保存されていない発信者を拒否 (緊急時のため 5 分以内の再着信は許可)</string>
+    <string name="zo_block_prefixes_title">ブロックする番号の先頭</string>
+    <string name="zo_block_prefixes_summary_empty">未設定 (例: 021508、1500)</string>
+    <string name="zo_block_prefixes_hint">先頭番号をカンマまたは改行で区切って入力 (例: 021508、1500)</string>
+    <string name="zo_vip_whitelist_title">VIP ホワイトリストの番号</string>
+    <string name="zo_vip_whitelist_summary_empty">ローカルの着信ブロックを常に通過する連絡先</string>
+    <string name="zo_vip_whitelist_hint">VIP の電話番号をカンマまたは改行で区切って入力</string>
+    <string name="zo_list_count_summary">%1$d 件設定済み</string>
+    <string name="zo_cat_productivity">ダイヤルパッドと効率化</string>
+    <string name="zo_speed_dial_title">短縮ダイヤルキー (2〜9)</string>
+    <string name="zo_speed_dial_summary">ダイヤルパッドの 2〜9 を長押ししてすぐに発信</string>
+    <string name="zo_speed_dial_key_label">キー %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">未設定</string>
+    <string name="zo_speed_dial_edit_title">キー %1$d の短縮ダイヤルを設定</string>
+    <string name="zo_speed_dial_edit_hint">電話番号 (空欄でクリア)</string>
+    <string name="zo_menu_whatsapp">WhatsApp で開く</string>
+    <string name="zo_menu_telegram">Telegram で開く</string>
+    <string name="zo_menu_call_notes">通話メモ</string>
+    <string name="zo_direct_chat_invalid_number">先に有効な電話番号を入力してください</string>
+    <string name="zo_whatsapp_not_found">WhatsApp またはブラウザを利用できません</string>
+    <string name="zo_telegram_not_found">Telegram またはブラウザを利用できません</string>
+    <string name="zo_call_notes_button">クイックメモ</string>
+    <string name="zo_call_notes_title">メモ · %1$s</string>
+    <string name="zo_call_notes_hint">クイックメモを入力 (口座番号、住所、リマインダー)…</string>
+    <string name="zo_call_notes_saved">通話メモを保存しました</string>
+    <string name="zo_call_notes_no_number">メモに使える電話番号がありません</string>
+    <string name="zo_cat_appearance">外観</string>
+    <string name="zo_ui_style_title">電話のビジュアル スタイル</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED ピュアブラック</string>
+    <string name="zo_amoled_dark_summary">設定 › ダークテーマ › ピュアブラック に従います</string>
+    <string name="zo_header_phone">電話</string>
+    <string name="zo_shield_pill">シールド</string>
+    <string name="zo_shield_pill_desc">迷惑電話シールドと ZeroOne 通話スタジオ</string>
+    <string name="zo_vault_pill_desc">通話録音と ZeroOne 保管庫</string>
+    <string name="zo_search_hint">通話、メモ、番号を検索…</string>
+    <string name="zo_tab_recents">履歴</string>
+    <string name="zo_tab_vault">保管庫</string>
+    <string name="zo_vip_section_title">VIP 短縮ダイヤル</string>
+    <string name="zo_vip_tap_to_call">タップして発信</string>
+    <string name="zo_vip_add_label">VIP を追加</string>
+    <string name="zo_vip_slot_picker_title">VIP 短縮ダイヤルを割り当て (2〜9)</string>
+    <string name="zo_vip_speed_label">短縮 %1$d</string>
+    <string name="zo_filter_all">すべて</string>
+    <string name="zo_filter_missed">不在着信</string>
+    <string name="zo_filter_incoming">着信</string>
+    <string name="zo_filter_outgoing">発信</string>
+    <string name="zo_filter_recordings">録音あり</string>
+    <string name="zo_filter_blocked">ブロック済み</string>
+    <string name="zo_filter_notes">メモ</string>
+    <string name="zo_day_count_one">1 件の通話</string>
+    <string name="zo_day_count_many">%1$d 件の通話</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">迷惑</string>
+    <string name="zo_note_prefix">メモ: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">メモ</string>
+    <string name="zo_quick_block">ブロック</string>
+    <string name="zo_quick_unblock">許可</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">詳細</string>
+    <string name="zo_quick_save_contact">連絡先に追加</string>
+    <string name="zo_dialpad_empty_hint">数字をタップするか、2〜9 を長押しで短縮ダイヤル</string>
+    <string name="zo_dialpad_call_btn">発信</string>
+    <string name="zo_dialpad_new_contact">新しい連絡先 (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">通話保管庫</string>
+    <string name="zo_vault_hero_subtitle">%1$d 件の録音 · 自動録音: %2$s</string>
+    <string name="zo_vault_open_studio">スタジオ</string>
+    <string name="zo_cat_local_voicemail">ローカル留守番電話 (端末内)</string>
+    <string name="zo_vm_enabled_title">ローカル留守番電話を有効にする</string>
+    <string name="zo_vm_enabled_summary">不在着信に端末で応答し、応答メッセージを再生して伝言を端末内に録音します (キャリアの留守番電話は不要)</string>
+    <string name="zo_vm_delay_title">応答までの時間</string>
+    <string name="zo_vm_max_dur_title">伝言の最大長</string>
+    <string name="zo_vm_greeting_title">応答メッセージ</string>
+    <string name="zo_vm_greeting_summary_tts">音声合成: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">自分の声で録音した応答メッセージ</string>
+    <string name="zo_vm_open_inbox_title">ローカル留守番電話の受信箱</string>
+    <string name="zo_vm_open_inbox_summary">端末に保存された伝言を再生します</string>
+    <string name="zo_vm_default_greeting_text">ただいま電話に出られません。発信音のあとにメッセージをどうぞ。</string>
+    <string name="zo_vm_send_btn">🎙 留守番電話</string>
+    <string name="zo_vm_live_greeting">🎙 応答メッセージを再生中…</string>
+    <string name="zo_vm_live_recording">🎙 伝言を録音中 · %1$d 秒</string>
+    <string name="zo_vm_pickup_btn">応答</string>
+    <string name="zo_vm_channel_name">ローカル留守番電話</string>
+    <string name="zo_vm_unknown_caller">不明な発信者</string>
+    <string name="zo_vm_notif_title">%1$s からの新しい伝言</string>
+    <string name="zo_vm_notif_body">%1$d 秒 · タップして通話保管庫で再生</string>
+    <string name="zo_vm_greeting_mode_tts">音声合成の応答メッセージ</string>
+    <string name="zo_vm_greeting_mode_custom">自分の声を録音</string>
+    <string name="zo_vm_greeting_text_label">読み上げる応答メッセージ (オフライン音声合成):</string>
+    <string name="zo_vm_record_greeting">録音</string>
+    <string name="zo_vm_stop_recording">停止</string>
+    <string name="zo_vm_preview_greeting">試聴</string>
+    <string name="zo_vm_custom_greeting_saved">自分の応答メッセージを保存しました</string>
+    <string name="zo_vm_no_custom_greeting">自分の声はまだ録音されていません</string>
+    <string name="zo_vm_synthesizing_tts">音声合成の応答メッセージを準備中…</string>
+    <string name="zo_vm_mic_permission_needed">応答メッセージを録音するにはマイクの権限が必要です</string>
+    <string name="zo_vault_tab_recordings">録音</string>
+    <string name="zo_vault_tab_voicemails">伝言 (%1$d)</string>
+    <string name="zo_vm_empty">ローカル留守番電話の伝言はまだありません。スタジオの設定でローカル留守番電話を有効にしてください。</string>
+    <string name="zo_vm_hero_subtitle">%1$d 件の伝言 · 未再生 %2$d 件 · 端末内</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>手動ボタンのみ</item>
+        <item>10 秒後</item>
+        <item>15 秒後</item>
+        <item>20 秒後</item>
+        <item>30 秒後</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 秒</item>
+        <item>60 秒</item>
+        <item>90 秒</item>
+        <item>120 秒</item>
+    </string-array>
+    <string name="zo_contact_call_desc">発信</string>
+    <string name="zo_incall_end_call">通話を終了</string>
+    <string name="zo_incall_add_note_hint">タップしてクイックメモを追加</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">切り替え</string>
+</resources>

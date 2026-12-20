@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne-Funktionen</string>
+    <string name="zo_features_summary">Smarte Aufnahme, Blitz-Alarm, Auto-Lautsprecher, Anti-Spam &amp; Kurzwahl</string>
+    <string name="zo_recordings_title">Anrufaufnahmen</string>
+    <string name="zo_recordings_summary">Aufgenommene Anrufe anhören, teilen oder verwalten</string>
+    <string name="zo_recordings_empty">Noch keine Anrufaufnahmen</string>
+    <string name="zo_recordings_play_error">Aufnahme kann nicht abgespielt werden</string>
+    <string name="zo_recordings_delete_confirm">Aufnahme %1$s löschen?</string>
+    <string name="zo_play">Abspielen</string>
+    <string name="zo_pause">Pause</string>
+    <string name="zo_share">Teilen</string>
+    <string name="zo_delete">Löschen</string>
+    <string name="zo_save">Speichern</string>
+    <string name="zo_copy">Kopieren</string>
+    <string name="zo_copied">In die Zwischenablage kopiert</string>
+    <string name="zo_clear">Leeren</string>
+    <string name="zo_cat_recording">Anrufaufnahme Pro</string>
+    <string name="zo_auto_record_mode_title">Regel für automatische Aufnahme</string>
+    <string name="zo_auto_record_filter_title">Nummern für Aufnahmefilter</string>
+    <string name="zo_auto_record_filter_summary_empty">Keine Nummern festgelegt (für die Modi Ausgewählte / Außer)</string>
+    <string name="zo_auto_record_filter_hint">Nummern durch Kommas oder Zeilenumbrüche getrennt eingeben</string>
+    <string name="zo_record_retention_title">Alte Aufnahmen automatisch löschen</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Alle Anrufe</item>
+        <item>Nur unbekannte Nummern (keine Kontakte)</item>
+        <item>Nur gespeicherte Kontakte</item>
+        <item>Nur ausgewählte Nummern</item>
+        <item>Alle außer ausgewählten Nummern</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Nie</item>
+        <item>Nach 7 Tagen</item>
+        <item>Nach 30 Tagen</item>
+        <item>Nach 90 Tagen</item>
+    </string-array>
+    <string name="zo_cat_incall">Smarte Steuerung im Anruf</string>
+    <string name="zo_flash_on_ring_title">Taschenlampe beim Klingeln</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Aus</item>
+        <item>Immer</item>
+        <item>Nur lautlos &amp; Vibration</item>
+        <item>Nur bei ausgeschaltetem Bildschirm</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Auto-Lautsprecher per Näherungssensor</string>
+    <string name="zo_auto_speaker_summary">Weg vom Ohr auf Lautsprecher, am Ohr zurück auf Hörmuschel schalten (nicht bei Headsets)</string>
+    <string name="zo_caller_announce_title">Anrufername ansagen</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Aus</item>
+        <item>Nur Headset &amp; Bluetooth</item>
+        <item>Immer</item>
+    </string-array>
+    <string name="zo_cat_antispam">Anti-Spam &amp; smartes Blockieren</string>
+    <string name="zo_block_private_title">Private &amp; unterdrückte Nummern blockieren</string>
+    <string name="zo_block_private_summary">Eingehende Anrufe ohne Rufnummer automatisch ablehnen</string>
+    <string name="zo_block_unknown_title">Unbekannte Nicht-Kontakte blockieren</string>
+    <string name="zo_block_unknown_summary">Anrufer ablehnen, die nicht in Kontakte gespeichert sind (erneuter Anruf innerhalb von 5 Min. für Notfälle erlaubt)</string>
+    <string name="zo_block_prefixes_title">Blockierte Rufnummern-Präfixe</string>
+    <string name="zo_block_prefixes_summary_empty">Keine festgelegt (z. B. 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Präfixe durch Kommas oder Zeilenumbrüche getrennt eingeben (z. B. 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">VIP-Nummern (Whitelist)</string>
+    <string name="zo_vip_whitelist_summary_empty">Kontakte, die die lokale Anrufsperre immer umgehen</string>
+    <string name="zo_vip_whitelist_hint">VIP-Telefonnummern durch Kommas oder Zeilenumbrüche getrennt eingeben</string>
+    <string name="zo_list_count_summary">%1$d festgelegt</string>
+    <string name="zo_cat_productivity">Wähltastatur &amp; Produktivität</string>
+    <string name="zo_speed_dial_title">Kurzwahltasten (2–9)</string>
+    <string name="zo_speed_dial_summary">Ziffern 2–9 auf der Wähltastatur lange drücken, um schnell anzurufen</string>
+    <string name="zo_speed_dial_key_label">Taste %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Nicht festgelegt</string>
+    <string name="zo_speed_dial_edit_title">Kurzwahl für Taste %1$d festlegen</string>
+    <string name="zo_speed_dial_edit_hint">Telefonnummer (leer lassen zum Entfernen)</string>
+    <string name="zo_menu_whatsapp">In WhatsApp öffnen</string>
+    <string name="zo_menu_telegram">In Telegram öffnen</string>
+    <string name="zo_menu_call_notes">Anrufnotizen</string>
+    <string name="zo_direct_chat_invalid_number">Gib zuerst eine gültige Telefonnummer ein</string>
+    <string name="zo_whatsapp_not_found">WhatsApp oder Browser nicht verfügbar</string>
+    <string name="zo_telegram_not_found">Telegram oder Browser nicht verfügbar</string>
+    <string name="zo_call_notes_button">Schnellnotizen</string>
+    <string name="zo_call_notes_title">Notizen · %1$s</string>
+    <string name="zo_call_notes_hint">Schnelle Notiz schreiben (Kontonummer, Adresse, Erinnerung)…</string>
+    <string name="zo_call_notes_saved">Anrufnotiz gespeichert</string>
+    <string name="zo_call_notes_no_number">Keine Telefonnummer für Notizen verfügbar</string>
+    <string name="zo_cat_appearance">Darstellung</string>
+    <string name="zo_ui_style_title">Darstellung der Telefon-App</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED-Reinschwarz</string>
+    <string name="zo_amoled_dark_summary">Folgt Einstellungen › Dunkles Design › Reines Schwarz</string>
+    <string name="zo_header_phone">Telefon</string>
+    <string name="zo_shield_pill">Schutz</string>
+    <string name="zo_shield_pill_desc">Anti-Spam-Schutz &amp; ZeroOne Anrufstudio</string>
+    <string name="zo_vault_pill_desc">Anrufaufnahmen &amp; ZeroOne Tresor</string>
+    <string name="zo_search_hint">Anrufe, Notizen, Nummern suchen…</string>
+    <string name="zo_tab_recents">Verlauf</string>
+    <string name="zo_tab_vault">Tresor</string>
+    <string name="zo_vip_section_title">VIP-Kurzwahl</string>
+    <string name="zo_vip_tap_to_call">Zum Anrufen tippen</string>
+    <string name="zo_vip_add_label">VIP hinzufügen</string>
+    <string name="zo_vip_slot_picker_title">VIP-Kurzwahl zuweisen (2–9)</string>
+    <string name="zo_vip_speed_label">Kurzwahl %1$d</string>
+    <string name="zo_filter_all">Alle</string>
+    <string name="zo_filter_missed">Verpasst</string>
+    <string name="zo_filter_incoming">Eingehend</string>
+    <string name="zo_filter_outgoing">Ausgehend</string>
+    <string name="zo_filter_recordings">Aufgenommen</string>
+    <string name="zo_filter_blocked">Blockiert</string>
+    <string name="zo_filter_notes">Notizen</string>
+    <string name="zo_day_count_one">1 Anruf</string>
+    <string name="zo_day_count_many">%1$d Anrufe</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">SPAM</string>
+    <string name="zo_note_prefix">Notiz: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Notiz</string>
+    <string name="zo_quick_block">Blockieren</string>
+    <string name="zo_quick_unblock">Zulassen</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Details</string>
+    <string name="zo_quick_save_contact">Kontakt hinzufügen</string>
+    <string name="zo_dialpad_empty_hint">Ziffern tippen oder 2–9 für Kurzwahl gedrückt halten</string>
+    <string name="zo_dialpad_call_btn">Anrufen</string>
+    <string name="zo_dialpad_new_contact">Neuer Kontakt (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Anruftresor</string>
+    <string name="zo_vault_hero_subtitle">%1$d Aufnahmen · Auto-Aufnahme: %2$s</string>
+    <string name="zo_vault_open_studio">Studio</string>
+    <string name="zo_cat_local_voicemail">Lokale Mailbox (auf dem Gerät)</string>
+    <string name="zo_vm_enabled_title">Lokale Mailbox aktivieren</string>
+    <string name="zo_vm_enabled_summary">Verpasste Anrufe auf dem Gerät annehmen, eine Ansage abspielen und Nachrichten lokal aufnehmen, ohne Mailbox des Anbieters</string>
+    <string name="zo_vm_delay_title">Annahmeverzögerung</string>
+    <string name="zo_vm_max_dur_title">Maximale Nachrichtendauer</string>
+    <string name="zo_vm_greeting_title">Ansage</string>
+    <string name="zo_vm_greeting_summary_tts">Sprachausgabe: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Eigene aufgenommene Ansage</string>
+    <string name="zo_vm_open_inbox_title">Posteingang der lokalen Mailbox</string>
+    <string name="zo_vm_open_inbox_summary">Gespeicherte Mailbox-Nachrichten auf dem Gerät anhören</string>
+    <string name="zo_vm_default_greeting_text">Hallo, ich kann gerade nicht rangehen. Bitte hinterlasse nach dem Signalton eine Nachricht.</string>
+    <string name="zo_vm_send_btn">🎙 Mailbox</string>
+    <string name="zo_vm_live_greeting">🎙 Mailbox-Ansage wird abgespielt…</string>
+    <string name="zo_vm_live_recording">🎙 Mailbox-Aufnahme · %1$d s</string>
+    <string name="zo_vm_pickup_btn">Annehmen</string>
+    <string name="zo_vm_channel_name">Lokale Mailbox-Nachrichten</string>
+    <string name="zo_vm_unknown_caller">Unbekannter Anrufer</string>
+    <string name="zo_vm_notif_title">Neue Mailbox-Nachricht von %1$s</string>
+    <string name="zo_vm_notif_body">%1$d s · Zum Anhören im Anruftresor tippen</string>
+    <string name="zo_vm_greeting_mode_tts">Ansage per Sprachausgabe</string>
+    <string name="zo_vm_greeting_mode_custom">Eigene Stimme aufnehmen</string>
+    <string name="zo_vm_greeting_text_label">Gesprochener Ansagetext (Offline-Sprachausgabe):</string>
+    <string name="zo_vm_record_greeting">Aufnehmen</string>
+    <string name="zo_vm_stop_recording">Stopp</string>
+    <string name="zo_vm_preview_greeting">Vorhören</string>
+    <string name="zo_vm_custom_greeting_saved">Eigene Ansage gespeichert</string>
+    <string name="zo_vm_no_custom_greeting">Noch keine eigene Ansage aufgenommen</string>
+    <string name="zo_vm_synthesizing_tts">Sprachausgabe-Ansage wird vorbereitet…</string>
+    <string name="zo_vm_mic_permission_needed">Zum Aufnehmen der Ansage ist die Mikrofonberechtigung nötig</string>
+    <string name="zo_vault_tab_recordings">Aufnahmen</string>
+    <string name="zo_vault_tab_voicemails">Mailbox (%1$d)</string>
+    <string name="zo_vm_empty">Noch keine lokalen Mailbox-Nachrichten. Aktiviere die lokale Mailbox in den Studio-Einstellungen.</string>
+    <string name="zo_vm_hero_subtitle">%1$d Mailbox-Nachrichten · %2$d ungelesen · Auf dem Gerät</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Nur per Taste</item>
+        <item>Nach 10 Sekunden</item>
+        <item>Nach 15 Sekunden</item>
+        <item>Nach 20 Sekunden</item>
+        <item>Nach 30 Sekunden</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 Sekunden</item>
+        <item>60 Sekunden</item>
+        <item>90 Sekunden</item>
+        <item>120 Sekunden</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Anrufen</string>
+    <string name="zo_incall_end_call">Anruf beenden</string>
+    <string name="zo_incall_add_note_hint">Tippen, um eine Schnellnotiz hinzuzufügen</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Wechseln</string>
+</resources>

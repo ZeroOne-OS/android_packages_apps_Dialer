@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">Tính năng ZeroOne</string>
+    <string name="zo_features_summary">Ghi âm thông minh, nháy đèn, loa tự động, chặn rác &amp; quay số nhanh</string>
+    <string name="zo_recordings_title">Ghi âm cuộc gọi</string>
+    <string name="zo_recordings_summary">Nghe, chia sẻ hoặc quản lý cuộc gọi đã ghi âm</string>
+    <string name="zo_recordings_empty">Chưa có bản ghi cuộc gọi nào</string>
+    <string name="zo_recordings_play_error">Không thể phát bản ghi</string>
+    <string name="zo_recordings_delete_confirm">Xóa bản ghi %1$s?</string>
+    <string name="zo_play">Phát</string>
+    <string name="zo_pause">Tạm dừng</string>
+    <string name="zo_share">Chia sẻ</string>
+    <string name="zo_delete">Xóa</string>
+    <string name="zo_save">Lưu</string>
+    <string name="zo_copy">Sao chép</string>
+    <string name="zo_copied">Đã sao chép vào bảng nhớ tạm</string>
+    <string name="zo_clear">Xóa hết</string>
+    <string name="zo_cat_recording">Ghi âm cuộc gọi Pro</string>
+    <string name="zo_auto_record_mode_title">Quy tắc tự động ghi âm</string>
+    <string name="zo_auto_record_filter_title">Số trong bộ lọc ghi âm</string>
+    <string name="zo_auto_record_filter_summary_empty">Chưa đặt số nào (dùng cho chế độ Đã chọn / Ngoại trừ)</string>
+    <string name="zo_auto_record_filter_hint">Nhập số, phân tách bằng dấu phẩy hoặc xuống dòng</string>
+    <string name="zo_record_retention_title">Tự động xóa bản ghi cũ</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Mọi cuộc gọi</item>
+        <item>Chỉ số lạ (không có trong danh bạ)</item>
+        <item>Chỉ liên hệ đã lưu</item>
+        <item>Chỉ các số đã chọn</item>
+        <item>Tất cả trừ các số đã chọn</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Không bao giờ</item>
+        <item>Sau 7 ngày</item>
+        <item>Sau 30 ngày</item>
+        <item>Sau 90 ngày</item>
+    </string-array>
+    <string name="zo_cat_incall">Điều khiển thông minh khi gọi</string>
+    <string name="zo_flash_on_ring_title">Bật đèn pin khi đổ chuông</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Tắt</item>
+        <item>Luôn luôn</item>
+        <item>Chỉ khi im lặng &amp; rung</item>
+        <item>Chỉ khi tắt màn hình</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Loa tự động theo cảm biến tiệm cận</string>
+    <string name="zo_auto_speaker_summary">Chuyển sang loa ngoài khi đưa máy xa tai và về loa trong khi áp tai (bỏ qua tai nghe)</string>
+    <string name="zo_caller_announce_title">Đọc tên người gọi</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Tắt</item>
+        <item>Chỉ tai nghe &amp; Bluetooth</item>
+        <item>Luôn luôn</item>
+    </string-array>
+    <string name="zo_cat_antispam">Chặn rác &amp; chặn thông minh</string>
+    <string name="zo_block_private_title">Chặn số riêng tư &amp; số ẩn</string>
+    <string name="zo_block_private_summary">Tự động từ chối cuộc gọi đến ẩn số</string>
+    <string name="zo_block_unknown_title">Chặn số lạ không có trong danh bạ</string>
+    <string name="zo_block_unknown_summary">Từ chối người gọi không có trong Danh bạ (cho phép gọi lại trong 5 phút khi khẩn cấp)</string>
+    <string name="zo_block_prefixes_title">Đầu số bị chặn</string>
+    <string name="zo_block_prefixes_summary_empty">Chưa đặt (vd: 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Nhập đầu số, phân tách bằng dấu phẩy hoặc xuống dòng (vd: 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">Danh sách trắng VIP</string>
+    <string name="zo_vip_whitelist_summary_empty">Liên hệ luôn được bỏ qua chặn cuộc gọi cục bộ</string>
+    <string name="zo_vip_whitelist_hint">Nhập số điện thoại VIP, phân tách bằng dấu phẩy hoặc xuống dòng</string>
+    <string name="zo_list_count_summary">Đã đặt %1$d</string>
+    <string name="zo_cat_productivity">Bàn phím số &amp; năng suất</string>
+    <string name="zo_speed_dial_title">Phím quay số nhanh (2–9)</string>
+    <string name="zo_speed_dial_summary">Nhấn giữ số 2–9 trên bàn phím để gọi nhanh</string>
+    <string name="zo_speed_dial_key_label">Phím %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Chưa đặt</string>
+    <string name="zo_speed_dial_edit_title">Đặt quay số nhanh cho phím %1$d</string>
+    <string name="zo_speed_dial_edit_hint">Số điện thoại (để trống để xóa)</string>
+    <string name="zo_menu_whatsapp">Mở trong WhatsApp</string>
+    <string name="zo_menu_telegram">Mở trong Telegram</string>
+    <string name="zo_menu_call_notes">Ghi chú cuộc gọi</string>
+    <string name="zo_direct_chat_invalid_number">Hãy nhập số điện thoại hợp lệ trước</string>
+    <string name="zo_whatsapp_not_found">Không có WhatsApp hoặc trình duyệt</string>
+    <string name="zo_telegram_not_found">Không có Telegram hoặc trình duyệt</string>
+    <string name="zo_call_notes_button">Ghi chú nhanh</string>
+    <string name="zo_call_notes_title">Ghi chú · %1$s</string>
+    <string name="zo_call_notes_hint">Viết ghi chú nhanh (số tài khoản, địa chỉ, lời nhắc)…</string>
+    <string name="zo_call_notes_saved">Đã lưu ghi chú cuộc gọi</string>
+    <string name="zo_call_notes_no_number">Không có số điện thoại để ghi chú</string>
+    <string name="zo_cat_appearance">Giao diện</string>
+    <string name="zo_ui_style_title">Kiểu hiển thị Điện thoại</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">Đen tuyền AMOLED</string>
+    <string name="zo_amoled_dark_summary">Theo Cài đặt › Giao diện tối › Đen tuyền</string>
+    <string name="zo_header_phone">Điện thoại</string>
+    <string name="zo_shield_pill">Lá chắn</string>
+    <string name="zo_shield_pill_desc">Lá chắn chặn rác &amp; phòng gọi ZeroOne</string>
+    <string name="zo_vault_pill_desc">Ghi âm cuộc gọi &amp; kho riêng ZeroOne</string>
+    <string name="zo_search_hint">Tìm cuộc gọi, ghi chú, số…</string>
+    <string name="zo_tab_recents">Gần đây</string>
+    <string name="zo_tab_vault">Kho riêng</string>
+    <string name="zo_vip_section_title">Quay số nhanh VIP</string>
+    <string name="zo_vip_tap_to_call">Nhấn để gọi</string>
+    <string name="zo_vip_add_label">Thêm VIP</string>
+    <string name="zo_vip_slot_picker_title">Gán quay số nhanh VIP (2–9)</string>
+    <string name="zo_vip_speed_label">Nhanh %1$d</string>
+    <string name="zo_filter_all">Tất cả</string>
+    <string name="zo_filter_missed">Nhỡ</string>
+    <string name="zo_filter_incoming">Đến</string>
+    <string name="zo_filter_outgoing">Đi</string>
+    <string name="zo_filter_recordings">Đã ghi âm</string>
+    <string name="zo_filter_blocked">Đã chặn</string>
+    <string name="zo_filter_notes">Ghi chú</string>
+    <string name="zo_day_count_one">1 cuộc gọi</string>
+    <string name="zo_day_count_many">%1$d cuộc gọi</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">RÁC</string>
+    <string name="zo_note_prefix">Ghi chú: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Ghi chú</string>
+    <string name="zo_quick_block">Chặn</string>
+    <string name="zo_quick_unblock">Cho phép</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Chi tiết</string>
+    <string name="zo_quick_save_contact">Thêm liên hệ</string>
+    <string name="zo_dialpad_empty_hint">Nhấn số hoặc giữ 2–9 để quay số nhanh</string>
+    <string name="zo_dialpad_call_btn">Gọi</string>
+    <string name="zo_dialpad_new_contact">Liên hệ mới (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Kho cuộc gọi</string>
+    <string name="zo_vault_hero_subtitle">%1$d bản ghi · Tự động ghi âm: %2$s</string>
+    <string name="zo_vault_open_studio">Phòng gọi</string>
+    <string name="zo_cat_local_voicemail">Thư thoại cục bộ (trên máy)</string>
+    <string name="zo_vm_enabled_title">Bật thư thoại cục bộ</string>
+    <string name="zo_vm_enabled_summary">Trả lời cuộc gọi nhỡ trên máy, phát lời chào và ghi lại tin nhắn của người gọi ngay trên máy mà không cần thư thoại của nhà mạng</string>
+    <string name="zo_vm_delay_title">Thời gian chờ trả lời</string>
+    <string name="zo_vm_max_dur_title">Thời lượng tin nhắn tối đa</string>
+    <string name="zo_vm_greeting_title">Lời chào</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Lời chào bằng giọng tự ghi</string>
+    <string name="zo_vm_open_inbox_title">Hộp thư thoại cục bộ</string>
+    <string name="zo_vm_open_inbox_summary">Nghe tin nhắn thoại đã lưu trên máy</string>
+    <string name="zo_vm_default_greeting_text">Xin chào, hiện tôi không thể nghe máy. Vui lòng để lại lời nhắn sau tiếng bíp.</string>
+    <string name="zo_vm_send_btn">🎙 Thư thoại</string>
+    <string name="zo_vm_live_greeting">🎙 Đang phát lời chào…</string>
+    <string name="zo_vm_live_recording">🎙 Đang ghi thư thoại · %1$d giây</string>
+    <string name="zo_vm_pickup_btn">Nghe máy</string>
+    <string name="zo_vm_channel_name">Thư thoại cục bộ</string>
+    <string name="zo_vm_unknown_caller">Người gọi không xác định</string>
+    <string name="zo_vm_notif_title">Thư thoại mới từ %1$s</string>
+    <string name="zo_vm_notif_body">%1$d giây · Nhấn để nghe trong Kho cuộc gọi</string>
+    <string name="zo_vm_greeting_mode_tts">Lời chào chuyển văn bản thành giọng nói</string>
+    <string name="zo_vm_greeting_mode_custom">Ghi giọng của tôi</string>
+    <string name="zo_vm_greeting_text_label">Văn bản lời chào (TTS ngoại tuyến):</string>
+    <string name="zo_vm_record_greeting">Ghi</string>
+    <string name="zo_vm_stop_recording">Dừng</string>
+    <string name="zo_vm_preview_greeting">Nghe thử</string>
+    <string name="zo_vm_custom_greeting_saved">Đã lưu lời chào bằng giọng của bạn</string>
+    <string name="zo_vm_no_custom_greeting">Chưa ghi giọng tùy chỉnh nào</string>
+    <string name="zo_vm_synthesizing_tts">Đang chuẩn bị lời chào TTS…</string>
+    <string name="zo_vm_mic_permission_needed">Cần quyền micrô để ghi lời chào</string>
+    <string name="zo_vault_tab_recordings">Bản ghi</string>
+    <string name="zo_vault_tab_voicemails">Thư thoại (%1$d)</string>
+    <string name="zo_vm_empty">Chưa có thư thoại cục bộ nào. Bật thư thoại cục bộ trong cài đặt Phòng gọi.</string>
+    <string name="zo_vm_hero_subtitle">%1$d thư thoại · %2$d chưa nghe · Trên máy</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Chỉ nút thủ công</item>
+        <item>Sau 10 giây</item>
+        <item>Sau 15 giây</item>
+        <item>Sau 20 giây</item>
+        <item>Sau 30 giây</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 giây</item>
+        <item>60 giây</item>
+        <item>90 giây</item>
+        <item>120 giây</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Gọi</string>
+    <string name="zo_incall_end_call">Kết thúc cuộc gọi</string>
+    <string name="zo_incall_add_note_hint">Nhấn để thêm ghi chú nhanh</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Hoán đổi</string>
+</resources>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ميزات ZeroOne</string>
+    <string name="zo_features_summary">تسجيل ذكي، وفلاش للتنبيه، ومكبر صوت تلقائي، ومكافحة الإزعاج، والاتصال السريع</string>
+    <string name="zo_recordings_title">تسجيلات المكالمات</string>
+    <string name="zo_recordings_summary">الاستماع إلى المكالمات المسجّلة أو مشاركتها أو إدارتها</string>
+    <string name="zo_recordings_empty">لا توجد تسجيلات مكالمات بعد</string>
+    <string name="zo_recordings_play_error">تعذّر تشغيل التسجيل</string>
+    <string name="zo_recordings_delete_confirm">هل تريد حذف التسجيل %1$s؟</string>
+    <string name="zo_play">تشغيل</string>
+    <string name="zo_pause">إيقاف مؤقت</string>
+    <string name="zo_share">مشاركة</string>
+    <string name="zo_delete">حذف</string>
+    <string name="zo_save">حفظ</string>
+    <string name="zo_copy">نسخ</string>
+    <string name="zo_copied">تم النسخ إلى الحافظة</string>
+    <string name="zo_clear">مسح</string>
+    <string name="zo_cat_recording">تسجيل المكالمات Pro</string>
+    <string name="zo_auto_record_mode_title">قاعدة التسجيل التلقائي</string>
+    <string name="zo_auto_record_filter_title">أرقام فلتر التسجيل</string>
+    <string name="zo_auto_record_filter_summary_empty">لم يتم ضبط أرقام (تُستخدم في وضعي المحددة / باستثناء)</string>
+    <string name="zo_auto_record_filter_hint">أدخل الأرقام مفصولة بفواصل أو أسطر جديدة</string>
+    <string name="zo_record_retention_title">حذف التسجيلات القديمة تلقائيًا</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>كل المكالمات</item>
+        <item>الأرقام غير المعروفة فقط (غير جهات الاتصال)</item>
+        <item>جهات الاتصال المحفوظة فقط</item>
+        <item>الأرقام المحددة فقط</item>
+        <item>الكل باستثناء الأرقام المحددة</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>أبدًا</item>
+        <item>بعد 7 أيام</item>
+        <item>بعد 30 يومًا</item>
+        <item>بعد 90 يومًا</item>
+    </string-array>
+    <string name="zo_cat_incall">التحكم الذكي أثناء المكالمة</string>
+    <string name="zo_flash_on_ring_title">تشغيل الكشاف عند الرنين</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>إيقاف</item>
+        <item>دائمًا</item>
+        <item>في الوضع الصامت والاهتزاز فقط</item>
+        <item>عند إيقاف الشاشة فقط</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">مكبر صوت تلقائي حسب القرب</string>
+    <string name="zo_auto_speaker_summary">التبديل إلى مكبر الصوت عند إبعاد الهاتف عن الأذن والعودة إلى السماعة عند تقريبه (لا يعمل مع سماعات الرأس)</string>
+    <string name="zo_caller_announce_title">الإعلان عن اسم المتصل</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>إيقاف</item>
+        <item>سماعة الرأس والبلوتوث فقط</item>
+        <item>دائمًا</item>
+    </string-array>
+    <string name="zo_cat_antispam">مكافحة الإزعاج والحظر الذكي</string>
+    <string name="zo_block_private_title">حظر الأرقام الخاصة والمخفية</string>
+    <string name="zo_block_private_summary">رفض المكالمات الواردة بمعرّف متصل مخفي تلقائيًا</string>
+    <string name="zo_block_unknown_title">حظر الأرقام غير المعروفة</string>
+    <string name="zo_block_unknown_summary">رفض المتصلين غير المحفوظين في جهات الاتصال (يُسمح بتكرار الاتصال خلال 5 دقائق للطوارئ)</string>
+    <string name="zo_block_prefixes_title">بادئات الأرقام المحظورة</string>
+    <string name="zo_block_prefixes_summary_empty">لم يتم ضبط شيء (مثلًا 021508، 1500)</string>
+    <string name="zo_block_prefixes_hint">أدخل البادئات مفصولة بفواصل أو أسطر جديدة (مثلًا 021508، 1500)</string>
+    <string name="zo_vip_whitelist_title">أرقام القائمة البيضاء VIP</string>
+    <string name="zo_vip_whitelist_summary_empty">جهات اتصال تتجاوز دائمًا حظر المكالمات المحلي</string>
+    <string name="zo_vip_whitelist_hint">أدخل أرقام VIP مفصولة بفواصل أو أسطر جديدة</string>
+    <string name="zo_list_count_summary">تم ضبط %1$d</string>
+    <string name="zo_cat_productivity">لوحة الاتصال والإنتاجية</string>
+    <string name="zo_speed_dial_title">مفاتيح الاتصال السريع (2–9)</string>
+    <string name="zo_speed_dial_summary">اضغط مطولًا على الأرقام 2–9 في لوحة الاتصال للاتصال بسرعة</string>
+    <string name="zo_speed_dial_key_label">المفتاح %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">غير مضبوط</string>
+    <string name="zo_speed_dial_edit_title">ضبط الاتصال السريع للمفتاح %1$d</string>
+    <string name="zo_speed_dial_edit_hint">رقم الهاتف (اتركه فارغًا للمسح)</string>
+    <string name="zo_menu_whatsapp">فتح في WhatsApp</string>
+    <string name="zo_menu_telegram">فتح في Telegram</string>
+    <string name="zo_menu_call_notes">ملاحظات المكالمة</string>
+    <string name="zo_direct_chat_invalid_number">أدخل رقم هاتف صالحًا أولًا</string>
+    <string name="zo_whatsapp_not_found">WhatsApp أو المتصفح غير متاح</string>
+    <string name="zo_telegram_not_found">Telegram أو المتصفح غير متاح</string>
+    <string name="zo_call_notes_button">ملاحظات سريعة</string>
+    <string name="zo_call_notes_title">ملاحظات · %1$s</string>
+    <string name="zo_call_notes_hint">اكتب ملاحظة سريعة (رقم حساب، عنوان، تذكير)…</string>
+    <string name="zo_call_notes_saved">تم حفظ ملاحظة المكالمة</string>
+    <string name="zo_call_notes_no_number">لا يتوفر رقم هاتف للملاحظات</string>
+    <string name="zo_cat_appearance">المظهر</string>
+    <string name="zo_ui_style_title">النمط المرئي للهاتف</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">أسود نقي AMOLED</string>
+    <string name="zo_amoled_dark_summary">يتبع الإعدادات › المظهر الداكن › أسود نقي</string>
+    <string name="zo_header_phone">الهاتف</string>
+    <string name="zo_shield_pill">الحماية</string>
+    <string name="zo_shield_pill_desc">حماية من الإزعاج واستوديو مكالمات ZeroOne</string>
+    <string name="zo_vault_pill_desc">تسجيلات المكالمات وخزنة ZeroOne</string>
+    <string name="zo_search_hint">البحث في المكالمات والملاحظات والأرقام…</string>
+    <string name="zo_tab_recents">الأخيرة</string>
+    <string name="zo_tab_vault">الخزنة</string>
+    <string name="zo_vip_section_title">الاتصال السريع VIP</string>
+    <string name="zo_vip_tap_to_call">انقر للاتصال</string>
+    <string name="zo_vip_add_label">إضافة VIP</string>
+    <string name="zo_vip_slot_picker_title">تعيين اتصال سريع VIP (2–9)</string>
+    <string name="zo_vip_speed_label">سريع %1$d</string>
+    <string name="zo_filter_all">الكل</string>
+    <string name="zo_filter_missed">الفائتة</string>
+    <string name="zo_filter_incoming">الواردة</string>
+    <string name="zo_filter_outgoing">الصادرة</string>
+    <string name="zo_filter_recordings">المسجّلة</string>
+    <string name="zo_filter_blocked">المحظورة</string>
+    <string name="zo_filter_notes">الملاحظات</string>
+    <string name="zo_day_count_one">مكالمة واحدة</string>
+    <string name="zo_day_count_many">%1$d مكالمة</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">مزعج</string>
+    <string name="zo_note_prefix">ملاحظة: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">ملاحظة</string>
+    <string name="zo_quick_block">حظر</string>
+    <string name="zo_quick_unblock">سماح</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">التفاصيل</string>
+    <string name="zo_quick_save_contact">إضافة جهة اتصال</string>
+    <string name="zo_dialpad_empty_hint">انقر على الأرقام أو اضغط مطولًا على 2–9 للاتصال السريع</string>
+    <string name="zo_dialpad_call_btn">اتصال</string>
+    <string name="zo_dialpad_new_contact">جهة اتصال جديدة (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">خزنة المكالمات</string>
+    <string name="zo_vault_hero_subtitle">%1$d تسجيل · التسجيل التلقائي: %2$s</string>
+    <string name="zo_vault_open_studio">الاستوديو</string>
+    <string name="zo_cat_local_voicemail">البريد الصوتي المحلي (على الجهاز)</string>
+    <string name="zo_vm_enabled_title">تفعيل البريد الصوتي المحلي</string>
+    <string name="zo_vm_enabled_summary">الرد على المكالمات الفائتة على الجهاز وتشغيل رسالة ترحيب وتسجيل رسائل المتصلين محليًا دون بريد المشغّل الصوتي</string>
+    <string name="zo_vm_delay_title">مهلة الرد</string>
+    <string name="zo_vm_max_dur_title">أقصى مدة للرسالة</string>
+    <string name="zo_vm_greeting_title">رسالة الترحيب</string>
+    <string name="zo_vm_greeting_summary_tts">تحويل النص إلى كلام: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">رسالة ترحيب مسجّلة بصوتك</string>
+    <string name="zo_vm_open_inbox_title">صندوق البريد الصوتي المحلي</string>
+    <string name="zo_vm_open_inbox_summary">الاستماع إلى الرسائل الصوتية المحفوظة على الجهاز</string>
+    <string name="zo_vm_default_greeting_text">مرحبًا، لا يمكنني الرد الآن. يُرجى ترك رسالة بعد الصافرة.</string>
+    <string name="zo_vm_send_btn">🎙 بريد صوتي</string>
+    <string name="zo_vm_live_greeting">🎙 جارٍ تشغيل رسالة الترحيب…</string>
+    <string name="zo_vm_live_recording">🎙 جارٍ تسجيل الرسالة · %1$d ث</string>
+    <string name="zo_vm_pickup_btn">رد</string>
+    <string name="zo_vm_channel_name">الرسائل الصوتية المحلية</string>
+    <string name="zo_vm_unknown_caller">متصل غير معروف</string>
+    <string name="zo_vm_notif_title">رسالة صوتية جديدة من %1$s</string>
+    <string name="zo_vm_notif_body">%1$d ث · انقر للاستماع في خزنة المكالمات</string>
+    <string name="zo_vm_greeting_mode_tts">ترحيب بتحويل النص إلى كلام</string>
+    <string name="zo_vm_greeting_mode_custom">تسجيل صوتي بنفسي</string>
+    <string name="zo_vm_greeting_text_label">نص الترحيب المنطوق (تحويل النص إلى كلام دون اتصال):</string>
+    <string name="zo_vm_record_greeting">تسجيل</string>
+    <string name="zo_vm_stop_recording">إيقاف</string>
+    <string name="zo_vm_preview_greeting">معاينة</string>
+    <string name="zo_vm_custom_greeting_saved">تم حفظ رسالة الترحيب الصوتية</string>
+    <string name="zo_vm_no_custom_greeting">لم يتم تسجيل صوت مخصص بعد</string>
+    <string name="zo_vm_synthesizing_tts">جارٍ تجهيز رسالة الترحيب…</string>
+    <string name="zo_vm_mic_permission_needed">يلزم إذن الميكروفون لتسجيل رسالة الترحيب</string>
+    <string name="zo_vault_tab_recordings">التسجيلات</string>
+    <string name="zo_vault_tab_voicemails">الرسائل الصوتية (%1$d)</string>
+    <string name="zo_vm_empty">لا توجد رسائل صوتية محلية بعد. فعّل البريد الصوتي المحلي من إعدادات الاستوديو.</string>
+    <string name="zo_vm_hero_subtitle">%1$d رسالة صوتية · %2$d غير مسموعة · على الجهاز</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>الزر اليدوي فقط</item>
+        <item>بعد 10 ثوانٍ</item>
+        <item>بعد 15 ثانية</item>
+        <item>بعد 20 ثانية</item>
+        <item>بعد 30 ثانية</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 ثانية</item>
+        <item>60 ثانية</item>
+        <item>90 ثانية</item>
+        <item>120 ثانية</item>
+    </string-array>
+    <string name="zo_contact_call_desc">اتصال</string>
+    <string name="zo_incall_end_call">إنهاء المكالمة</string>
+    <string name="zo_incall_add_note_hint">انقر لإضافة ملاحظة سريعة</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">تبديل</string>
+</resources>

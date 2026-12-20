@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">Ciri ZeroOne</string>
+    <string name="zo_features_summary">Rakaman pintar, amaran denyar, pembesar suara automatik, anti-spam &amp; dail laju</string>
+    <string name="zo_recordings_title">Rakaman panggilan</string>
+    <string name="zo_recordings_summary">Dengar, kongsi atau urus panggilan yang dirakam</string>
+    <string name="zo_recordings_empty">Belum ada rakaman panggilan</string>
+    <string name="zo_recordings_play_error">Tidak dapat memainkan rakaman</string>
+    <string name="zo_recordings_delete_confirm">Padam rakaman %1$s?</string>
+    <string name="zo_play">Main</string>
+    <string name="zo_pause">Jeda</string>
+    <string name="zo_share">Kongsi</string>
+    <string name="zo_delete">Padam</string>
+    <string name="zo_save">Simpan</string>
+    <string name="zo_copy">Salin</string>
+    <string name="zo_copied">Disalin ke papan keratan</string>
+    <string name="zo_clear">Kosongkan</string>
+    <string name="zo_cat_recording">Rakaman panggilan pro</string>
+    <string name="zo_auto_record_mode_title">Peraturan rakam automatik</string>
+    <string name="zo_auto_record_filter_title">Nombor penapis rakaman</string>
+    <string name="zo_auto_record_filter_summary_empty">Tiada nombor ditetapkan (digunakan untuk mod Dipilih / Kecuali)</string>
+    <string name="zo_auto_record_filter_hint">Masukkan nombor dipisahkan dengan koma atau baris baharu</string>
+    <string name="zo_record_retention_title">Padam rakaman lama secara automatik</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>Semua panggilan</item>
+        <item>Nombor tidak dikenali sahaja (bukan kenalan)</item>
+        <item>Kenalan yang disimpan sahaja</item>
+        <item>Nombor yang dipilih sahaja</item>
+        <item>Semua kecuali nombor yang dipilih</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>Jangan sekali-kali</item>
+        <item>Selepas 7 hari</item>
+        <item>Selepas 30 hari</item>
+        <item>Selepas 90 hari</item>
+    </string-array>
+    <string name="zo_cat_incall">Kawalan pintar semasa panggilan</string>
+    <string name="zo_flash_on_ring_title">Lampu suluh semasa berdering</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>Mati</item>
+        <item>Sentiasa</item>
+        <item>Senyap &amp; getar sahaja</item>
+        <item>Skrin mati sahaja</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">Pembesar suara automatik dengan kedekatan</string>
+    <string name="zo_auto_speaker_summary">Tukar ke pembesar suara apabila jauh dari telinga dan kembali ke alat dengar apabila dekat (kecuali set kepala)</string>
+    <string name="zo_caller_announce_title">Pengumum nama pemanggil</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>Mati</item>
+        <item>Set kepala &amp; Bluetooth sahaja</item>
+        <item>Sentiasa</item>
+    </string-array>
+    <string name="zo_cat_antispam">Anti-spam &amp; sekatan pintar</string>
+    <string name="zo_block_private_title">Sekat nombor peribadi &amp; tersembunyi</string>
+    <string name="zo_block_private_summary">Tolak panggilan masuk dengan ID pemanggil tersembunyi secara automatik</string>
+    <string name="zo_block_unknown_title">Sekat bukan kenalan yang tidak dikenali</string>
+    <string name="zo_block_unknown_summary">Tolak pemanggil yang tidak disimpan dalam Kenalan (benarkan panggilan berulang dalam 5 minit untuk kecemasan)</string>
+    <string name="zo_block_prefixes_title">Awalan nombor yang disekat</string>
+    <string name="zo_block_prefixes_summary_empty">Tiada ditetapkan (cth. 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">Masukkan awalan dipisahkan dengan koma atau baris baharu (cth. 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">Nombor senarai putih VIP</string>
+    <string name="zo_vip_whitelist_summary_empty">Kenalan yang sentiasa melepasi sekatan panggilan setempat</string>
+    <string name="zo_vip_whitelist_hint">Masukkan nombor telefon VIP dipisahkan dengan koma atau baris baharu</string>
+    <string name="zo_list_count_summary">%1$d ditetapkan</string>
+    <string name="zo_cat_productivity">Pad dail &amp; produktiviti</string>
+    <string name="zo_speed_dial_title">Kekunci dail laju (2–9)</string>
+    <string name="zo_speed_dial_summary">Tekan lama digit 2–9 pada pad dail untuk memanggil dengan pantas</string>
+    <string name="zo_speed_dial_key_label">Kekunci %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">Tidak ditetapkan</string>
+    <string name="zo_speed_dial_edit_title">Tetapkan dail laju untuk kekunci %1$d</string>
+    <string name="zo_speed_dial_edit_hint">Nombor telefon (biarkan kosong untuk dikosongkan)</string>
+    <string name="zo_menu_whatsapp">Buka dalam WhatsApp</string>
+    <string name="zo_menu_telegram">Buka dalam Telegram</string>
+    <string name="zo_menu_call_notes">Nota panggilan</string>
+    <string name="zo_direct_chat_invalid_number">Masukkan nombor telefon yang sah dahulu</string>
+    <string name="zo_whatsapp_not_found">WhatsApp atau penyemak imbas tidak tersedia</string>
+    <string name="zo_telegram_not_found">Telegram atau penyemak imbas tidak tersedia</string>
+    <string name="zo_call_notes_button">Nota pantas</string>
+    <string name="zo_call_notes_title">Nota · %1$s</string>
+    <string name="zo_call_notes_hint">Tulis nota pantas (nombor akaun, alamat, peringatan)…</string>
+    <string name="zo_call_notes_saved">Nota panggilan disimpan</string>
+    <string name="zo_call_notes_no_number">Tiada nombor telefon tersedia untuk nota</string>
+    <string name="zo_cat_appearance">Penampilan visual</string>
+    <string name="zo_ui_style_title">Gaya visual Telefon</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">Hitam tulen AMOLED</string>
+    <string name="zo_amoled_dark_summary">Mengikut Tetapan › Tema gelap › Hitam tulen</string>
+    <string name="zo_header_phone">Telefon</string>
+    <string name="zo_shield_pill">Perisai</string>
+    <string name="zo_shield_pill_desc">Perisai anti-spam &amp; studio panggilan ZeroOne</string>
+    <string name="zo_vault_pill_desc">Rakaman panggilan &amp; peti besi ZeroOne</string>
+    <string name="zo_search_hint">Cari panggilan, nota, nombor…</string>
+    <string name="zo_tab_recents">Terbaharu</string>
+    <string name="zo_tab_vault">Peti Besi</string>
+    <string name="zo_vip_section_title">Dail Laju VIP</string>
+    <string name="zo_vip_tap_to_call">Ketik untuk memanggil</string>
+    <string name="zo_vip_add_label">Tambah VIP</string>
+    <string name="zo_vip_slot_picker_title">Tetapkan Dail Laju VIP (2–9)</string>
+    <string name="zo_vip_speed_label">Laju %1$d</string>
+    <string name="zo_filter_all">Semua</string>
+    <string name="zo_filter_missed">Terlepas</string>
+    <string name="zo_filter_incoming">Masuk</string>
+    <string name="zo_filter_outgoing">Keluar</string>
+    <string name="zo_filter_recordings">Dirakam</string>
+    <string name="zo_filter_blocked">Disekat</string>
+    <string name="zo_filter_notes">Nota</string>
+    <string name="zo_day_count_one">1 panggilan</string>
+    <string name="zo_day_count_many">%1$d panggilan</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">SPAM</string>
+    <string name="zo_note_prefix">Nota: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">Nota</string>
+    <string name="zo_quick_block">Sekat</string>
+    <string name="zo_quick_unblock">Benarkan</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">Butiran</string>
+    <string name="zo_quick_save_contact">Tambah Kenalan</string>
+    <string name="zo_dialpad_empty_hint">Ketik digit atau tahan 2–9 untuk Dail Laju</string>
+    <string name="zo_dialpad_call_btn">Panggil</string>
+    <string name="zo_dialpad_new_contact">Kenalan baharu (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">Peti Besi Panggilan</string>
+    <string name="zo_vault_hero_subtitle">%1$d rakaman · Rakam automatik: %2$s</string>
+    <string name="zo_vault_open_studio">Studio</string>
+    <string name="zo_cat_local_voicemail">Mel Suara Setempat (Pada Peranti)</string>
+    <string name="zo_vm_enabled_title">Dayakan Mel Suara Setempat</string>
+    <string name="zo_vm_enabled_summary">Jawab panggilan terlepas pada peranti, mainkan ucapan dan rakam mesej pemanggil secara setempat tanpa mel suara pembawa</string>
+    <string name="zo_vm_delay_title">Lengah Jawapan</string>
+    <string name="zo_vm_max_dur_title">Tempoh Maksimum Mesej</string>
+    <string name="zo_vm_greeting_title">Mesej Ucapan</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">Ucapan suara rakaman sendiri</string>
+    <string name="zo_vm_open_inbox_title">Peti Masuk Mel Suara Setempat</string>
+    <string name="zo_vm_open_inbox_summary">Dengar mesej mel suara yang disimpan pada peranti</string>
+    <string name="zo_vm_default_greeting_text">Helo, saya tidak dapat menjawab panggilan anda sekarang. Sila tinggalkan mesej selepas bunyi bip.</string>
+    <string name="zo_vm_send_btn">🎙 Mel suara</string>
+    <string name="zo_vm_live_greeting">🎙 Memainkan ucapan mel suara…</string>
+    <string name="zo_vm_live_recording">🎙 Merakam mel suara · %1$d s</string>
+    <string name="zo_vm_pickup_btn">Angkat</string>
+    <string name="zo_vm_channel_name">Mel Suara Setempat</string>
+    <string name="zo_vm_unknown_caller">Pemanggil Tidak Dikenali</string>
+    <string name="zo_vm_notif_title">Mel suara baharu daripada %1$s</string>
+    <string name="zo_vm_notif_body">%1$d s · Ketik untuk mendengar dalam Peti Besi Panggilan</string>
+    <string name="zo_vm_greeting_mode_tts">Ucapan Teks-ke-Pertuturan</string>
+    <string name="zo_vm_greeting_mode_custom">Rakam Suara Saya Sendiri</string>
+    <string name="zo_vm_greeting_text_label">Teks ucapan yang dituturkan (TTS luar talian):</string>
+    <string name="zo_vm_record_greeting">Rakam</string>
+    <string name="zo_vm_stop_recording">Berhenti</string>
+    <string name="zo_vm_preview_greeting">Pratonton</string>
+    <string name="zo_vm_custom_greeting_saved">Ucapan suara tersuai disimpan</string>
+    <string name="zo_vm_no_custom_greeting">Belum ada suara tersuai dirakam</string>
+    <string name="zo_vm_synthesizing_tts">Menyediakan ucapan TTS…</string>
+    <string name="zo_vm_mic_permission_needed">Kebenaran mikrofon diperlukan untuk merakam ucapan</string>
+    <string name="zo_vault_tab_recordings">Rakaman</string>
+    <string name="zo_vault_tab_voicemails">Mel suara (%1$d)</string>
+    <string name="zo_vm_empty">Belum ada mel suara setempat. Dayakan Mel Suara Setempat dalam tetapan Studio.</string>
+    <string name="zo_vm_hero_subtitle">%1$d mel suara · %2$d belum dibaca · Pada peranti</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>Butang manual sahaja</item>
+        <item>Selepas 10 saat</item>
+        <item>Selepas 15 saat</item>
+        <item>Selepas 20 saat</item>
+        <item>Selepas 30 saat</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 saat</item>
+        <item>60 saat</item>
+        <item>90 saat</item>
+        <item>120 saat</item>
+    </string-array>
+    <string name="zo_contact_call_desc">Panggil</string>
+    <string name="zo_incall_end_call">Tamatkan panggilan</string>
+    <string name="zo_incall_add_note_hint">Ketik untuk menambah nota pantas</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">Tukar</string>
+</resources>

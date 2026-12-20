@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne सुविधाएं</string>
+    <string name="zo_features_summary">स्मार्ट रिकॉर्डिंग, फ़्लैश अलर्ट, ऑटो-स्पीकर, एंटी-स्पैम और स्पीड डायल</string>
+    <string name="zo_recordings_title">कॉल रिकॉर्डिंग</string>
+    <string name="zo_recordings_summary">रिकॉर्ड की गई कॉल सुनें, शेयर करें या मैनेज करें</string>
+    <string name="zo_recordings_empty">अभी कोई कॉल रिकॉर्डिंग नहीं है</string>
+    <string name="zo_recordings_play_error">रिकॉर्डिंग नहीं चल सकी</string>
+    <string name="zo_recordings_delete_confirm">रिकॉर्डिंग %1$s मिटाएं?</string>
+    <string name="zo_play">चलाएं</string>
+    <string name="zo_pause">रोकें</string>
+    <string name="zo_share">शेयर करें</string>
+    <string name="zo_delete">मिटाएं</string>
+    <string name="zo_save">सेव करें</string>
+    <string name="zo_copy">कॉपी करें</string>
+    <string name="zo_copied">क्लिपबोर्ड पर कॉपी किया गया</string>
+    <string name="zo_clear">साफ़ करें</string>
+    <string name="zo_cat_recording">कॉल रिकॉर्डिंग प्रो</string>
+    <string name="zo_auto_record_mode_title">ऑटो-रिकॉर्ड नियम</string>
+    <string name="zo_auto_record_filter_title">रिकॉर्डिंग फ़िल्टर नंबर</string>
+    <string name="zo_auto_record_filter_summary_empty">कोई नंबर सेट नहीं (चुने गए / छोड़कर मोड में इस्तेमाल होता है)</string>
+    <string name="zo_auto_record_filter_hint">नंबरों को कॉमा या नई लाइन से अलग करके डालें</string>
+    <string name="zo_record_retention_title">पुरानी रिकॉर्डिंग अपने-आप मिटाएं</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>सभी कॉल</item>
+        <item>सिर्फ़ अनजान नंबर (संपर्कों से बाहर)</item>
+        <item>सिर्फ़ सेव किए गए संपर्क</item>
+        <item>सिर्फ़ चुने गए नंबर</item>
+        <item>चुने गए नंबरों को छोड़कर सभी</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>कभी नहीं</item>
+        <item>7 दिन बाद</item>
+        <item>30 दिन बाद</item>
+        <item>90 दिन बाद</item>
+    </string-array>
+    <string name="zo_cat_incall">कॉल के दौरान स्मार्ट कंट्रोल</string>
+    <string name="zo_flash_on_ring_title">रिंग पर फ़्लैशलाइट</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>बंद</item>
+        <item>हमेशा</item>
+        <item>सिर्फ़ साइलेंट और वाइब्रेट पर</item>
+        <item>सिर्फ़ स्क्रीन बंद होने पर</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">प्रॉक्सिमिटी से ऑटो-स्पीकर</string>
+    <string name="zo_auto_speaker_summary">कान से दूर होने पर स्पीकर और पास आने पर ईयरपीस चालू करें (हेडसेट पर नहीं)</string>
+    <string name="zo_caller_announce_title">कॉलर का नाम बोलना</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>बंद</item>
+        <item>सिर्फ़ हेडसेट और ब्लूटूथ</item>
+        <item>हमेशा</item>
+    </string-array>
+    <string name="zo_cat_antispam">एंटी-स्पैम और स्मार्ट ब्लॉकिंग</string>
+    <string name="zo_block_private_title">प्राइवेट और छिपे नंबर ब्लॉक करें</string>
+    <string name="zo_block_private_summary">छिपी कॉलर आईडी वाली कॉल अपने-आप अस्वीकार करें</string>
+    <string name="zo_block_unknown_title">संपर्कों से बाहर के अनजान नंबर ब्लॉक करें</string>
+    <string name="zo_block_unknown_summary">जो संपर्कों में सेव नहीं हैं उनकी कॉल अस्वीकार करें (आपात स्थिति के लिए 5 मिनट में दोबारा कॉल की अनुमति)</string>
+    <string name="zo_block_prefixes_title">ब्लॉक किए गए नंबर प्रीफ़िक्स</string>
+    <string name="zo_block_prefixes_summary_empty">कुछ सेट नहीं (जैसे 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">प्रीफ़िक्स को कॉमा या नई लाइन से अलग करके डालें (जैसे 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">VIP व्हाइटलिस्ट नंबर</string>
+    <string name="zo_vip_whitelist_summary_empty">ऐसे संपर्क जिन पर लोकल कॉल ब्लॉकिंग कभी लागू नहीं होती</string>
+    <string name="zo_vip_whitelist_hint">VIP फ़ोन नंबरों को कॉमा या नई लाइन से अलग करके डालें</string>
+    <string name="zo_list_count_summary">%1$d सेट हैं</string>
+    <string name="zo_cat_productivity">डायलपैड और प्रोडक्टिविटी</string>
+    <string name="zo_speed_dial_title">स्पीड डायल बटन (2–9)</string>
+    <string name="zo_speed_dial_summary">जल्दी कॉल करने के लिए डायलपैड पर 2–9 अंक दबाकर रखें</string>
+    <string name="zo_speed_dial_key_label">बटन %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">सेट नहीं है</string>
+    <string name="zo_speed_dial_edit_title">बटन %1$d के लिए स्पीड डायल सेट करें</string>
+    <string name="zo_speed_dial_edit_hint">फ़ोन नंबर (हटाने के लिए खाली छोड़ें)</string>
+    <string name="zo_menu_whatsapp">WhatsApp में खोलें</string>
+    <string name="zo_menu_telegram">Telegram में खोलें</string>
+    <string name="zo_menu_call_notes">कॉल नोट</string>
+    <string name="zo_direct_chat_invalid_number">पहले कोई मान्य फ़ोन नंबर डालें</string>
+    <string name="zo_whatsapp_not_found">WhatsApp या ब्राउज़र उपलब्ध नहीं है</string>
+    <string name="zo_telegram_not_found">Telegram या ब्राउज़र उपलब्ध नहीं है</string>
+    <string name="zo_call_notes_button">क्विक नोट</string>
+    <string name="zo_call_notes_title">नोट · %1$s</string>
+    <string name="zo_call_notes_hint">एक क्विक नोट लिखें (खाता नंबर, पता, रिमाइंडर)…</string>
+    <string name="zo_call_notes_saved">कॉल नोट सेव किया गया</string>
+    <string name="zo_call_notes_no_number">नोट के लिए कोई फ़ोन नंबर उपलब्ध नहीं है</string>
+    <string name="zo_cat_appearance">विज़ुअल रूप</string>
+    <string name="zo_ui_style_title">फ़ोन विज़ुअल स्टाइल</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED प्योर ब्लैक</string>
+    <string name="zo_amoled_dark_summary">सेटिंग › गहरे रंग वाली थीम › प्योर ब्लैक के हिसाब से</string>
+    <string name="zo_header_phone">फ़ोन</string>
+    <string name="zo_shield_pill">शील्ड</string>
+    <string name="zo_shield_pill_desc">एंटी-स्पैम शील्ड और ZeroOne कॉल स्टूडियो</string>
+    <string name="zo_vault_pill_desc">कॉल रिकॉर्डिंग और ZeroOne वॉल्ट</string>
+    <string name="zo_search_hint">कॉल, नोट, नंबर खोजें…</string>
+    <string name="zo_tab_recents">हाल ही के</string>
+    <string name="zo_tab_vault">वॉल्ट</string>
+    <string name="zo_vip_section_title">VIP स्पीड डायल</string>
+    <string name="zo_vip_tap_to_call">कॉल करने के लिए टैप करें</string>
+    <string name="zo_vip_add_label">VIP जोड़ें</string>
+    <string name="zo_vip_slot_picker_title">VIP स्पीड डायल असाइन करें (2–9)</string>
+    <string name="zo_vip_speed_label">स्पीड %1$d</string>
+    <string name="zo_filter_all">सभी</string>
+    <string name="zo_filter_missed">मिस्ड</string>
+    <string name="zo_filter_incoming">आने वाली</string>
+    <string name="zo_filter_outgoing">जाने वाली</string>
+    <string name="zo_filter_recordings">रिकॉर्ड की गई</string>
+    <string name="zo_filter_blocked">ब्लॉक की गई</string>
+    <string name="zo_filter_notes">नोट</string>
+    <string name="zo_day_count_one">1 कॉल</string>
+    <string name="zo_day_count_many">%1$d कॉल</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">स्पैम</string>
+    <string name="zo_note_prefix">नोट: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">नोट</string>
+    <string name="zo_quick_block">ब्लॉक करें</string>
+    <string name="zo_quick_unblock">अनुमति दें</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">ब्यौरा</string>
+    <string name="zo_quick_save_contact">संपर्क जोड़ें</string>
+    <string name="zo_dialpad_empty_hint">अंक टैप करें या स्पीड डायल के लिए 2–9 दबाकर रखें</string>
+    <string name="zo_dialpad_call_btn">कॉल करें</string>
+    <string name="zo_dialpad_new_contact">नया संपर्क (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">कॉल वॉल्ट</string>
+    <string name="zo_vault_hero_subtitle">%1$d रिकॉर्डिंग · ऑटो-रिकॉर्ड: %2$s</string>
+    <string name="zo_vault_open_studio">स्टूडियो</string>
+    <string name="zo_cat_local_voicemail">लोकल वॉइसमेल (डिवाइस पर)</string>
+    <string name="zo_vm_enabled_title">लोकल वॉइसमेल चालू करें</string>
+    <string name="zo_vm_enabled_summary">मिस्ड कॉल का जवाब डिवाइस पर दें, ग्रीटिंग चलाएं और कैरियर वॉइसमेल के बिना कॉलर के मैसेज लोकल रूप से रिकॉर्ड करें</string>
+    <string name="zo_vm_delay_title">जवाब देने में देरी</string>
+    <string name="zo_vm_max_dur_title">मैसेज की ज़्यादा से ज़्यादा अवधि</string>
+    <string name="zo_vm_greeting_title">ग्रीटिंग मैसेज</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">अपनी आवाज़ में रिकॉर्ड किया गया ग्रीटिंग</string>
+    <string name="zo_vm_open_inbox_title">लोकल वॉइसमेल इनबॉक्स</string>
+    <string name="zo_vm_open_inbox_summary">डिवाइस पर सेव किए गए वॉइसमेल सुनें</string>
+    <string name="zo_vm_default_greeting_text">नमस्ते, मैं अभी आपकी कॉल नहीं उठा सकता. कृपया बीप के बाद मैसेज छोड़ें.</string>
+    <string name="zo_vm_send_btn">🎙 वॉइसमेल</string>
+    <string name="zo_vm_live_greeting">🎙 वॉइसमेल ग्रीटिंग चल रहा है…</string>
+    <string name="zo_vm_live_recording">🎙 वॉइसमेल रिकॉर्ड हो रहा है · %1$d सेकंड</string>
+    <string name="zo_vm_pickup_btn">कॉल उठाएं</string>
+    <string name="zo_vm_channel_name">लोकल वॉइसमेल</string>
+    <string name="zo_vm_unknown_caller">अनजान कॉलर</string>
+    <string name="zo_vm_notif_title">%1$s से नया वॉइसमेल</string>
+    <string name="zo_vm_notif_body">%1$d सेकंड · कॉल वॉल्ट में सुनने के लिए टैप करें</string>
+    <string name="zo_vm_greeting_mode_tts">टेक्स्ट-टू-स्पीच ग्रीटिंग</string>
+    <string name="zo_vm_greeting_mode_custom">अपनी आवाज़ रिकॉर्ड करें</string>
+    <string name="zo_vm_greeting_text_label">बोला जाने वाला ग्रीटिंग टेक्स्ट (ऑफ़लाइन TTS):</string>
+    <string name="zo_vm_record_greeting">रिकॉर्ड करें</string>
+    <string name="zo_vm_stop_recording">रोकें</string>
+    <string name="zo_vm_preview_greeting">सुनकर देखें</string>
+    <string name="zo_vm_custom_greeting_saved">अपना वॉइस ग्रीटिंग सेव किया गया</string>
+    <string name="zo_vm_no_custom_greeting">अभी तक अपनी आवाज़ रिकॉर्ड नहीं की गई</string>
+    <string name="zo_vm_synthesizing_tts">TTS ग्रीटिंग तैयार हो रहा है…</string>
+    <string name="zo_vm_mic_permission_needed">ग्रीटिंग रिकॉर्ड करने के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है</string>
+    <string name="zo_vault_tab_recordings">रिकॉर्डिंग</string>
+    <string name="zo_vault_tab_voicemails">वॉइसमेल (%1$d)</string>
+    <string name="zo_vm_empty">अभी कोई लोकल वॉइसमेल नहीं है. स्टूडियो सेटिंग में लोकल वॉइसमेल चालू करें.</string>
+    <string name="zo_vm_hero_subtitle">%1$d वॉइसमेल · %2$d नहीं सुने गए · डिवाइस पर</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>सिर्फ़ मैन्युअल बटन</item>
+        <item>10 सेकंड बाद</item>
+        <item>15 सेकंड बाद</item>
+        <item>20 सेकंड बाद</item>
+        <item>30 सेकंड बाद</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 सेकंड</item>
+        <item>60 सेकंड</item>
+        <item>90 सेकंड</item>
+        <item>120 सेकंड</item>
+    </string-array>
+    <string name="zo_contact_call_desc">कॉल करें</string>
+    <string name="zo_incall_end_call">कॉल खत्म करें</string>
+    <string name="zo_incall_add_note_hint">क्विक नोट जोड़ने के लिए टैप करें</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">स्वैप करें</string>
+</resources>

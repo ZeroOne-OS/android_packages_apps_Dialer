@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ฟีเจอร์ ZeroOne</string>
+    <string name="zo_features_summary">บันทึกอัจฉริยะ แฟลชแจ้งเตือน ลำโพงอัตโนมัติ ป้องกันสแปม และโทรด่วน</string>
+    <string name="zo_recordings_title">การบันทึกการโทร</string>
+    <string name="zo_recordings_summary">ฟัง แชร์ หรือจัดการการโทรที่บันทึกไว้</string>
+    <string name="zo_recordings_empty">ยังไม่มีการบันทึกการโทร</string>
+    <string name="zo_recordings_play_error">เล่นการบันทึกไม่ได้</string>
+    <string name="zo_recordings_delete_confirm">ลบการบันทึก %1$s ไหม</string>
+    <string name="zo_play">เล่น</string>
+    <string name="zo_pause">หยุดชั่วคราว</string>
+    <string name="zo_share">แชร์</string>
+    <string name="zo_delete">ลบ</string>
+    <string name="zo_save">บันทึก</string>
+    <string name="zo_copy">คัดลอก</string>
+    <string name="zo_copied">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
+    <string name="zo_clear">ล้าง</string>
+    <string name="zo_cat_recording">บันทึกการโทร Pro</string>
+    <string name="zo_auto_record_mode_title">กฎการบันทึกอัตโนมัติ</string>
+    <string name="zo_auto_record_filter_title">หมายเลขสำหรับตัวกรองการบันทึก</string>
+    <string name="zo_auto_record_filter_summary_empty">ยังไม่ได้ตั้งค่าหมายเลข (ใช้กับโหมดที่เลือก / ยกเว้น)</string>
+    <string name="zo_auto_record_filter_hint">ป้อนหมายเลขโดยคั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่</string>
+    <string name="zo_record_retention_title">ลบการบันทึกเก่าอัตโนมัติ</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>ทุกสาย</item>
+        <item>เฉพาะหมายเลขที่ไม่รู้จัก (ไม่ใช่รายชื่อติดต่อ)</item>
+        <item>เฉพาะรายชื่อที่บันทึกไว้</item>
+        <item>เฉพาะหมายเลขที่เลือก</item>
+        <item>ทั้งหมดยกเว้นหมายเลขที่เลือก</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>ไม่ต้องลบ</item>
+        <item>หลังจาก 7 วัน</item>
+        <item>หลังจาก 30 วัน</item>
+        <item>หลังจาก 90 วัน</item>
+    </string-array>
+    <string name="zo_cat_incall">การควบคุมอัจฉริยะขณะโทร</string>
+    <string name="zo_flash_on_ring_title">ไฟฉายเมื่อมีสายเรียกเข้า</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>ปิด</item>
+        <item>ทุกครั้ง</item>
+        <item>เฉพาะโหมดปิดเสียงและสั่น</item>
+        <item>เฉพาะเมื่อปิดหน้าจอ</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">ลำโพงอัตโนมัติตามระยะใกล้</string>
+    <string name="zo_auto_speaker_summary">สลับเป็นลำโพงเมื่ออยู่ห่างหูและกลับเป็นหูฟังเมื่ออยู่ใกล้หู (ไม่ทำงานกับชุดหูฟัง)</string>
+    <string name="zo_caller_announce_title">อ่านชื่อผู้โทร</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>ปิด</item>
+        <item>เฉพาะชุดหูฟังและบลูทูธ</item>
+        <item>ทุกครั้ง</item>
+    </string-array>
+    <string name="zo_cat_antispam">ป้องกันสแปมและบล็อกอัจฉริยะ</string>
+    <string name="zo_block_private_title">บล็อกหมายเลขส่วนตัวและหมายเลขที่ซ่อน</string>
+    <string name="zo_block_private_summary">ปฏิเสธสายเรียกเข้าที่ซ่อนหมายเลขผู้โทรโดยอัตโนมัติ</string>
+    <string name="zo_block_unknown_title">บล็อกหมายเลขที่ไม่รู้จักซึ่งไม่ใช่รายชื่อติดต่อ</string>
+    <string name="zo_block_unknown_summary">ปฏิเสธผู้โทรที่ไม่ได้บันทึกในรายชื่อติดต่อ (อนุญาตให้โทรซ้ำภายใน 5 นาทีสำหรับเหตุฉุกเฉิน)</string>
+    <string name="zo_block_prefixes_title">คำนำหน้าหมายเลขที่บล็อก</string>
+    <string name="zo_block_prefixes_summary_empty">ยังไม่ได้ตั้งค่า (เช่น 021508, 1500)</string>
+    <string name="zo_block_prefixes_hint">ป้อนคำนำหน้าโดยคั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่ (เช่น 021508, 1500)</string>
+    <string name="zo_vip_whitelist_title">หมายเลขไวต์ลิสต์ VIP</string>
+    <string name="zo_vip_whitelist_summary_empty">รายชื่อติดต่อที่ข้ามการบล็อกสายในเครื่องเสมอ</string>
+    <string name="zo_vip_whitelist_hint">ป้อนหมายเลขโทรศัพท์ VIP โดยคั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่</string>
+    <string name="zo_list_count_summary">ตั้งค่าแล้ว %1$d รายการ</string>
+    <string name="zo_cat_productivity">แป้นโทรศัพท์และประสิทธิภาพ</string>
+    <string name="zo_speed_dial_title">ปุ่มโทรด่วน (2–9)</string>
+    <string name="zo_speed_dial_summary">กดตัวเลข 2–9 บนแป้นโทรศัพท์ค้างไว้เพื่อโทรอย่างรวดเร็ว</string>
+    <string name="zo_speed_dial_key_label">ปุ่ม %1$d: %2$s</string>
+    <string name="zo_speed_dial_empty">ยังไม่ได้ตั้งค่า</string>
+    <string name="zo_speed_dial_edit_title">ตั้งค่าโทรด่วนสำหรับปุ่ม %1$d</string>
+    <string name="zo_speed_dial_edit_hint">หมายเลขโทรศัพท์ (เว้นว่างไว้เพื่อล้าง)</string>
+    <string name="zo_menu_whatsapp">เปิดใน WhatsApp</string>
+    <string name="zo_menu_telegram">เปิดใน Telegram</string>
+    <string name="zo_menu_call_notes">โน้ตการโทร</string>
+    <string name="zo_direct_chat_invalid_number">ป้อนหมายเลขโทรศัพท์ที่ถูกต้องก่อน</string>
+    <string name="zo_whatsapp_not_found">ไม่มี WhatsApp หรือเบราว์เซอร์</string>
+    <string name="zo_telegram_not_found">ไม่มี Telegram หรือเบราว์เซอร์</string>
+    <string name="zo_call_notes_button">โน้ตด่วน</string>
+    <string name="zo_call_notes_title">โน้ต · %1$s</string>
+    <string name="zo_call_notes_hint">เขียนโน้ตด่วน (เลขบัญชี ที่อยู่ การช่วยเตือน)…</string>
+    <string name="zo_call_notes_saved">บันทึกโน้ตการโทรแล้ว</string>
+    <string name="zo_call_notes_no_number">ไม่มีหมายเลขโทรศัพท์สำหรับโน้ต</string>
+    <string name="zo_cat_appearance">รูปลักษณ์</string>
+    <string name="zo_ui_style_title">สไตล์ภาพของโทรศัพท์</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED สีดำสนิท</string>
+    <string name="zo_amoled_dark_summary">ตาม การตั้งค่า › ธีมมืด › สีดำสนิท</string>
+    <string name="zo_header_phone">โทรศัพท์</string>
+    <string name="zo_shield_pill">เกราะป้องกัน</string>
+    <string name="zo_shield_pill_desc">เกราะป้องกันสแปมและสตูดิโอการโทร ZeroOne</string>
+    <string name="zo_vault_pill_desc">การบันทึกการโทรและตู้เซฟ ZeroOne</string>
+    <string name="zo_search_hint">ค้นหาการโทร โน้ต หมายเลข…</string>
+    <string name="zo_tab_recents">ล่าสุด</string>
+    <string name="zo_tab_vault">ตู้เซฟ</string>
+    <string name="zo_vip_section_title">โทรด่วน VIP</string>
+    <string name="zo_vip_tap_to_call">แตะเพื่อโทร</string>
+    <string name="zo_vip_add_label">เพิ่ม VIP</string>
+    <string name="zo_vip_slot_picker_title">กำหนดโทรด่วน VIP (2–9)</string>
+    <string name="zo_vip_speed_label">ด่วน %1$d</string>
+    <string name="zo_filter_all">ทั้งหมด</string>
+    <string name="zo_filter_missed">ไม่ได้รับ</string>
+    <string name="zo_filter_incoming">สายเข้า</string>
+    <string name="zo_filter_outgoing">สายออก</string>
+    <string name="zo_filter_recordings">บันทึกไว้</string>
+    <string name="zo_filter_blocked">บล็อกแล้ว</string>
+    <string name="zo_filter_notes">โน้ต</string>
+    <string name="zo_day_count_one">1 สาย</string>
+    <string name="zo_day_count_many">%1$d สาย</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">สแปม</string>
+    <string name="zo_note_prefix">โน้ต: %1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">โน้ต</string>
+    <string name="zo_quick_block">บล็อก</string>
+    <string name="zo_quick_unblock">อนุญาต</string>
+    <string name="zo_quick_sms">SMS</string>
+    <string name="zo_quick_details">รายละเอียด</string>
+    <string name="zo_quick_save_contact">เพิ่มรายชื่อติดต่อ</string>
+    <string name="zo_dialpad_empty_hint">แตะตัวเลขหรือกด 2–9 ค้างไว้เพื่อโทรด่วน</string>
+    <string name="zo_dialpad_call_btn">โทร</string>
+    <string name="zo_dialpad_new_contact">รายชื่อติดต่อใหม่ (%1$s)</string>
+    <string name="zo_dialpad_sim_label">SIM %1$d</string>
+    <string name="zo_vault_hero_title">ตู้เซฟการโทร</string>
+    <string name="zo_vault_hero_subtitle">%1$d การบันทึก · บันทึกอัตโนมัติ: %2$s</string>
+    <string name="zo_vault_open_studio">สตูดิโอ</string>
+    <string name="zo_cat_local_voicemail">ข้อความเสียงในเครื่อง (บนอุปกรณ์)</string>
+    <string name="zo_vm_enabled_title">เปิดใช้ข้อความเสียงในเครื่อง</string>
+    <string name="zo_vm_enabled_summary">รับสายที่ไม่ได้รับบนอุปกรณ์ เล่นคำทักทาย และบันทึกข้อความของผู้โทรในเครื่องโดยไม่ต้องใช้ข้อความเสียงของผู้ให้บริการ</string>
+    <string name="zo_vm_delay_title">เวลาก่อนรับสาย</string>
+    <string name="zo_vm_max_dur_title">ระยะเวลาข้อความสูงสุด</string>
+    <string name="zo_vm_greeting_title">ข้อความทักทาย</string>
+    <string name="zo_vm_greeting_summary_tts">TTS: %1$s</string>
+    <string name="zo_vm_greeting_summary_custom">คำทักทายที่บันทึกด้วยเสียงของคุณ</string>
+    <string name="zo_vm_open_inbox_title">กล่องข้อความเสียงในเครื่อง</string>
+    <string name="zo_vm_open_inbox_summary">ฟังข้อความเสียงที่บันทึกไว้บนอุปกรณ์</string>
+    <string name="zo_vm_default_greeting_text">สวัสดี ตอนนี้ไม่สะดวกรับสาย กรุณาฝากข้อความหลังเสียงสัญญาณ</string>
+    <string name="zo_vm_send_btn">🎙 ข้อความเสียง</string>
+    <string name="zo_vm_live_greeting">🎙 กำลังเล่นคำทักทาย…</string>
+    <string name="zo_vm_live_recording">🎙 กำลังบันทึกข้อความเสียง · %1$d วินาที</string>
+    <string name="zo_vm_pickup_btn">รับสาย</string>
+    <string name="zo_vm_channel_name">ข้อความเสียงในเครื่อง</string>
+    <string name="zo_vm_unknown_caller">ผู้โทรที่ไม่รู้จัก</string>
+    <string name="zo_vm_notif_title">ข้อความเสียงใหม่จาก %1$s</string>
+    <string name="zo_vm_notif_body">%1$d วินาที · แตะเพื่อฟังในตู้เซฟการโทร</string>
+    <string name="zo_vm_greeting_mode_tts">คำทักทายแบบอ่านออกเสียง</string>
+    <string name="zo_vm_greeting_mode_custom">บันทึกเสียงของฉันเอง</string>
+    <string name="zo_vm_greeting_text_label">ข้อความทักทายที่จะอ่าน (TTS ออฟไลน์):</string>
+    <string name="zo_vm_record_greeting">บันทึก</string>
+    <string name="zo_vm_stop_recording">หยุด</string>
+    <string name="zo_vm_preview_greeting">ฟังตัวอย่าง</string>
+    <string name="zo_vm_custom_greeting_saved">บันทึกคำทักทายด้วยเสียงของคุณแล้ว</string>
+    <string name="zo_vm_no_custom_greeting">ยังไม่ได้บันทึกเสียงของคุณ</string>
+    <string name="zo_vm_synthesizing_tts">กำลังเตรียมคำทักทาย TTS…</string>
+    <string name="zo_vm_mic_permission_needed">ต้องได้รับสิทธิ์ไมโครโฟนเพื่อบันทึกคำทักทาย</string>
+    <string name="zo_vault_tab_recordings">การบันทึก</string>
+    <string name="zo_vault_tab_voicemails">ข้อความเสียง (%1$d)</string>
+    <string name="zo_vm_empty">ยังไม่มีข้อความเสียงในเครื่อง เปิดใช้ข้อความเสียงในเครื่องในการตั้งค่าสตูดิโอ</string>
+    <string name="zo_vm_hero_subtitle">%1$d ข้อความเสียง · ยังไม่ฟัง %2$d · บนอุปกรณ์</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>ปุ่มกดเองเท่านั้น</item>
+        <item>หลังจาก 10 วินาที</item>
+        <item>หลังจาก 15 วินาที</item>
+        <item>หลังจาก 20 วินาที</item>
+        <item>หลังจาก 30 วินาที</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 วินาที</item>
+        <item>60 วินาที</item>
+        <item>90 วินาที</item>
+        <item>120 วินาที</item>
+    </string-array>
+    <string name="zo_contact_call_desc">โทร</string>
+    <string name="zo_incall_end_call">วางสาย</string>
+    <string name="zo_incall_add_note_hint">แตะเพื่อเพิ่มโน้ตด่วน</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">สลับ</string>
+</resources>

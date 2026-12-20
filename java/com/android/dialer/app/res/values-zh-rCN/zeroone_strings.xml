@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="zo_features_title">ZeroOne 功能</string>
+    <string name="zo_features_summary">智能录音、来电闪光、自动免提、防骚扰和快速拨号</string>
+    <string name="zo_recordings_title">通话录音</string>
+    <string name="zo_recordings_summary">收听、分享或管理通话录音</string>
+    <string name="zo_recordings_empty">还没有通话录音</string>
+    <string name="zo_recordings_play_error">无法播放录音</string>
+    <string name="zo_recordings_delete_confirm">要删除录音 %1$s 吗？</string>
+    <string name="zo_play">播放</string>
+    <string name="zo_pause">暂停</string>
+    <string name="zo_share">分享</string>
+    <string name="zo_delete">删除</string>
+    <string name="zo_save">保存</string>
+    <string name="zo_copy">复制</string>
+    <string name="zo_copied">已复制到剪贴板</string>
+    <string name="zo_clear">清除</string>
+    <string name="zo_cat_recording">通话录音 Pro</string>
+    <string name="zo_auto_record_mode_title">自动录音规则</string>
+    <string name="zo_auto_record_filter_title">录音筛选号码</string>
+    <string name="zo_auto_record_filter_summary_empty">未设置号码（用于“仅所选”/“除所选外”模式）</string>
+    <string name="zo_auto_record_filter_hint">输入号码，用逗号或换行分隔</string>
+    <string name="zo_record_retention_title">自动删除旧录音</string>
+    <string-array name="zo_auto_record_mode_entries">
+        <item>所有通话</item>
+        <item>仅陌生号码（非联系人）</item>
+        <item>仅已保存的联系人</item>
+        <item>仅所选号码</item>
+        <item>除所选号码外的所有通话</item>
+    </string-array>
+    <string-array name="zo_record_retention_entries">
+        <item>从不</item>
+        <item>7 天后</item>
+        <item>30 天后</item>
+        <item>90 天后</item>
+    </string-array>
+    <string name="zo_cat_incall">通话智能控制</string>
+    <string name="zo_flash_on_ring_title">来电闪光灯</string>
+    <string-array name="zo_flash_on_ring_entries">
+        <item>关闭</item>
+        <item>始终</item>
+        <item>仅静音和振动时</item>
+        <item>仅屏幕关闭时</item>
+    </string-array>
+    <string name="zo_auto_speaker_title">距离感应自动免提</string>
+    <string name="zo_auto_speaker_summary">离开耳边时切换到扬声器，靠近耳边时切回听筒（耳机除外）</string>
+    <string name="zo_caller_announce_title">来电姓名播报</string>
+    <string-array name="zo_caller_announce_entries">
+        <item>关闭</item>
+        <item>仅耳机和蓝牙</item>
+        <item>始终</item>
+    </string-array>
+    <string name="zo_cat_antispam">防骚扰与智能拦截</string>
+    <string name="zo_block_private_title">拦截隐藏号码</string>
+    <string name="zo_block_private_summary">自动拒接未显示号码的来电</string>
+    <string name="zo_block_unknown_title">拦截非联系人的陌生号码</string>
+    <string name="zo_block_unknown_summary">拒接未保存在通讯录中的来电（为紧急情况，5 分钟内再次来电可接通）</string>
+    <string name="zo_block_prefixes_title">拦截号码前缀</string>
+    <string name="zo_block_prefixes_summary_empty">未设置（例如 021508、1500）</string>
+    <string name="zo_block_prefixes_hint">输入前缀，用逗号或换行分隔（例如 021508、1500）</string>
+    <string name="zo_vip_whitelist_title">VIP 白名单号码</string>
+    <string name="zo_vip_whitelist_summary_empty">始终不受本地来电拦截的联系人</string>
+    <string name="zo_vip_whitelist_hint">输入 VIP 电话号码，用逗号或换行分隔</string>
+    <string name="zo_list_count_summary">已设置 %1$d 个</string>
+    <string name="zo_cat_productivity">拨号键盘与效率</string>
+    <string name="zo_speed_dial_title">快速拨号键（2–9）</string>
+    <string name="zo_speed_dial_summary">在拨号键盘上长按数字 2–9 即可快速拨号</string>
+    <string name="zo_speed_dial_key_label">按键 %1$d：%2$s</string>
+    <string name="zo_speed_dial_empty">未设置</string>
+    <string name="zo_speed_dial_edit_title">设置按键 %1$d 的快速拨号</string>
+    <string name="zo_speed_dial_edit_hint">电话号码（留空即清除）</string>
+    <string name="zo_menu_whatsapp">在 WhatsApp 中打开</string>
+    <string name="zo_menu_telegram">在 Telegram 中打开</string>
+    <string name="zo_menu_call_notes">通话备注</string>
+    <string name="zo_direct_chat_invalid_number">请先输入有效的电话号码</string>
+    <string name="zo_whatsapp_not_found">WhatsApp 或浏览器不可用</string>
+    <string name="zo_telegram_not_found">Telegram 或浏览器不可用</string>
+    <string name="zo_call_notes_button">快速备注</string>
+    <string name="zo_call_notes_title">备注 · %1$s</string>
+    <string name="zo_call_notes_hint">写下快速备注（账号、地址、提醒）…</string>
+    <string name="zo_call_notes_saved">通话备注已保存</string>
+    <string name="zo_call_notes_no_number">没有可用于备注的电话号码</string>
+    <string name="zo_cat_appearance">外观</string>
+    <string name="zo_ui_style_title">电话视觉风格</string>
+    <string-array name="zo_ui_style_entries">
+        <item>Material 3 Expressive</item>
+        <item>Soft Depth UI</item>
+    </string-array>
+    <string name="zo_amoled_dark_title">AMOLED 纯黑</string>
+    <string name="zo_amoled_dark_summary">跟随 设置 › 深色主题 › 纯黑</string>
+    <string name="zo_header_phone">电话</string>
+    <string name="zo_shield_pill">防护</string>
+    <string name="zo_shield_pill_desc">防骚扰防护与 ZeroOne 通话工作室</string>
+    <string name="zo_vault_pill_desc">通话录音与 ZeroOne 保险箱</string>
+    <string name="zo_search_hint">搜索通话、备注、号码…</string>
+    <string name="zo_tab_recents">最近通话</string>
+    <string name="zo_tab_vault">保险箱</string>
+    <string name="zo_vip_section_title">VIP 快速拨号</string>
+    <string name="zo_vip_tap_to_call">点按即可拨号</string>
+    <string name="zo_vip_add_label">添加 VIP</string>
+    <string name="zo_vip_slot_picker_title">分配 VIP 快速拨号（2–9）</string>
+    <string name="zo_vip_speed_label">快速 %1$d</string>
+    <string name="zo_filter_all">全部</string>
+    <string name="zo_filter_missed">未接</string>
+    <string name="zo_filter_incoming">来电</string>
+    <string name="zo_filter_outgoing">去电</string>
+    <string name="zo_filter_recordings">已录音</string>
+    <string name="zo_filter_blocked">已拦截</string>
+    <string name="zo_filter_notes">备注</string>
+    <string name="zo_day_count_one">1 次通话</string>
+    <string name="zo_day_count_many">%1$d 次通话</string>
+    <string name="zo_badge_rec">REC</string>
+    <string name="zo_badge_vip">VIP</string>
+    <string name="zo_badge_spam">骚扰</string>
+    <string name="zo_note_prefix">备注：%1$s</string>
+    <string name="zo_quick_wa">WhatsApp</string>
+    <string name="zo_quick_tg">Telegram</string>
+    <string name="zo_quick_note">备注</string>
+    <string name="zo_quick_block">拦截</string>
+    <string name="zo_quick_unblock">允许</string>
+    <string name="zo_quick_sms">短信</string>
+    <string name="zo_quick_details">详情</string>
+    <string name="zo_quick_save_contact">添加联系人</string>
+    <string name="zo_dialpad_empty_hint">点按数字，或长按 2–9 快速拨号</string>
+    <string name="zo_dialpad_call_btn">拨号</string>
+    <string name="zo_dialpad_new_contact">新建联系人（%1$s）</string>
+    <string name="zo_dialpad_sim_label">SIM 卡 %1$d</string>
+    <string name="zo_vault_hero_title">通话保险箱</string>
+    <string name="zo_vault_hero_subtitle">%1$d 条录音 · 自动录音：%2$s</string>
+    <string name="zo_vault_open_studio">工作室</string>
+    <string name="zo_cat_local_voicemail">本地语音信箱（设备上）</string>
+    <string name="zo_vm_enabled_title">启用本地语音信箱</string>
+    <string name="zo_vm_enabled_summary">在设备上接听未接来电、播放问候语，并在本地录制留言，无需运营商语音信箱</string>
+    <string name="zo_vm_delay_title">接听延迟</string>
+    <string name="zo_vm_max_dur_title">留言最长时长</string>
+    <string name="zo_vm_greeting_title">问候语</string>
+    <string name="zo_vm_greeting_summary_tts">TTS：%1$s</string>
+    <string name="zo_vm_greeting_summary_custom">自己录制的语音问候</string>
+    <string name="zo_vm_open_inbox_title">本地语音信箱收件箱</string>
+    <string name="zo_vm_open_inbox_summary">收听设备上保存的语音留言</string>
+    <string name="zo_vm_default_greeting_text">您好，我现在无法接听电话。请在提示音后留言。</string>
+    <string name="zo_vm_send_btn">🎙 语音信箱</string>
+    <string name="zo_vm_live_greeting">🎙 正在播放问候语…</string>
+    <string name="zo_vm_live_recording">🎙 正在录制留言 · %1$d 秒</string>
+    <string name="zo_vm_pickup_btn">接听</string>
+    <string name="zo_vm_channel_name">本地语音留言</string>
+    <string name="zo_vm_unknown_caller">未知来电</string>
+    <string name="zo_vm_notif_title">来自 %1$s 的新语音留言</string>
+    <string name="zo_vm_notif_body">%1$d 秒 · 点按即可在通话保险箱中收听</string>
+    <string name="zo_vm_greeting_mode_tts">文字转语音问候</string>
+    <string name="zo_vm_greeting_mode_custom">录制我自己的声音</string>
+    <string name="zo_vm_greeting_text_label">问候语文本（离线 TTS）：</string>
+    <string name="zo_vm_record_greeting">录制</string>
+    <string name="zo_vm_stop_recording">停止</string>
+    <string name="zo_vm_preview_greeting">试听</string>
+    <string name="zo_vm_custom_greeting_saved">自定义语音问候已保存</string>
+    <string name="zo_vm_no_custom_greeting">还没有录制自定义语音</string>
+    <string name="zo_vm_synthesizing_tts">正在准备 TTS 问候语…</string>
+    <string name="zo_vm_mic_permission_needed">录制问候语需要麦克风权限</string>
+    <string name="zo_vault_tab_recordings">录音</string>
+    <string name="zo_vault_tab_voicemails">语音留言（%1$d）</string>
+    <string name="zo_vm_empty">还没有本地语音留言。请在工作室设置中启用本地语音信箱。</string>
+    <string name="zo_vm_hero_subtitle">%1$d 条语音留言 · %2$d 条未听 · 设备上</string>
+    <string-array name="zo_vm_delay_entries">
+        <item>仅手动按钮</item>
+        <item>10 秒后</item>
+        <item>15 秒后</item>
+        <item>20 秒后</item>
+        <item>30 秒后</item>
+    </string-array>
+    <string-array name="zo_vm_max_dur_entries">
+        <item>30 秒</item>
+        <item>60 秒</item>
+        <item>90 秒</item>
+        <item>120 秒</item>
+    </string-array>
+    <string name="zo_contact_call_desc">拨号</string>
+    <string name="zo_incall_end_call">挂断</string>
+    <string name="zo_incall_add_note_hint">点按即可添加快速备注</string>
+    <string name="zo_incall_rec_live">REC %1$s</string>
+    <string name="zo_incall_rec_active">REC</string>
+    <string name="zo_incall_swap_action">切换</string>
+</resources>
