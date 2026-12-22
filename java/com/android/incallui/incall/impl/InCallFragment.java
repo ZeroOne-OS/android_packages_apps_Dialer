@@ -137,7 +137,6 @@ public class InCallFragment extends Fragment
   @Nullable private View zoAvatarHalo;
   @Nullable private TextView zoCallerNoteChip;
   @Nullable private View zoControlDock;
-  @Nullable private View quickNotesButton;
   @Nullable private ObjectAnimator avatarHaloAnimator;
   @Nullable private ObjectAnimator recDotAnimator;
 
@@ -293,12 +292,6 @@ public class InCallFragment extends Fragment
       zoCallerNoteChip.setOnClickListener(v -> openQuickNotesDialog(v));
     }
 
-    quickNotesButton = view.findViewById(R.id.incall_quick_notes);
-    if (quickNotesButton != null) {
-      quickNotesButton.setBackground(
-          ZeroOneStyleEngine.createInCallQuickNoteBackground(requireContext(), false));
-      quickNotesButton.setOnClickListener(v -> openQuickNotesDialog(v));
-    }
 
     if (ContextCompat.checkSelfPermission(getContext(), permission.READ_PHONE_STATE)
         != PackageManager.PERMISSION_GRANTED) {
@@ -457,10 +450,6 @@ public class InCallFragment extends Fragment
         !TextUtils.isEmpty(number) ? ZeroOneDialerPrefs.getCallNote(getContext(), number) : null;
     boolean hasNote = !TextUtils.isEmpty(note);
 
-    if (quickNotesButton != null) {
-      quickNotesButton.setBackground(
-          ZeroOneStyleEngine.createInCallQuickNoteBackground(getContext(), hasNote));
-    }
     if (zoCallerNoteChip != null) {
       if (isDialpadShowing || TextUtils.isEmpty(number)) {
         zoCallerNoteChip.setVisibility(View.GONE);
@@ -824,7 +813,7 @@ public class InCallFragment extends Fragment
     int visibility = (numVisibleButtons == 0 || isDialpadShowing) ? View.GONE : View.VISIBLE;
     pager.setVisibility(visibility);
     if (getContext() != null && numVisibleButtons > 0) {
-      int targetHeightDp = numVisibleButtons <= 3 ? 88 : 172;
+      int targetHeightDp = inCallButtonGridFragment.isExpanded() ? 164 : 82;
       int targetHeightPx = ZeroOneStyleEngine.dpInt(getContext(), targetHeightDp);
       ViewGroup.LayoutParams lp = pager.getLayoutParams();
       if (lp != null && lp.height != targetHeightPx) {
@@ -890,6 +879,16 @@ public class InCallFragment extends Fragment
     }
     Assert.createAssertionFailException("");
     return null;
+  }
+
+  @Override
+  public void onButtonGridExpanded() {
+    updateButtonStates();
+  }
+
+  @Override
+  public void onNoteButtonClicked(View button) {
+    openQuickNotesDialog(button);
   }
 
   @Override

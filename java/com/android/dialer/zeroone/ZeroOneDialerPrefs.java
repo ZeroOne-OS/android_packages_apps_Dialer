@@ -40,6 +40,8 @@ public final class ZeroOneDialerPrefs {
   public static final String UI_STYLE_EXPRESSIVE = "expressive";
   public static final String UI_STYLE_SOFT_DEPTH = "soft_depth";
 
+  public static final String KEY_ANSWER_BY_SLIDING = "zo_answer_by_sliding";
+  public static final String KEY_CALL_ENDED_SCREEN = "zo_call_ended_screen";
   public static final String KEY_UI_STYLE = "zo_ui_style";
 
   public static final String KEY_AUTO_RECORD_MODE = "zo_call_record_auto_mode";
@@ -66,6 +68,16 @@ public final class ZeroOneDialerPrefs {
   private static final String KEY_CALL_NOTE_PREFIX = "zo_call_note_";
 
   private ZeroOneDialerPrefs() {}
+
+  /** Whether an incoming call is answered with a knob to drag, and not with two buttons. */
+  public static boolean isAnswerBySliding(@NonNull Context context) {
+    return getPrefs(context).getBoolean(KEY_ANSWER_BY_SLIDING, true);
+  }
+
+  /** Whether a screen with what people do next is shown for a moment after a call. */
+  public static boolean isCallEndedScreenEnabled(@NonNull Context context) {
+    return getPrefs(context).getBoolean(KEY_CALL_ENDED_SCREEN, true);
+  }
 
   @SuppressWarnings("deprecation")
   @NonNull

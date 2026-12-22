@@ -13,41 +13,53 @@
       android:layout_gravity="center_horizontal|bottom"
       android:clipChildren="false"
       android:clipToPadding="false"
-      android:columnCount="3"
+      android:columnCount="4"
       android:orientation="horizontal">
+    <!-- What people use in every call -->
     <com.android.incallui.incall.impl.CheckableLabeledButton
         android:id="@+id/incall_first_button"
         android:layout_width="0dp"
         android:layout_height="74dp"
         android:layout_columnWeight="1"
-        android:layout_margin="5dp"
+        android:layout_margin="4dp"
         android:enabled="false"
         android:gravity="center"
         app:incall_labelText="@string/incall_label_mute"/>
-    <com.android.incallui.incall.impl.CheckableLabeledButton
-        android:id="@+id/incall_second_button"
-        android:layout_width="0dp"
-        android:layout_height="74dp"
-        android:layout_columnWeight="1"
-        android:layout_margin="5dp"
-        android:enabled="false"
-        android:gravity="center"
-        app:incall_labelText="@string/incall_label_dialpad"/>
     <com.android.incallui.incall.impl.CheckableLabeledButton
         android:id="@+id/incall_third_button"
         android:layout_width="0dp"
         android:layout_height="74dp"
         android:layout_columnWeight="1"
-        android:layout_margin="5dp"
+        android:layout_margin="4dp"
         android:enabled="false"
         android:gravity="center"
         app:incall_labelText="@string/incall_label_speaker"/>
+    <com.android.incallui.incall.impl.CheckableLabeledButton
+        android:id="@+id/incall_second_button"
+        android:layout_width="0dp"
+        android:layout_height="74dp"
+        android:layout_columnWeight="1"
+        android:layout_margin="4dp"
+        android:enabled="false"
+        android:gravity="center"
+        app:incall_labelText="@string/incall_label_dialpad"/>
+    <com.android.incallui.incall.impl.CheckableLabeledButton
+        android:id="@+id/zo_incall_more_button"
+        android:layout_width="0dp"
+        android:layout_height="74dp"
+        android:layout_columnWeight="1"
+        android:layout_margin="4dp"
+        android:gravity="center"
+        app:incall_icon="@drawable/ic_zo_more_horiz"
+        app:incall_labelText="@string/zo_incall_more"/>
+
+    <!-- Behind More -->
     <com.android.incallui.incall.impl.CheckableLabeledButton
         android:id="@+id/incall_fourth_button"
         android:layout_width="0dp"
         android:layout_height="74dp"
         android:layout_columnWeight="1"
-        android:layout_margin="5dp"
+        android:layout_margin="4dp"
         android:gravity="center"
         app:incall_labelText="@string/incall_label_add_call"/>
     <com.android.incallui.incall.impl.CheckableLabeledButton
@@ -55,7 +67,7 @@
         android:layout_width="0dp"
         android:layout_height="74dp"
         android:layout_columnWeight="1"
-        android:layout_margin="5dp"
+        android:layout_margin="4dp"
         android:gravity="center"
         app:incall_labelText="@string/incall_label_hold"/>
     <com.android.incallui.incall.impl.CheckableLabeledButton
@@ -63,8 +75,17 @@
         android:layout_width="0dp"
         android:layout_height="74dp"
         android:layout_columnWeight="1"
-        android:layout_margin="5dp"
+        android:layout_margin="4dp"
         android:gravity="center"
         app:incall_labelText="@string/incall_label_videocall"/>
+    <com.android.incallui.incall.impl.CheckableLabeledButton
+        android:id="@+id/zo_incall_note_button"
+        android:layout_width="0dp"
+        android:layout_height="74dp"
+        android:layout_columnWeight="1"
+        android:layout_margin="4dp"
+        android:gravity="center"
+        app:incall_icon="@drawable/ic_call_note_white_24dp"
+        app:incall_labelText="@string/zo_quick_note"/>
   </GridLayout>
 </FrameLayout>

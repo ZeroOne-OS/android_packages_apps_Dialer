@@ -31,6 +31,25 @@
   </PreferenceCategory>
 
   <PreferenceCategory
+      android:title="@string/zo_cat_calls"
+      app:iconSpaceReserved="false">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="zo_answer_by_sliding"
+        android:summary="@string/zo_answer_by_sliding_summary"
+        android:title="@string/zo_answer_by_sliding_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="zo_call_ended_screen"
+        android:summary="@string/zo_call_ended_screen_summary"
+        android:title="@string/zo_call_ended_screen_title"
+        app:iconSpaceReserved="false" />
+  </PreferenceCategory>
+
+  <PreferenceCategory
       android:title="@string/zo_cat_recording"
       app:iconSpaceReserved="false">
 

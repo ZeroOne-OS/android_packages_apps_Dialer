@@ -254,7 +254,7 @@
       <com.android.dialer.widget.LockableViewPager
           android:id="@+id/incall_pager"
           android:layout_width="match_parent"
-          android:layout_height="172dp"
+          android:layout_height="82dp"
           android:clipChildren="false"
           android:clipToPadding="false"/>
 
@@ -274,7 +274,7 @@
           android:clipToPadding="false"
           tools:visibility="gone"/>
 
-      <!-- Balanced Bottom Action Row: Full-Width End Call Pill + Quick Note Squircle -->
+      <!-- End, in the same place with and without the keypad -->
       <LinearLayout
           android:id="@+id/zo_incall_action_row"
           android:layout_width="match_parent"
@@ -288,7 +288,7 @@
         <LinearLayout
             android:id="@+id/incall_end_call"
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="68dp"
             android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/incall_content_description_end_call"
@@ -313,20 +313,9 @@
               android:layout_height="wrap_content"
               android:text="@string/zo_incall_end_call"
               android:textColor="@android:color/white"
-              android:textSize="16sp"
+              android:textSize="18sp"
               android:textStyle="bold"/>
         </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/incall_quick_notes"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="10dp"
-            android:contentDescription="@string/zo_call_notes_button"
-            android:scaleType="center"
-            android:src="@drawable/ic_call_note_white_24dp"
-            android:tint="#F4F6FC"
-            tools:ignore="UseAppTint"/>
       </LinearLayout>
     </LinearLayout>
   </RelativeLayout>

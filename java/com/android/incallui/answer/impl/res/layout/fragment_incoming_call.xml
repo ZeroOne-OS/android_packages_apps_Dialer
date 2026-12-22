@@ -178,6 +178,23 @@
         </LinearLayout>
       </FrameLayout>
 
+      <!-- Only for suspected spam -->
+      <TextView
+          android:id="@+id/zo_block_decline_btn"
+          android:layout_width="match_parent"
+          android:layout_height="60dp"
+          android:layout_marginStart="18dp"
+          android:layout_marginEnd="18dp"
+          android:layout_marginBottom="12dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:text="@string/zo_block_and_decline"
+          android:textColor="#4A1520"
+          android:textSize="16sp"
+          android:textStyle="bold"
+          android:visibility="gone" />
+
       <!-- ZeroOne Local Voicemail manual trigger pill -->
       <TextView
           android:id="@+id/zo_send_to_voicemail_btn"

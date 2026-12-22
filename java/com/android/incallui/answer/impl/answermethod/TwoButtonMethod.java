@@ -41,11 +41,16 @@ import androidx.annotation.Nullable;
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
+import com.android.dialer.zeroone.ZeroOneAnswerSlider;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.answer.impl.answermethod.FlingUpDownTouchHandler.OnProgressChangedListener;
 import com.android.incallui.util.AccessibilityUtil;
 
-/** Answer method that shows two buttons for answer/reject. */
+/**
+ * Answer method that shows a knob to drag to answer or reject, or two buttons for screen readers,
+ * in multi-window mode, and when that is preferred.
+ */
 public class TwoButtonMethod extends AnswerMethod
     implements OnClickListener, AnimatorUpdateListener {
 
@@ -57,6 +62,7 @@ public class TwoButtonMethod extends AnswerMethod
   private View declineButton;
   private View declineLabel;
   private TextView hintTextView;
+  private ZeroOneAnswerSlider slider;
   private boolean incomingWillDisconnect;
   private boolean buttonClicked;
   private CharSequence hintText;
@@ -109,6 +115,32 @@ public class TwoButtonMethod extends AnswerMethod
 
     answerButton.setOnClickListener(this);
     declineButton.setOnClickListener(this);
+
+    slider = view.findViewById(R.id.zo_answer_slider);
+    boolean slide =
+        !AccessibilityUtil.isTouchExplorationEnabled(getContext())
+            && !getActivity().isInMultiWindowMode()
+            && ZeroOneDialerPrefs.isAnswerBySliding(getContext());
+    slider.setVisibility(slide ? View.VISIBLE : View.GONE);
+    if (incomingDock != null) {
+      incomingDock.setVisibility(slide ? View.GONE : View.VISIBLE);
+    }
+    slider.setListener(
+        new ZeroOneAnswerSlider.Listener() {
+          @Override
+          public void onAnswer() {
+            LogUtil.i("TwoButtonMethod.onAnswer", "slid to answer");
+            buttonClicked = true;
+            answerCall();
+          }
+
+          @Override
+          public void onDecline() {
+            LogUtil.i("TwoButtonMethod.onDecline", "slid to decline");
+            buttonClicked = true;
+            rejectCall();
+          }
+        });
 
     if (AccessibilityUtil.isTouchExplorationEnabled(getContext())) {
       /* Falsing already handled by AccessibilityManager */
@@ -272,13 +304,16 @@ public class TwoButtonMethod extends AnswerMethod
 
     ObjectAnimator hintHide = ObjectAnimator.ofFloat(hintTextView, View.ALPHA, 0f);
 
+    ObjectAnimator sliderHide = ObjectAnimator.ofFloat(slider, View.ALPHA, 0f);
+
     AnimatorSet hideSet = new AnimatorSet();
     hideSet
         .play(answerButtonHide)
         .with(declineButtonHide)
         .with(answerLabelHide)
         .with(declineLabelHide)
-        .with(hintHide);
+        .with(hintHide)
+        .with(sliderHide);
     return hideSet;
   }
 }

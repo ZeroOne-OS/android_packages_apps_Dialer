@@ -18,6 +18,7 @@
 package com.android.incallui;
 
 import android.annotation.SuppressLint;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -37,6 +38,7 @@ import android.telecom.TelecomManager;
 import android.telecom.VideoProfile;
 import android.telephony.PhoneNumberUtils;
 import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 import android.util.ArraySet;
 import android.view.Window;
 import android.view.WindowManager;
@@ -56,6 +58,8 @@ import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.EmergencyCallUtil;
 import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.util.TouchPointManager;
+import com.android.dialer.zeroone.ZeroOneCallEndedActivity;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneInCallManager;
 import com.android.incallui.InCallOrientationEventListener.ScreenOrientation;
 import com.android.incallui.answerproximitysensor.PseudoScreenState;
@@ -817,6 +821,9 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
   public void onDisconnect(DialerCall call) {
     showDialogOrToastForDisconnectedCall(call);
 
+    // Before the UI goes away below: only from the front may another screen be opened
+    boolean endedScreenShown = maybeShowCallEndedScreen(call);
+
     // We need to do the run the same code as onCallListChange.
     onCallListChange(callList);
 
@@ -828,12 +835,38 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
       EmergencyCallUtil.recordLastEmergencyCallTime(context);
     }
 
-    if (!callList.hasLiveCall()
+    if (!endedScreenShown
+        && !callList.hasLiveCall()
         && !call.getLogState().isIncoming
         && !isSecretCode(call.getNumber())
         && !call.isVoiceMailNumber()) {
       PostCall.onCallDisconnected(context, call.getNumber(), call.getConnectTimeMillis());
     }
+  }
+
+  /**
+   * Opens the screen with what to do after a call, if the call was answered and watched to its end.
+   * Never over the lock screen, where it would leave the number in view.
+   */
+  private boolean maybeShowCallEndedScreen(DialerCall call) {
+    String number = call.getNumber();
+    if (!isActivityStarted()
+        || !inCallActivity.isVisible()
+        || callList.hasLiveCall()
+        || call.getConnectTimeMillis() <= 0
+        || TextUtils.isEmpty(number)
+        || call.isEmergencyCall()
+        || call.isVoiceMailNumber()
+        || call.isConferenceCall()
+        || number.contains("#")
+        || number.contains("*")
+        || context.getSystemService(KeyguardManager.class).isKeyguardLocked()
+        || !ZeroOneDialerPrefs.isCallEndedScreenEnabled(context)) {
+      return false;
+    }
+    ZeroOneCallEndedActivity.start(
+        inCallActivity, number, System.currentTimeMillis() - call.getConnectTimeMillis());
+    return true;
   }
 
   private boolean isSecretCode(@Nullable String number) {

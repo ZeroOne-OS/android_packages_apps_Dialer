@@ -188,7 +188,7 @@
       <com.android.dialer.widget.LockableViewPager
           android:id="@+id/incall_pager"
           android:layout_width="match_parent"
-          android:layout_height="172dp"
+          android:layout_height="82dp"
           android:clipChildren="false"
           android:clipToPadding="false"/>
 
@@ -248,17 +248,6 @@
               android:textSize="16sp"
               android:textStyle="bold"/>
         </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/incall_quick_notes"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="10dp"
-            android:contentDescription="@string/zo_call_notes_button"
-            android:scaleType="center"
-            android:src="@drawable/ic_call_note_white_24dp"
-            android:tint="#F4F6FC"
-            tools:ignore="UseAppTint"/>
       </LinearLayout>
     </LinearLayout>
   </RelativeLayout>

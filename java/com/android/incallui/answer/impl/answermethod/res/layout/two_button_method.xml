@@ -38,7 +38,13 @@
       android:textSize="13.5sp"
       android:textStyle="bold"/>
 
-  <!-- Floating Expressive Incoming Action Pill Bar -->
+  <com.android.dialer.zeroone.ZeroOneAnswerSlider
+      android:id="@+id/zo_answer_slider"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:visibility="gone"/>
+
+  <!-- In its place for screen readers, small windows, and those who prefer buttons -->
   <LinearLayout
       android:id="@+id/zo_incoming_dock"
       android:layout_width="match_parent"

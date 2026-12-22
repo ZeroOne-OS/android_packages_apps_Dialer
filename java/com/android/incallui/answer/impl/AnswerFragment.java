@@ -525,6 +525,51 @@ public class AnswerFragment extends Fragment
         .setContactPhoto(
             primaryInfo.photoType() == ContactPhotoType.CONTACT ? primaryInfo.photo() : null);
     updateDataFragment();
+    updateBlockButton();
+  }
+
+  /** One button for what suspected spam deserves. */
+  private void updateBlockButton() {
+    View button = getView().findViewById(R.id.zo_block_decline_btn);
+    String number = primaryInfo.number();
+    if (button == null) {
+      return;
+    }
+    boolean show =
+        primaryInfo.isSpam()
+            && !TextUtils.isEmpty(number)
+            && !isVideoCall()
+            && !isVideoUpgradeRequest();
+    button.setVisibility(show ? View.VISIBLE : View.GONE);
+    if (!show) {
+      return;
+    }
+    android.graphics.drawable.GradientDrawable white =
+        new android.graphics.drawable.GradientDrawable();
+    white.setColor(0xFFFFFFFF);
+    white.setCornerRadius(ZeroOneStyleEngine.dp(requireContext(), 30f));
+    button.setBackground(white);
+    Context appContext = requireContext().getApplicationContext();
+    button.setOnClickListener(
+        v -> {
+          new Thread(() -> blockNumber(appContext, number), "zo-block-spam").start();
+          rejectCall();
+        });
+  }
+
+  private static void blockNumber(Context context, String number) {
+    android.content.ContentValues values = new android.content.ContentValues();
+    values.put(
+        android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER, number);
+    try {
+      context
+          .getContentResolver()
+          .insert(
+              android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI, values);
+    } catch (RuntimeException e) {
+      // Not the default dialer, or before the first unlock: the call is still declined
+      LogUtil.e("AnswerFragment.blockNumber", "could not block the number", e);
+    }
   }
 
   private void updateDataFragment() {
