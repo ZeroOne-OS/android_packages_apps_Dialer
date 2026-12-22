@@ -136,6 +136,19 @@
   <string name="zo_badge_spam">SPAM</string>
   <string name="zo_note_prefix">Catatan: %1$s</string>
 
+    <string name="zo_incall_more">Lagi</string>
+    <string name="zo_block_and_decline">Tolak panggilan dan blokir</string>
+    <string name="zo_ended_length">Panggilan berakhir · %1$s</string>
+    <string name="zo_ended_call_again">Telepon lagi</string>
+    <string name="zo_ended_close">Menutup</string>
+    <string name="zo_ended_message">Kirim pesan</string>
+    <string name="zo_ended_remind">Ingatkan dalam 1 jam</string>
+    <string name="zo_ended_remind_label">Hubungi %1$s kembali</string>
+    <string name="zo_cat_calls">Panggilan telepon</string>
+    <string name="zo_answer_by_sliding_title">Geser untuk menjawab panggilan</string>
+    <string name="zo_answer_by_sliding_summary">Tarik tombol ke kanan untuk menjawab, ke kiri untuk menolak. Mati menunjukkan dua tombol.</string>
+    <string name="zo_call_ended_screen_title">Tampilkan tindakan setelah panggilan</string>
+    <string name="zo_call_ended_screen_summary">Pesan, catatan, pengingat atau telepon lagi, selama beberapa detik</string>
   <string name="zo_quick_wa">WhatsApp</string>
   <string name="zo_quick_tg">Telegram</string>
   <string name="zo_quick_note">Catatan</string>

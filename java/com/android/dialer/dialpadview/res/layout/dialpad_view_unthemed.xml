@@ -48,26 +48,6 @@
       android:focusable="true"
       android:background="@drawable/pill"/>
 
-  <!-- Horizontal Speed-Dial & Live T9 Match Pills (ZeroOne Phone 2.0 v2) -->
-  <HorizontalScrollView
-      android:id="@+id/zo_dialpad_t9_scroll"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:clipToPadding="false"
-      android:overScrollMode="never"
-      android:paddingStart="4dp"
-      android:paddingEnd="4dp"
-      android:paddingBottom="6dp"
-      android:scrollbars="none">
-
-    <LinearLayout
-        android:id="@+id/zo_dialpad_t9_container"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"/>
-  </HorizontalScrollView>
-
   <!-- Text field where call rate is displayed for ILD calls. -->
   <LinearLayout
       android:id="@+id/rate_container"

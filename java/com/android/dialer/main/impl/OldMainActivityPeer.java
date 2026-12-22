@@ -253,11 +253,6 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
               Uri.fromParts("fragment", ZeroOneDialerSettingsFragment.class.getName(), null));
           activity.startActivity(shieldIntent);
         });
-    toolbar.setOnVaultClickListener(
-        v -> {
-          ZeroOneStyleEngine.animateSpringBounce(v);
-          activity.startActivity(new Intent(activity, ZeroOneRecordingsActivity.class));
-        });
     activity.setSupportActionBar(activity.findViewById(R.id.toolbar));
 
     bottomNav = activity.findViewById(R.id.bottom_nav_bar);
@@ -738,12 +733,10 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   private final class MainDialpadFragmentHost implements DialpadFragment.HostInterface {
 
     @Override
-    public boolean onDialpadSpacerTouchWithEmptyQuery() {
+    public void onDialpadDismissed() {
       if (searchController != null) {
-        searchController.onSearchListTouch();
-        return true;
+        searchController.onDialpadDismissed();
       }
-      return false;
     }
 
     @Override
@@ -959,7 +952,7 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     @Override
     public void onCallLogSelected() {
       setCurrentTab(TabIndex.CALL_LOG);
-      toolbar.setHeaderTitle(R.string.zo_header_phone);
+      toolbar.setHeaderTitle(R.string.zo_tab_recents);
     }
 
     @Override

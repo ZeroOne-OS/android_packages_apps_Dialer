@@ -40,11 +40,11 @@
       android:layout_height="wrap_content"
       android:layout_weight="1"
       android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-      android:letterSpacing="0.08"
+      android:letterSpacing="0"
       android:maxLines="1"
       android:ellipsize="end"
-      android:textAllCaps="true"
-      android:textSize="11sp"
+      android:textAllCaps="false"
+      android:textSize="13sp"
       android:textStyle="bold"
       style="@style/Dialer.TextAppearance.OVERLINE.Ellipsize"/>
 
@@ -53,10 +53,10 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-      android:letterSpacing="0.08"
+      android:letterSpacing="0"
       android:maxLines="1"
-      android:textAllCaps="true"
-      android:textSize="11sp"
+      android:textAllCaps="false"
+      android:textSize="13sp"
       android:textStyle="bold"/>
   </LinearLayout>
 
@@ -87,14 +87,14 @@
 
         <FrameLayout
             android:id="@+id/zo_avatar_frame"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_gravity="center_vertical">
 
           <com.android.dialer.app.calllog.DialerQuickContactBadge
               android:id="@+id/quick_contact_photo"
-              android:layout_width="44dp"
-              android:layout_height="44dp"
+              android:layout_width="48dp"
+              android:layout_height="48dp"
               android:nextFocusRight="@id/primary_action_view"
               android:focusable="true"
               android:forceDarkAllowed="false" />
@@ -102,8 +102,8 @@
           <ImageView
               android:id="@+id/quick_contact_checkbox"
               android:scaleType="fitCenter"
-              android:layout_width="44dp"
-              android:layout_height="44dp"
+              android:layout_width="48dp"
+              android:layout_height="48dp"
               android:visibility="gone"
               android:src="@drawable/ic_check_mark_48dp" />
 
@@ -132,7 +132,7 @@
               android:maxLines="1"
               android:ellipsize="end"
               android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-              android:textSize="14.5sp"
+              android:textSize="16sp"
               android:textStyle="bold"
               style="@style/Dialer.TextAppearance.Primary.Ellipsize"/>
 
@@ -213,7 +213,7 @@
               android:layout_height="wrap_content"
               android:maxLines="1"
               android:ellipsize="end"
-              android:textSize="12sp"
+              android:textSize="13.5sp"
               android:layout_gravity="center_vertical"
               style="Dialer.TextAppearance.Secondary.Ellipsize"/>
 
@@ -254,13 +254,13 @@
 
         </LinearLayout>
 
-        <!-- Right-side Tinted Squircle Call Button (38dp, 14dp radius) -->
+        <!-- Call button -->
         <ImageView
           android:id="@+id/primary_action_button"
-          android:layout_width="38dp"
-          android:layout_height="38dp"
+          android:layout_width="48dp"
+          android:layout_height="48dp"
           android:layout_gravity="center_vertical"
-          android:padding="9dp"
+          android:padding="12dp"
           android:background="?android:attr/selectableItemBackgroundBorderless"
           android:scaleType="centerInside"
           android:visibility="gone"

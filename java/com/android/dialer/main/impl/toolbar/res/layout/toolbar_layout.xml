@@ -37,8 +37,9 @@
         android:orientation="horizontal"
         android:paddingStart="18dp"
         android:paddingEnd="14dp"
+        android:minHeight="62dp"
         android:paddingTop="8dp"
-        android:paddingBottom="2dp">
+        android:paddingBottom="6dp">
 
       <TextView
           android:id="@+id/zo_header_title"
@@ -49,9 +50,9 @@
           android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
           android:letterSpacing="-0.03"
           android:maxLines="1"
-          android:text="@string/zo_header_phone"
+          android:text="@string/zo_tab_recents"
           android:textColor="?android:attr/textColorPrimary"
-          android:textSize="28sp"
+          android:textSize="30sp"
           android:textStyle="bold" />
 
 
@@ -87,18 +88,31 @@
       </LinearLayout>
 
       <ImageButton
-          android:id="@+id/zo_vault_pill"
-          android:layout_width="34dp"
-          android:layout_height="34dp"
-          android:contentDescription="@string/zo_vault_pill_desc"
-          android:scaleType="centerInside"
-          android:padding="8dp"
-          android:src="@drawable/quantum_ic_call_vd_theme_24" />
+          android:id="@+id/zo_header_search"
+          android:layout_width="46dp"
+          android:layout_height="46dp"
+          android:layout_marginEnd="6dp"
+          android:contentDescription="@string/zo_search_hint"
+          android:padding="11dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/quantum_ic_search_vd_theme_24" />
+
+      <ImageButton
+          android:id="@+id/main_options_menu_button"
+          android:layout_width="46dp"
+          android:layout_height="46dp"
+          android:contentDescription="@string/action_menu_overflow_description"
+          android:padding="11dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/quantum_ic_more_vert_vd_theme_24" />
     </LinearLayout>
 
+    <!-- Takes the place of the header while searching -->
     <FrameLayout
+        android:id="@+id/zo_search_frame"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/expanded_search_bar_height">
+        android:layout_height="@dimen/expanded_search_bar_height"
+        android:visibility="gone">
       <com.android.dialer.main.impl.toolbar.SearchBarView
           android:id="@+id/search_view_container"
           android:layout_width="match_parent"
@@ -145,23 +159,11 @@
               android:id="@+id/voice_search_button"
               android:layout_width="44dp"
               android:layout_height="48dp"
-              android:layout_toStartOf="@+id/main_options_menu_button"
+              android:layout_alignParentEnd="true"
               android:background="?android:attr/selectableItemBackgroundBorderless"
               android:contentDescription="@string/description_start_voice_search"
               android:scaleType="center"
               android:src="@drawable/quantum_ic_mic_vd_theme_24"
-              app:tint="@color/searchbar_icon_color" />
-
-          <ImageButton
-              android:id="@+id/main_options_menu_button"
-              android:layout_width="44dp"
-              android:layout_height="48dp"
-              android:layout_alignParentEnd="true"
-              android:layout_marginEnd="4dp"
-              android:background="?android:attr/selectableItemBackgroundBorderless"
-              android:contentDescription="@string/action_menu_overflow_description"
-              android:scaleType="center"
-              android:src="@drawable/quantum_ic_more_vert_vd_theme_24"
               app:tint="@color/searchbar_icon_color" />
         </RelativeLayout>
 

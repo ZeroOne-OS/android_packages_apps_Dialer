@@ -39,9 +39,9 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.CallSuper;
@@ -78,8 +78,8 @@ import com.android.dialer.widget.EmptyContentView.OnEmptyViewActionButtonClicked
 import com.android.dialer.zeroone.ZeroOneCallLogDeleter;
 import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
-import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Arrays;
@@ -120,6 +120,8 @@ public class CallLogFragment extends Fragment
   private ImageView selectUnselectAllIcon;
   private RecyclerView recyclerView;
   @Nullable private CallLogSwipeCallback swipeCallback;
+  private View selectionBar;
+  private OnBackPressedCallback leaveSelection;
   private LinearLayoutManager layoutManager;
   private CallLogAdapter adapter;
   private CallLogQueryHandler callLogQueryHandler;
@@ -168,10 +170,6 @@ public class CallLogFragment extends Fragment
       };
   protected CallLogModalAlertManager modalAlertManager;
   private ViewGroup modalAlertView;
-  @Nullable private View zoVipSection;
-  @Nullable private TextView zoVipSectionLabel;
-  @Nullable private TextView zoVipTapLabel;
-  @Nullable private LinearLayout zoVipStripContainer;
   @Nullable private View zoFilterChipsScroll;
   @Nullable private TextView zoChipAll;
   @Nullable private TextView zoChipMissed;
@@ -322,11 +320,67 @@ public class CallLogFragment extends Fragment
     return view;
   }
 
-  private void deleteCallsWithUndo(@NonNull CallLogListItemViewHolder call) {
+  private void setupCallSelection(@NonNull View view) {
+    Context ctx = requireContext();
+    selectionBar = view.findViewById(R.id.zo_selection_bar);
+    selectionBar.setBackground(ZeroOneStyleEngine.createFloatingNavBackground(ctx));
+    selectionBar.setElevation(ZeroOneStyleEngine.dp(ctx, 5f));
+    TextView count = view.findViewById(R.id.zo_selection_count);
+    count.setTextColor(ZeroOneStyleEngine.getTextPrimary(ctx));
+    ImageView close = view.findViewById(R.id.zo_selection_close);
+    ImageView all = view.findViewById(R.id.zo_selection_all);
+    ImageView delete = view.findViewById(R.id.zo_selection_delete);
+    close.setColorFilter(ZeroOneStyleEngine.getTextPrimary(ctx));
+    all.setColorFilter(ZeroOneStyleEngine.getTextPrimary(ctx));
+    delete.setColorFilter(ZeroOneStyleEngine.getDanger(ctx));
+    close.setOnClickListener(v -> adapter.clearCallSelection());
+    all.setOnClickListener(v -> adapter.selectAllCalls());
+    delete.setOnClickListener(
+        v -> {
+          long[] calls = adapter.getSelectedCallIds();
+          adapter.clearCallSelection();
+          if (calls.length > 0) {
+            deleteCallsWithUndo(calls);
+          }
+        });
+    leaveSelection =
+        new OnBackPressedCallback(false) {
+          @Override
+          public void handleOnBackPressed() {
+            adapter.clearCallSelection();
+          }
+        };
+    requireActivity()
+        .getOnBackPressedDispatcher()
+        .addCallback(getViewLifecycleOwner(), leaveSelection);
+  }
+
+  private void onCallSelectionChanged(int count) {
+    boolean selecting = count > 0;
+    leaveSelection.setEnabled(selecting);
+    selectionBar.setVisibility(selecting ? View.VISIBLE : View.GONE);
+    ((TextView) selectionBar.findViewById(R.id.zo_selection_count))
+        .setText(getString(R.string.voicemailMultiSelectActionBarTitle, String.valueOf(count)));
+    // The bar takes the place of the bottom bar and the keypad button of the main screen
+    View dock = requireActivity().findViewById(R.id.bottom_nav_bar);
+    if (dock != null) {
+      dock.setVisibility(selecting ? View.GONE : View.VISIBLE);
+    }
+    if (requireActivity().findViewById(R.id.fab) instanceof FloatingActionButton) {
+      FloatingActionButton fab = requireActivity().findViewById(R.id.fab);
+      if (selecting) {
+        fab.hide();
+      } else {
+        fab.show();
+      }
+    }
+  }
+
+  private void deleteCallsWithUndo(@NonNull long[] callIds) {
     Context appContext = requireContext().getApplicationContext();
     ZeroOneCallLogDeleter.delete(
         appContext,
-        call.callIds,
+        callIds,
         deleted -> {
           // Also when nothing was deleted, which brings the card back
           reloadCalls();
@@ -387,12 +441,14 @@ public class CallLogFragment extends Fragment
         new CallLogSwipeCallback() {
           @Override
           boolean isSwipeEnabled() {
-            return adapter != null && adapter.actionMode == null;
+            return adapter != null
+                && adapter.actionMode == null
+                && !adapter.isSelectingCalls();
           }
 
           @Override
           void onDelete(@NonNull CallLogListItemViewHolder call) {
-            deleteCallsWithUndo(call);
+            deleteCallsWithUndo(call.callIds);
           }
 
           @Override
@@ -422,58 +478,8 @@ public class CallLogFragment extends Fragment
     selectUnselectAllIcon.setOnClickListener(this);
     selectUnselectAllViewText.setOnClickListener(this);
 
-    setupZeroOneVipStrip(view);
     setupZeroOneFilterChips(view);
-  }
-
-  private void setupZeroOneVipStrip(@NonNull View view) {
-    zoVipSection = view.findViewById(R.id.zo_vip_section);
-    zoVipSectionLabel = view.findViewById(R.id.zo_vip_section_label);
-    zoVipTapLabel = view.findViewById(R.id.zo_vip_tap_label);
-    zoVipStripContainer = view.findViewById(R.id.zo_vip_strip_container);
-    if (zoVipSection == null || zoVipStripContainer == null) {
-      return;
-    }
-    boolean showVip = !isCallLogActivity && callTypeFilter != Calls.VOICEMAIL_TYPE;
-    zoVipSection.setVisibility(showVip ? View.VISIBLE : View.GONE);
-    if (!showVip) {
-      return;
-    }
-    Context ctx = getContext();
-    if (ctx != null) {
-      if (zoVipSectionLabel != null) {
-        zoVipSectionLabel.setTextColor(ZeroOneStyleEngine.getTextSecondary(ctx));
-      }
-      if (zoVipTapLabel != null) {
-        zoVipTapLabel.setTextColor(ZeroOneStyleEngine.getPrimary(ctx));
-        zoVipTapLabel.setOnClickListener(
-            v -> {
-              Context c = getContext();
-              if (c != null) {
-                ZeroOneVipSpeedDialHelper.showSpeedDialSlotPicker(c, this::refreshZeroOneVipStrip);
-              }
-            });
-      }
-    }
-    refreshZeroOneVipStrip();
-  }
-
-  private void refreshZeroOneVipStrip() {
-    Context ctx = getContext();
-    if (ctx == null || zoVipStripContainer == null || zoVipSection == null
-        || zoVipSection.getVisibility() != View.VISIBLE) {
-      return;
-    }
-    ZeroOneVipSpeedDialHelper.loadAsync(
-        ctx,
-        entries -> {
-          Context uiCtx = getContext();
-          if (uiCtx == null || !isAdded() || zoVipStripContainer == null) {
-            return;
-          }
-          ZeroOneVipSpeedDialHelper.populateStrip(
-              uiCtx, zoVipStripContainer, entries, this::refreshZeroOneVipStrip);
-        });
+    setupCallSelection(view);
   }
 
   private void setupZeroOneFilterChips(@NonNull View view) {
@@ -521,6 +527,7 @@ public class CallLogFragment extends Fragment
         v -> {
           ZeroOneStyleEngine.animateSpringBounce(v);
           if (callTypeFilter != targetFilter) {
+            adapter.clearCallSelection();
             callTypeFilter = targetFilter;
             refreshDataRequired = true;
             updateEmptyMessage(callTypeFilter);
@@ -533,6 +540,8 @@ public class CallLogFragment extends Fragment
   /** Whether the Recents filter chips are shown, so a sideways swipe can move between them. */
   public boolean canSwipeZeroOneFilters() {
     return isAdded()
+        && adapter != null
+        && !adapter.isSelectingCalls()
         && !isCallLogActivity
         && zoFilterChipsScroll != null
         && zoFilterChipsScroll.getVisibility() == View.VISIBLE;
@@ -662,6 +671,9 @@ public class CallLogFragment extends Fragment
             new FilteredNumberAsyncQueryHandler(requireActivity()),
             activityType);
     recyclerView.setAdapter(adapter);
+    if (getVoicemailPlaybackPresenter() == null) {
+      adapter.setCallSelectionListener(this::onCallSelectionChanged);
+    }
     if (adapter.getOnScrollListener() != null) {
       recyclerView.addOnScrollListener(adapter.getOnScrollListener());
     }
@@ -727,7 +739,6 @@ public class CallLogFragment extends Fragment
     this.hasReadCallLogPermission = hasReadCallLogPermission;
 
     refreshData();
-    refreshZeroOneVipStrip();
     adapter.onResume();
 
     rescheduleDisplayUpdate();
@@ -747,6 +758,7 @@ public class CallLogFragment extends Fragment
       onNotVisible();
     }
     cancelDisplayUpdate();
+    adapter.clearCallSelection();
     adapter.onPause();
     super.onPause();
   }

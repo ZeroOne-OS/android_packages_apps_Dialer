@@ -344,7 +344,8 @@ public final class CallLogListItemViewHolder extends RecyclerView.ViewHolder
       quickContactView.setMulitSelectListeners(
           this.expandCollapseListener, onActionModeStateChangedListener);
     } else {
-      primaryActionView.setOnCreateContextMenuListener(this);
+      // Selects calls. Copying and blocking the number are in the opened row.
+      primaryActionView.setOnLongClickListener(longPressListener);
     }
   }
 

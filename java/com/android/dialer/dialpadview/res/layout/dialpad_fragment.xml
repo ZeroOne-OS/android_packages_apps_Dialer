@@ -20,7 +20,6 @@
     class="com.android.dialer.dialpadview.DialpadFragment$DialpadSlidingRelativeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/zo_dialpad_scrim"
     android:clipChildren="false"
     android:forceDarkAllowed="false">
 
@@ -30,8 +29,7 @@
       android:clipChildren="false"
       android:orientation="vertical">
 
-    <!-- The space above the sheet. Touches are handled by the root, see
-         DialpadSlidingRelativeLayout. -->
+    <!-- The page behind stays in use here: recent calls, or the matches for what is typed -->
     <View
         android:id="@+id/spacer"
         android:layout_width="match_parent"

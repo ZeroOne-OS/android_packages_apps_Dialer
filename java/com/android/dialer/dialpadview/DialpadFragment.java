@@ -93,7 +93,6 @@ import com.android.dialer.common.FragmentUtils;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
-import com.android.dialer.zeroone.ZeroOneDialpadT9Helper;
 import com.android.dialer.zeroone.ZeroOneMessagingHelper;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
@@ -212,7 +211,6 @@ public class DialpadFragment extends Fragment
   private boolean isLandscape;
 
   private PhoneAccountHandle selectedAccount;
-  @Nullable private LinearLayout zoDialpadT9Container;
   @Nullable private View zoDialpadSimBtn;
   @Nullable private TextView zoDialpadSimLabel;
   @Nullable private TextView zoDialpadSimCarrier;
@@ -363,7 +361,6 @@ public class DialpadFragment extends Fragment
       dialpadQueryListener.onDialpadQueryChanged(digits.getText().toString());
     }
 
-    refreshZeroOneT9Bar();
     updateDeleteButtonEnabledState();
   }
 
@@ -463,10 +460,10 @@ public class DialpadFragment extends Fragment
 
               @Override
               public void onDismiss() {
-                LogUtil.i("DialpadFragment.onDismiss", "dialpad swiped away or tapped beside");
+                LogUtil.i("DialpadFragment.onDismiss", "dialpad swiped away");
                 if (getActivity() != null) {
                   FragmentUtils.getParentUnsafe(DialpadFragment.this, HostInterface.class)
-                      .onDialpadSpacerTouchWithEmptyQuery();
+                      .onDialpadDismissed();
                 }
               }
             });
@@ -477,12 +474,11 @@ public class DialpadFragment extends Fragment
           v -> {
             if (getActivity() != null) {
               FragmentUtils.getParentUnsafe(this, HostInterface.class)
-                  .onDialpadSpacerTouchWithEmptyQuery();
+                  .onDialpadDismissed();
             }
           });
     }
 
-    zoDialpadT9Container = fragmentView.findViewById(R.id.zo_dialpad_t9_container);
     zoDialpadSimBtn = fragmentView.findViewById(R.id.zo_dialpad_sim_btn);
     zoDialpadSimLabel = fragmentView.findViewById(R.id.zo_dialpad_sim_label);
     zoDialpadSimCarrier = fragmentView.findViewById(R.id.zo_dialpad_sim_carrier);
@@ -619,24 +615,6 @@ public class DialpadFragment extends Fragment
       }
       zoDialpadSimCarrier.setText(text);
     }
-  }
-
-  private void refreshZeroOneT9Bar() {
-    Context ctx = getContext();
-    if (ctx == null || zoDialpadT9Container == null || digits == null) {
-      return;
-    }
-    ZeroOneDialpadT9Helper.updateBar(
-        ctx,
-        zoDialpadT9Container,
-        digits.getText().toString(),
-        number -> {
-          CallIntentBuilder builder =
-              new CallIntentBuilder(number, CallInitiationType.Type.DIALPAD)
-                  .setPhoneAccountHandle(selectedAccount);
-          PreCall.start(ctx, builder);
-          hideAndClearDialpad();
-        });
   }
 
   /**
@@ -955,7 +933,6 @@ public class DialpadFragment extends Fragment
 
     updateDialpadHint();
     refreshZeroOneSimAccounts();
-    refreshZeroOneT9Bar();
     if (getContext() != null) {
       ZeroOneVipSpeedDialHelper.loadAsync(
           getContext(),
@@ -963,7 +940,6 @@ public class DialpadFragment extends Fragment
             if (dialpadView != null && isAdded()) {
               dialpadView.refreshSpeedDialLabels();
               if (isDigitsEmpty()) {
-                refreshZeroOneT9Bar();
               }
             }
           });
@@ -1310,6 +1286,13 @@ public class DialpadFragment extends Fragment
             hideAndClearDialpad();
             return true;
           }
+          // Nobody on this key yet: choose someone
+          this.digits.getText().clear();
+          stopTone();
+          pressedDialpadKeys.remove(view);
+          ZeroOneVipSpeedDialHelper.showSpeedDialSlotPicker(
+              getContext(), dialpadView::refreshSpeedDialLabels);
+          return true;
         }
       }
     }
@@ -1769,7 +1752,6 @@ public class DialpadFragment extends Fragment
         dialpadView.animateShow();
       }
       refreshZeroOneSimAccounts();
-      refreshZeroOneT9Bar();
       if (dialpadView != null) {
         dialpadView.refreshSpeedDialLabels();
       }
@@ -1786,11 +1768,17 @@ public class DialpadFragment extends Fragment
     animate = value;
   }
 
-  public int getDialpadHeight() {
-    if (dialpadView == null) {
+  /** How much of the page the dialpad covers from the bottom, or from the end in landscape. */
+  public int getCoveredSize() {
+    View sheet = getView() == null ? null : getView().findViewById(R.id.zo_dialpad_sheet);
+    if (sheet == null) {
       return 0;
     }
-    return dialpadView.getHeight();
+    return isLandscape ? sheet.getWidth() : sheet.getHeight();
+  }
+
+  public boolean isLandscape() {
+    return isLandscape;
   }
 
   public void process_quote_emergency_unquote(String query) {
@@ -1854,27 +1842,22 @@ public class DialpadFragment extends Fragment
 
   public interface HostInterface {
 
-    /**
-     * Notifies the parent activity that the space above the dialpad has been tapped with no query
-     * in the dialpad present. In most situations this will cause the dialpad to be dismissed,
-     * unless there happens to be content showing.
-     */
-    boolean onDialpadSpacerTouchWithEmptyQuery();
+    /** The dialpad was swiped down, or its handle was tapped, and should be hidden. */
+    void onDialpadDismissed();
 
     /** Returns true if this fragment's parent want the dialpad to show the dialpad chooser. */
     boolean shouldShowDialpadChooser();
   }
 
   /**
-   * The full-screen holder of the dialpad: a scrim, and the sheet with the dialpad on it.
+   * The full-screen holder of the sheet with the dialpad on it.
    *
-   * <p>It takes every touch, so nothing behind the scrim can be tapped through it. A tap beside the
-   * sheet closes the dialpad, and so does swiping it down from anywhere on it. The scrim stays in
-   * place and fades while the sheet moves.
+   * <p>The sheet takes every touch on it, also between the keys, and closes when it is swiped down
+   * from anywhere on it. Touches beside it are left to the list there, which stays in use.
    */
   public static class DialpadSlidingRelativeLayout extends RelativeLayout {
 
-    /** Gets the gestures on the sheet and beside it. */
+    /** Gets the gestures on the sheet. */
     interface Listener {
       /** A finger went down on the sheet, before any key gets to know. */
       void onSheetTouched();
@@ -1899,8 +1882,6 @@ public class DialpadFragment extends Fragment
     private float downX;
     private float downY;
     private float dragSlop;
-    /** 1 for the full scrim. */
-    private float scrimLevel = 1f;
     private boolean downBesideSheet;
     private boolean dragPossible;
     private boolean dragging;
@@ -1923,9 +1904,6 @@ public class DialpadFragment extends Fragment
     protected void onFinishInflate() {
       super.onFinishInflate();
       sheet = findViewById(R.id.zo_dialpad_sheet);
-      if (getBackground() != null) {
-        setBackground(getBackground().mutate());
-      }
     }
 
     void setListener(@Nullable Listener listener) {
@@ -1934,7 +1912,6 @@ public class DialpadFragment extends Fragment
 
     void slideIn(long duration, boolean sideways, Runnable onEnd) {
       sheet.animate().cancel();
-      setScrim(0f);
       // The distance is known once the view, just shown, has been laid out
       OneShotPreDrawListener.add(
           sheet,
@@ -1948,7 +1925,6 @@ public class DialpadFragment extends Fragment
                 .translationY(0f)
                 .setDuration(duration)
                 .setInterpolator(AnimUtils.EASE_IN)
-                .setUpdateListener(a -> setScrim(a.getAnimatedFraction()))
                 .withEndAction(onEnd);
           });
       sheet.invalidate();
@@ -1956,7 +1932,6 @@ public class DialpadFragment extends Fragment
 
     void slideOut(long duration, boolean sideways, Runnable onEnd) {
       float distance = closedDistance(sideways);
-      float scrim = scrimLevel;
       sheet.animate().cancel();
       sheet
           .animate()
@@ -1964,7 +1939,6 @@ public class DialpadFragment extends Fragment
           .translationY(sideways ? sheet.getTranslationY() : distance)
           .setDuration(duration)
           .setInterpolator(AnimUtils.EASE_OUT)
-          .setUpdateListener(a -> setScrim(scrim * (1f - a.getAnimatedFraction())))
           .withEndAction(onEnd);
     }
 
@@ -1976,13 +1950,6 @@ public class DialpadFragment extends Fragment
             : getWidth() - sheet.getLeft();
       }
       return getHeight() - sheet.getTop();
-    }
-
-    private void setScrim(float level) {
-      scrimLevel = Math.max(0f, Math.min(1f, level));
-      if (getBackground() != null) {
-        getBackground().setAlpha(Math.round(255 * scrimLevel));
-      }
     }
 
     @Override
@@ -2000,7 +1967,7 @@ public class DialpadFragment extends Fragment
           if (!downBesideSheet && listener != null) {
             listener.onSheetTouched();
           }
-          return downBesideSheet;
+          return false;
         case MotionEvent.ACTION_POINTER_DOWN:
           // Two thumbs typing
           dragPossible = false;
@@ -2015,21 +1982,19 @@ public class DialpadFragment extends Fragment
     @SuppressLint("ClickableViewAccessibility") // The handle on the sheet is the button for this
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
+      if (ev.getActionMasked() == MotionEvent.ACTION_DOWN && downBesideSheet) {
+        return false;
+      }
       track(ev);
       switch (ev.getActionMasked()) {
         case MotionEvent.ACTION_MOVE:
           if (dragging || maybeStartDrag(ev)) {
-            float offset = Math.max(0f, ev.getY() - downY - dragSlop);
-            sheet.setTranslationY(offset);
-            setScrim(1f - offset / Math.max(1, sheet.getHeight()));
+            sheet.setTranslationY(Math.max(0f, ev.getY() - downY - dragSlop));
           }
           break;
         case MotionEvent.ACTION_UP:
           if (dragging) {
             endDrag();
-          } else if (downBesideSheet
-              && Math.hypot(ev.getX() - downX, ev.getY() - downY) < touchSlop * 2) {
-            dismiss();
           }
           recycleTracker();
           break;
@@ -2048,7 +2013,7 @@ public class DialpadFragment extends Fragment
     private boolean maybeStartDrag(MotionEvent ev) {
       float dx = Math.abs(ev.getX() - downX);
       float dy = ev.getY() - downY;
-      if (!dragPossible || dragging || dy <= dragSlop || dy < dx * 1.5f) {
+      if (!dragPossible || downBesideSheet || dragging || dy <= dragSlop || dy < dx * 1.5f) {
         return false;
       }
       dragging = true;
@@ -2076,13 +2041,11 @@ public class DialpadFragment extends Fragment
 
     private void settleBack() {
       dragging = false;
-      float scrim = scrimLevel;
       sheet
           .animate()
           .translationY(0f)
           .setDuration(220)
-          .setInterpolator(AnimUtils.EASE_OUT_EASE_IN)
-          .setUpdateListener(a -> setScrim(scrim + (1f - scrim) * a.getAnimatedFraction()));
+          .setInterpolator(AnimUtils.EASE_OUT_EASE_IN);
     }
 
     private void dismiss() {

@@ -19,7 +19,6 @@
     class="com.android.dialer.dialpadview.DialpadFragment$DialpadSlidingRelativeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/zo_dialpad_scrim"
     android:forceDarkAllowed="false">
 
   <LinearLayout

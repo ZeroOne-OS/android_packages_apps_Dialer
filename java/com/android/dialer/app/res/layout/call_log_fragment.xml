@@ -58,69 +58,6 @@
     android:layout_height="match_parent"
     android:visibility="gone"/>
 
-  <!-- ZeroOne Phone 2.0 VIP Speed Dial Scallop Orbit -->
-  <LinearLayout
-    android:id="@+id/zo_vip_section"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
-
-    <LinearLayout
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:gravity="center_vertical"
-      android:orientation="horizontal"
-      android:paddingStart="18dp"
-      android:paddingEnd="18dp"
-      android:paddingTop="4dp"
-      android:paddingBottom="8dp">
-
-      <TextView
-        android:id="@+id/zo_vip_section_label"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-        android:letterSpacing="0.08"
-        android:text="@string/zo_vip_section_title"
-        android:textAllCaps="true"
-        android:textSize="11sp"
-        android:textStyle="bold"/>
-
-      <TextView
-        android:id="@+id/zo_vip_tap_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:clickable="true"
-        android:focusable="true"
-        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
-        android:letterSpacing="0.08"
-        android:text="@string/zo_vip_tap_to_call"
-        android:textAllCaps="true"
-        android:textSize="11sp"
-        android:textStyle="bold"/>
-    </LinearLayout>
-
-    <HorizontalScrollView
-      android:id="@+id/zo_vip_strip_scroll"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:clipToPadding="false"
-      android:overScrollMode="never"
-      android:paddingStart="16dp"
-      android:paddingEnd="16dp"
-      android:paddingBottom="10dp"
-      android:scrollbars="none">
-
-      <LinearLayout
-        android:id="@+id/zo_vip_strip_container"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"/>
-    </HorizontalScrollView>
-  </LinearLayout>
-
   <!-- ZeroOne Phone 2.0 Smart Filter Chips (All | Missed | Recorded | Blocked | Incoming | Outgoing) -->
   <HorizontalScrollView
     android:id="@+id/zo_filter_chips_scroll"
@@ -143,7 +80,7 @@
       <TextView
         android:id="@+id/zo_chip_all"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:layout_marginEnd="7dp"
         android:clickable="true"
         android:focusable="true"
@@ -152,13 +89,13 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_all"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
 
       <TextView
         android:id="@+id/zo_chip_missed"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:layout_marginEnd="7dp"
         android:clickable="true"
         android:focusable="true"
@@ -167,13 +104,13 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_missed"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
 
       <TextView
         android:id="@+id/zo_chip_recordings"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:layout_marginEnd="7dp"
         android:clickable="true"
         android:drawablePadding="5dp"
@@ -183,13 +120,13 @@
         android:paddingStart="13dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_recordings"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
 
       <TextView
         android:id="@+id/zo_chip_blocked"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:layout_marginEnd="7dp"
         android:clickable="true"
         android:drawablePadding="5dp"
@@ -199,13 +136,13 @@
         android:paddingStart="13dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_blocked"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
 
       <TextView
         android:id="@+id/zo_chip_incoming"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:layout_marginEnd="7dp"
         android:clickable="true"
         android:focusable="true"
@@ -214,13 +151,13 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_incoming"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
 
       <TextView
         android:id="@+id/zo_chip_outgoing"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="38dp"
         android:clickable="true"
         android:focusable="true"
         android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
@@ -228,7 +165,7 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:text="@string/zo_filter_outgoing"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold"/>
     </LinearLayout>
   </HorizontalScrollView>
@@ -250,5 +187,58 @@
     android:layout_weight="1"
     android:layout_gravity="center"
     android:gravity="center_vertical"/>
+
+  <!-- In place of the bottom bar while calls are selected -->
+  <LinearLayout
+      android:id="@+id/zo_selection_bar"
+      android:layout_width="match_parent"
+      android:layout_height="62dp"
+      android:layout_marginStart="14dp"
+      android:layout_marginEnd="14dp"
+      android:layout_marginBottom="14dp"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingStart="6dp"
+      android:paddingEnd="6dp"
+      android:visibility="gone">
+
+    <ImageButton
+        android:id="@+id/zo_selection_close"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/zo_ended_close"
+        android:scaleType="center"
+        android:src="@drawable/quantum_ic_close_vd_theme_24"/>
+
+    <TextView
+        android:id="@+id/zo_selection_count"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:accessibilityLiveRegion="polite"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+    <ImageButton
+        android:id="@+id/zo_selection_all"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/select_all"
+        android:scaleType="center"
+        android:src="@drawable/ic_zo_select_all"/>
+    <ImageButton
+        android:id="@+id/zo_selection_delete"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/delete"
+        android:scaleType="center"
+        android:src="@drawable/quantum_ic_delete_vd_theme_24"/>
+  </LinearLayout>
 
 </LinearLayout>

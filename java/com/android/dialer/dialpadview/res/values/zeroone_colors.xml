@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-     SPDX-FileCopyrightText: 2026 ZeroOne OS
-     SPDX-License-Identifier: Apache-2.0
--->
-<resources>
-  <!-- Over the blurred page behind the dialpad -->
-  <color name="zo_dialpad_scrim">#66000000</color>
-</resources>

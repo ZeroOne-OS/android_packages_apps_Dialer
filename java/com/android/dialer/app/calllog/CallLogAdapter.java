@@ -80,10 +80,13 @@ import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.zeroone.ZeroOneInlineAudioPlayer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.IntConsumer;
 
 /** Adapter class to fill in data for the Call Log. */
 public class CallLogAdapter extends GroupingListAdapter
@@ -133,6 +136,10 @@ public class CallLogAdapter extends GroupingListAdapter
   public boolean selectAllMode = false;
   public boolean deselectAllMode = false;
   private final SparseArray<String> selectedItems = new SparseArray<>();
+
+  /** The calls selected to be deleted: the row ids of each shown entry, by the id of its first. */
+  private final Map<Long, long[]> selectedCalls = new LinkedHashMap<>();
+  @Nullable private IntConsumer callSelectionListener;
 
   private final ActionMode.Callback actionModeCallback =
       new ActionMode.Callback() {
@@ -239,6 +246,11 @@ public class CallLogAdapter extends GroupingListAdapter
               return true;
             }
           }
+          if (voicemailPlaybackPresenter == null
+              && callSelectionListener != null
+              && v.getTag() instanceof CallLogListItemViewHolder) {
+            toggleCall((CallLogListItemViewHolder) v.getTag());
+          }
           return true;
         }
       };
@@ -250,6 +262,10 @@ public class CallLogAdapter extends GroupingListAdapter
         public void onClick(View v) {
           CallLogListItemViewHolder viewHolder = (CallLogListItemViewHolder) v.getTag();
           if (viewHolder == null) {
+            return;
+          }
+          if (isSelectingCalls()) {
+            toggleCall(viewHolder);
             return;
           }
           if (actionMode != null && viewHolder.voicemailUri != null) {
@@ -304,6 +320,58 @@ public class CallLogAdapter extends GroupingListAdapter
           }
         }
       };
+
+  /** Gets the number of selected calls whenever it changes. Without it calls can't be selected. */
+  public void setCallSelectionListener(@Nullable IntConsumer listener) {
+    callSelectionListener = listener;
+  }
+
+  public boolean isSelectingCalls() {
+    return !selectedCalls.isEmpty();
+  }
+
+  private void toggleCall(CallLogListItemViewHolder call) {
+    if (call.callIds == null || call.callIds.length == 0) {
+      return;
+    }
+    if (selectedCalls.remove(call.rowId) == null) {
+      selectedCalls.put(call.rowId, call.callIds);
+    }
+    if (currentlyExpandedRowId != NO_EXPANDED_LIST_ITEM) {
+      currentlyExpandedPosition = RecyclerView.NO_POSITION;
+      currentlyExpandedRowId = NO_EXPANDED_LIST_ITEM;
+    }
+    onCallSelectionChanged();
+  }
+
+  public void selectAllCalls() {
+    selectedCalls.clear();
+    for (int i = 0; i < getItemCount(); i++) {
+      Cursor cursor = getItemViewType(i) == VIEW_TYPE_CALLLOG ? (Cursor) getItem(i) : null;
+      if (cursor != null) {
+        selectedCalls.put(cursor.getLong(CallLogQuery.ID), getCallIds(cursor, getGroupSize(i)));
+      }
+    }
+    onCallSelectionChanged();
+  }
+
+  public void clearCallSelection() {
+    if (isSelectingCalls()) {
+      selectedCalls.clear();
+      onCallSelectionChanged();
+    }
+  }
+
+  public long[] getSelectedCallIds() {
+    return selectedCalls.values().stream().flatMapToLong(Arrays::stream).toArray();
+  }
+
+  private void onCallSelectionChanged() {
+    notifyDataSetChanged();
+    if (callSelectionListener != null) {
+      callSelectionListener.accept(selectedCalls.size());
+    }
+  }
 
   @Nullable
   public RecyclerView.OnScrollListener getOnScrollListener() {
@@ -995,6 +1063,11 @@ public class CallLogAdapter extends GroupingListAdapter
     } else if (views.voicemailUri != null) {
       views.checkBoxView.setVisibility(View.GONE);
       views.quickContactView.setVisibility(View.VISIBLE);
+    }
+    if (voicemailPlaybackPresenter == null) {
+      boolean selected = selectedCalls.containsKey(views.rowId);
+      views.checkBoxView.setVisibility(selected ? View.VISIBLE : View.GONE);
+      views.quickContactView.setVisibility(selected ? View.GONE : View.VISIBLE);
     }
     callLogListItemHelper.setPhoneCallDetails(views, details);
     boolean isExpanded = currentlyExpandedRowId == views.rowId;

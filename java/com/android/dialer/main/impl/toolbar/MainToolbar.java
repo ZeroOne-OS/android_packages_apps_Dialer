@@ -60,7 +60,9 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
   @Nullable private View zoShieldPill;
   @Nullable private ImageView zoShieldPillIcon;
   @Nullable private TextView zoShieldPillText;
-  @Nullable private ImageButton zoVaultPill;
+  @Nullable private ImageButton zoHeaderSearch;
+  @Nullable private ImageButton zoHeaderMenu;
+  @Nullable private View zoSearchFrame;
 
   public MainToolbar(Context context, AttributeSet attrs) {
     super(context, attrs);
@@ -82,7 +84,12 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     zoShieldPill = findViewById(R.id.zo_shield_pill);
     zoShieldPillIcon = findViewById(R.id.zo_shield_pill_icon);
     zoShieldPillText = findViewById(R.id.zo_shield_pill_text);
-    zoVaultPill = findViewById(R.id.zo_vault_pill);
+    zoHeaderMenu = optionsMenuButton;
+    zoHeaderSearch = findViewById(R.id.zo_header_search);
+    zoSearchFrame = findViewById(R.id.zo_search_frame);
+    if (zoHeaderSearch != null) {
+      zoHeaderSearch.setOnClickListener(v -> listener.onSearchBarClicked());
+    }
     applyZeroOneStyle();
   }
 
@@ -105,13 +112,8 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
         zoShieldPillText.setTextColor(onAccent);
       }
     }
-    if (zoVaultPill != null) {
-      zoVaultPill.setImageTintList(
-          ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(ctx)));
-      zoVaultPill.setBackground(
-          ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
-      zoVaultPill.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
-    }
+    styleHeaderButton(zoHeaderSearch, soft);
+    styleHeaderButton(zoHeaderMenu, soft);
     if (searchBar != null) {
       searchBar.applyZeroOneStyle();
     }
@@ -129,9 +131,23 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
     }
   }
 
-  public void setOnVaultClickListener(@Nullable OnClickListener clickListener) {
-    if (zoVaultPill != null) {
-      zoVaultPill.setOnClickListener(clickListener);
+  private void styleHeaderButton(@Nullable ImageButton button, boolean soft) {
+    if (button == null) {
+      return;
+    }
+    Context ctx = getContext();
+    button.setImageTintList(ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(ctx)));
+    button.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(ctx, /* accent= */ false));
+    button.setElevation(ZeroOneStyleEngine.dp(ctx, soft ? 3f : 0f));
+  }
+
+  /** The header with the title, or the search field in its place. */
+  private void showSearchField(boolean show) {
+    if (zoHeaderRow != null) {
+      zoHeaderRow.setVisibility(show ? View.GONE : View.VISIBLE);
+    }
+    if (zoSearchFrame != null) {
+      zoSearchFrame.setVisibility(show ? View.VISIBLE : View.GONE);
     }
   }
 
@@ -206,17 +222,14 @@ public final class MainToolbar extends Toolbar implements PopupMenu.OnMenuItemCl
 
   /** @see SearchBarView#collapse(boolean) */
   public void collapse(boolean animate) {
-    if (zoHeaderRow != null) {
-      zoHeaderRow.setVisibility(View.VISIBLE);
-    }
-    searchBar.collapse(animate);
+    // The field leaves at once, so there is nothing to animate back to
+    searchBar.collapse(/* animate= */ false);
+    showSearchField(false);
   }
 
   /** @see SearchBarView#expand(boolean, Optional, boolean) */
   public void expand(boolean animate, Optional<String> text, boolean requestFocus) {
-    if (zoHeaderRow != null) {
-      zoHeaderRow.setVisibility(View.GONE);
-    }
+    showSearchField(true);
     searchBar.expand(animate, text, requestFocus);
     if (slidUp) {
       ViewUtil.doOnGlobalLayout(

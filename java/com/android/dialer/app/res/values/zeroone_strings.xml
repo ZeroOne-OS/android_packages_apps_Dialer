@@ -170,6 +170,19 @@
   <string name="zo_badge_spam">SPAM</string>
   <string name="zo_note_prefix">Note: %1$s</string>
 
+  <string name="zo_incall_more">More</string>
+  <string name="zo_block_and_decline">Decline and block</string>
+  <string name="zo_ended_length">Call ended · %1$s</string>
+  <string name="zo_ended_call_again">Call again</string>
+  <string name="zo_ended_close">Close</string>
+  <string name="zo_ended_message">Message</string>
+  <string name="zo_ended_remind">Remind in 1 hour</string>
+  <string name="zo_ended_remind_label">Call %1$s</string>
+  <string name="zo_cat_calls">Calls</string>
+  <string name="zo_answer_by_sliding_title">Slide to answer</string>
+  <string name="zo_answer_by_sliding_summary">Drag the button to the right to answer, to the left to decline. Off shows two buttons.</string>
+  <string name="zo_call_ended_screen_title">Show actions after a call</string>
+  <string name="zo_call_ended_screen_summary">Message, note, reminder or call again, for a few seconds</string>
   <string name="zo_quick_wa">WhatsApp</string>
   <string name="zo_quick_tg">Telegram</string>
   <string name="zo_quick_note">Note</string>

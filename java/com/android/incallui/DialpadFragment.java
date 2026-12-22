@@ -17,8 +17,10 @@
 
 package com.android.incallui;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.telephony.PhoneNumberUtils;
 import android.util.ArrayMap;
@@ -26,13 +28,17 @@ import android.util.AttributeSet;
 import android.view.ContextThemeWrapper;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnKeyListener;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import androidx.annotation.Nullable;
 
 import com.android.dialer.R;
 import com.android.dialer.common.LogUtil;
@@ -170,10 +176,6 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
       lp.setMargins(0, 0, 0, 0);
       dialpadView.setLayoutParams(lp);
     }
-    View t9Scroll = dialpadView.findViewById(R.id.zo_dialpad_t9_scroll);
-    if (t9Scroll != null) {
-      t9Scroll.setVisibility(View.GONE);
-    }
     // The empty-digits hint of the shared dialpad layout ("Tap digits or hold 2–9 for Speed
     // Dial") belongs to the dialer: only its DialpadFragment hides it once digits are typed, so
     // here it stayed on top of the DTMF digits, and speed dial does not apply during a call.
@@ -195,6 +197,15 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
     }
     if (dtmfDialerField != null) {
       dtmfDialerField.setTextColor(0xFFF4F6FC);
+    }
+    if (parent instanceof DialpadSlidingLinearLayout) {
+      ((DialpadSlidingLinearLayout) parent)
+          .setOnDismiss(
+              () -> {
+                if (getActivity() != null) {
+                  getActivity().onBackPressed();
+                }
+              });
     }
 
     return parent;
@@ -301,33 +312,132 @@ public class DialpadFragment extends BaseFragment<DialpadPresenter, DialpadUi>
   }
 
   /**
-   * LinearLayout with getter and setter methods for the translationY property using floats, for
-   * animation purposes.
+   * Holds the keypad, and closes it when it is swiped down.
+   *
+   * <p>The swipe has to begin above the keys: a key sends its tone to the other side as soon as it
+   * is touched, which can't be taken back.
    */
   public static class DialpadSlidingLinearLayout extends LinearLayout {
 
+    private static final float DISMISS_DISTANCE_DP = 72f;
+    private static final float DISMISS_VELOCITY_DP = 700f;
+
+    private final int touchSlop;
+    private final float density;
+    @Nullable private Runnable onDismiss;
+    @Nullable private VelocityTracker velocityTracker;
+    private float downX;
+    private float downY;
+    private boolean possible;
+    private boolean dragging;
+
     public DialpadSlidingLinearLayout(Context context) {
-      super(context);
+      this(context, null);
     }
 
     public DialpadSlidingLinearLayout(Context context, AttributeSet attrs) {
-      super(context, attrs);
+      this(context, attrs, 0);
     }
 
     public DialpadSlidingLinearLayout(Context context, AttributeSet attrs, int defStyle) {
       super(context, attrs, defStyle);
+      touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+      density = getResources().getDisplayMetrics().density;
     }
 
-    public float getYFraction() {
-      final int height = getHeight();
-      if (height == 0) {
-        return 0;
+    void setOnDismiss(@Nullable Runnable onDismiss) {
+      this.onDismiss = onDismiss;
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent ev) {
+      switch (ev.getActionMasked()) {
+        case MotionEvent.ACTION_DOWN:
+          downX = ev.getX();
+          downY = ev.getY();
+          dragging = false;
+          possible = !isOnKeys(ev);
+          if (velocityTracker != null) {
+            velocityTracker.recycle();
+          }
+          velocityTracker = VelocityTracker.obtain();
+          velocityTracker.addMovement(ev);
+          return false;
+        case MotionEvent.ACTION_POINTER_DOWN:
+          possible = false;
+          return false;
+        case MotionEvent.ACTION_MOVE:
+          return maybeStart(ev);
+        default:
+          return false;
       }
-      return getTranslationY() / height;
     }
 
-    public void setYFraction(float yFraction) {
-      setTranslationY(yFraction * getHeight());
+    @SuppressLint("ClickableViewAccessibility") // The handle and the back button do the same
+    @Override
+    public boolean onTouchEvent(MotionEvent ev) {
+      switch (ev.getActionMasked()) {
+        case MotionEvent.ACTION_MOVE:
+          if (dragging || maybeStart(ev)) {
+            if (velocityTracker != null) {
+              velocityTracker.addMovement(ev);
+            }
+            setTranslationY(Math.max(0f, ev.getY() + getTranslationY() - downY - touchSlop));
+          }
+          break;
+        case MotionEvent.ACTION_UP:
+          if (dragging) {
+            float velocity = 0f;
+            if (velocityTracker != null) {
+              velocityTracker.computeCurrentVelocity(1000);
+              velocity = velocityTracker.getYVelocity();
+            }
+            boolean dismiss =
+                getTranslationY() > DISMISS_DISTANCE_DP * density
+                    || velocity > DISMISS_VELOCITY_DP * density;
+            settle();
+            if (dismiss && onDismiss != null) {
+              onDismiss.run();
+            }
+          }
+          break;
+        case MotionEvent.ACTION_CANCEL:
+          if (dragging) {
+            settle();
+          }
+          break;
+        default:
+          break;
+      }
+      return true;
+    }
+
+    private boolean maybeStart(MotionEvent ev) {
+      float dy = ev.getY() - downY;
+      if (!possible || dragging || dy <= touchSlop || dy < Math.abs(ev.getX() - downX) * 1.5f) {
+        return false;
+      }
+      dragging = true;
+      return true;
+    }
+
+    private void settle() {
+      dragging = false;
+      animate().translationY(0f).setDuration(180);
+      if (velocityTracker != null) {
+        velocityTracker.recycle();
+        velocityTracker = null;
+      }
+    }
+
+    private boolean isOnKeys(MotionEvent ev) {
+      View keys = findViewById(R.id.dialpad);
+      if (keys == null) {
+        return false;
+      }
+      Rect bounds = new Rect(0, 0, keys.getWidth(), keys.getHeight());
+      offsetDescendantRectToMyCoords(keys, bounds);
+      return bounds.contains(Math.round(ev.getX()), Math.round(ev.getY()));
     }
   }
 }
