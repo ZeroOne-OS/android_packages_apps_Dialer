@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">Butiran</string>
     <string name="zo_quick_save_contact">Tambah Kenalan</string>
+    <string name="zo_call_deleted">Panggilan dipadamkan</string>
     <string name="zo_dialpad_empty_hint">Ketik digit atau tahan 2–9 untuk Dail Laju</string>
     <string name="zo_dialpad_call_btn">Panggil</string>
     <string name="zo_dialpad_new_contact">Kenalan baharu (%1$s)</string>

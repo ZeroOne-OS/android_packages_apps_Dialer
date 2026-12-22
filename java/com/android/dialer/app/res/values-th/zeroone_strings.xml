@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">รายละเอียด</string>
     <string name="zo_quick_save_contact">เพิ่มรายชื่อติดต่อ</string>
+    <string name="zo_call_deleted">ลบการโทรแล้ว</string>
     <string name="zo_dialpad_empty_hint">แตะตัวเลขหรือกด 2–9 ค้างไว้เพื่อโทรด่วน</string>
     <string name="zo_dialpad_call_btn">โทร</string>
     <string name="zo_dialpad_new_contact">รายชื่อติดต่อใหม่ (%1$s)</string>

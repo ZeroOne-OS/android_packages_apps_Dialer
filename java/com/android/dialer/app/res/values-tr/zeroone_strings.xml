@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">Ayrıntılar</string>
     <string name="zo_quick_save_contact">Kişi ekle</string>
+    <string name="zo_call_deleted">Arama silindi</string>
     <string name="zo_dialpad_empty_hint">Rakamlara dokun veya hızlı arama için 2–9\'u basılı tut</string>
     <string name="zo_dialpad_call_btn">Ara</string>
     <string name="zo_dialpad_new_contact">Yeni kişi (%1$s)</string>

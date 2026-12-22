@@ -134,6 +134,8 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
   private MainDialpadFragmentHost dialpadFragmentHostInterface;
   private MainSearchController searchController;
   @Nullable private ZeroOneTabSwipe tabSwipe;
+  /** Whether the current touch began on something that is swiped sideways itself. */
+  private boolean touchHasOwnSwipe;
   private MainOnDialpadQueryChangedListener onDialpadQueryChangedListener;
   private MainDialpadListener dialpadListener;
   private MainSearchFragmentListener searchFragmentListener;
@@ -526,11 +528,31 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
 
   @Override
   public boolean onDispatchTouchEvent(MotionEvent ev) {
-    return tabSwipe != null && tabSwipe.onDispatchTouchEvent(ev);
+    if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+      touchHasOwnSwipe = hasOwnSwipeAt(ev.getRawX(), ev.getRawY());
+    }
+    return tabSwipe != null && !touchHasOwnSwipe && tabSwipe.onDispatchTouchEvent(ev);
+  }
+
+  /** Swiping a call deletes it or opens a message, and swiping the bottom bar switches tabs. */
+  private boolean hasOwnSwipeAt(float rawX, float rawY) {
+    if (bottomNav != null && bottomNav.isShown()) {
+      int[] position = new int[2];
+      bottomNav.getLocationOnScreen(position);
+      if (rawX >= position[0]
+          && rawX < position[0] + bottomNav.getWidth()
+          && rawY >= position[1]
+          && rawY < position[1] + bottomNav.getHeight()) {
+        return true;
+      }
+    }
+    CallLogFragment callLog = visibleCallLogFragment();
+    return callLog != null && callLog.isSwipeableCallAt(rawX, rawY);
   }
 
   /**
-   * A sideways swipe moves between the filter chips at the top of Recents (All, Missed, ...).
+   * A sideways swipe beside the calls moves between the filter chips at the top of Recents (All,
+   * Missed, ...).
    * Off on the other tabs, over search, dialpad or selection.
    */
   private boolean canSwipeTabs() {

@@ -178,6 +178,8 @@
   <string name="zo_quick_sms">SMS</string>
   <string name="zo_quick_details">Details</string>
   <string name="zo_quick_save_contact">Add Contact</string>
+  <!-- Shown for a moment after a call was swiped away in the call history, next to UNDO -->
+  <string name="zo_call_deleted">Call deleted</string>
   <string name="zo_dialpad_empty_hint">Tap digits or hold 2–9 for Speed Dial</string>
   <string name="zo_dialpad_call_btn">Call</string>
   <string name="zo_dialpad_new_contact">New contact (%1$s)</string>

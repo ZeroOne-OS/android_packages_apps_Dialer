@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">短信</string>
     <string name="zo_quick_details">详情</string>
     <string name="zo_quick_save_contact">添加联系人</string>
+    <string name="zo_call_deleted">通话已删除</string>
     <string name="zo_dialpad_empty_hint">点按数字，或长按 2–9 快速拨号</string>
     <string name="zo_dialpad_call_btn">拨号</string>
     <string name="zo_dialpad_new_contact">新建联系人（%1$s）</string>

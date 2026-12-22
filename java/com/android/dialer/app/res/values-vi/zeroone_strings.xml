@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">Chi tiết</string>
     <string name="zo_quick_save_contact">Thêm liên hệ</string>
+    <string name="zo_call_deleted">Đã xóa cuộc gọi</string>
     <string name="zo_dialpad_empty_hint">Nhấn số hoặc giữ 2–9 để quay số nhanh</string>
     <string name="zo_dialpad_call_btn">Gọi</string>
     <string name="zo_dialpad_new_contact">Liên hệ mới (%1$s)</string>

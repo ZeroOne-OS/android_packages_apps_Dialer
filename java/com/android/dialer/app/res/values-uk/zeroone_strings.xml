@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">Деталі</string>
     <string name="zo_quick_save_contact">Додати контакт</string>
+    <string name="zo_call_deleted">Виклик видалено</string>
     <string name="zo_dialpad_empty_hint">Натискайте цифри або утримуйте 2–9 для швидкого набору</string>
     <string name="zo_dialpad_call_btn">Зателефонувати</string>
     <string name="zo_dialpad_new_contact">Новий контакт (%1$s)</string>

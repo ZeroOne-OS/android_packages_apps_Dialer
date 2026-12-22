@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">Szczegóły</string>
     <string name="zo_quick_save_contact">Dodaj kontakt</string>
+    <string name="zo_call_deleted">Połączenie usunięte</string>
     <string name="zo_dialpad_empty_hint">Dotykaj cyfr lub przytrzymaj 2–9 dla szybkiego wybierania</string>
     <string name="zo_dialpad_call_btn">Zadzwoń</string>
     <string name="zo_dialpad_new_contact">Nowy kontakt (%1$s)</string>

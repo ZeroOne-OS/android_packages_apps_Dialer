@@ -144,6 +144,7 @@
   <string name="zo_quick_sms">SMS</string>
   <string name="zo_quick_details">Detail</string>
   <string name="zo_quick_save_contact">Simpan Kontak</string>
+    <string name="zo_call_deleted">Panggilan dihapus</string>
   <string name="zo_dialpad_empty_hint">Ketuk angka atau tahan 2–9 untuk Panggil Cepat</string>
   <string name="zo_dialpad_call_btn">Panggil</string>
   <string name="zo_dialpad_new_contact">Kontak baru (%1$s)</string>

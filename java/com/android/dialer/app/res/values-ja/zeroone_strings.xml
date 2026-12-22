@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">詳細</string>
     <string name="zo_quick_save_contact">連絡先に追加</string>
+    <string name="zo_call_deleted">通話が削除されました</string>
     <string name="zo_dialpad_empty_hint">数字をタップするか、2〜9 を長押しで短縮ダイヤル</string>
     <string name="zo_dialpad_call_btn">発信</string>
     <string name="zo_dialpad_new_contact">新しい連絡先 (%1$s)</string>

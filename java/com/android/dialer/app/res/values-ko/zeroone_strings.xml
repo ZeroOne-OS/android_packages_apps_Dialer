@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">SMS</string>
     <string name="zo_quick_details">상세정보</string>
     <string name="zo_quick_save_contact">연락처 추가</string>
+    <string name="zo_call_deleted">통화가 삭제되었습니다.</string>
     <string name="zo_dialpad_empty_hint">숫자를 누르거나 2–9를 길게 눌러 단축 번호 사용</string>
     <string name="zo_dialpad_call_btn">전화</string>
     <string name="zo_dialpad_new_contact">새 연락처 (%1$s)</string>

@@ -17,9 +17,14 @@
 
 package com.android.dialer.main.impl.bottomnav;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.LinearLayout;
 
 import androidx.annotation.IntDef;
@@ -66,8 +71,168 @@ public final class BottomNavBar extends LinearLayout {
   @Nullable private View.OnClickListener vaultClickListener;
   private @TabIndex int selectedTab;
 
+  private final int touchSlop;
+  @Nullable private VelocityTracker velocityTracker;
+  private float downX;
+  private float downY;
+  private boolean swiping;
+  /** The tab a swipe would select if it ended now. */
+  private @TabIndex int swipeTarget;
+
   public BottomNavBar(Context context, @Nullable AttributeSet attrs) {
     super(context, attrs);
+    touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+  }
+
+  /**
+   * Swiping along the bar moves the selection with the finger, and selects the tab it is on at the
+   * end. The Vault opens a screen of its own and is skipped.
+   */
+  @Override
+  public boolean onInterceptTouchEvent(MotionEvent ev) {
+    switch (ev.getActionMasked()) {
+      case MotionEvent.ACTION_DOWN:
+        downX = ev.getX();
+        downY = ev.getY();
+        swiping = false;
+        swipeTarget = selectedTab;
+        startTracking(ev);
+        return false;
+      case MotionEvent.ACTION_MOVE:
+        return maybeStartSwipe(ev);
+      case MotionEvent.ACTION_UP:
+      case MotionEvent.ACTION_CANCEL:
+        stopTracking();
+        return false;
+      default:
+        return false;
+    }
+  }
+
+  @SuppressLint("ClickableViewAccessibility") // The tabs themselves are the buttons for this
+  @Override
+  public boolean onTouchEvent(MotionEvent ev) {
+    switch (ev.getActionMasked()) {
+      case MotionEvent.ACTION_MOVE:
+        if (swiping || maybeStartSwipe(ev)) {
+          track(ev);
+          moveSelection(ev.getX() - downX, 0);
+        }
+        break;
+      case MotionEvent.ACTION_UP:
+        if (swiping) {
+          track(ev);
+          moveSelection(ev.getX() - downX, flingDirection());
+          swiping = false;
+          if (swipeTarget != selectedTab) {
+            selectTab(swipeTarget);
+          }
+        }
+        stopTracking();
+        break;
+      case MotionEvent.ACTION_CANCEL:
+        if (swiping) {
+          swiping = false;
+          setSelected(itemFor(selectedTab));
+        }
+        stopTracking();
+        break;
+      default:
+        break;
+    }
+    // Also between the tabs, so that nothing behind the bar is touched
+    return true;
+  }
+
+  private boolean maybeStartSwipe(MotionEvent ev) {
+    track(ev);
+    float dx = Math.abs(ev.getX() - downX);
+    if (dx <= touchSlop || dx < Math.abs(ev.getY() - downY)) {
+      return false;
+    }
+    swiping = true;
+    return true;
+  }
+
+  private void moveSelection(float dx, int fling) {
+    List<Integer> tabs = shownTabs();
+    int start = tabs.indexOf(selectedTab);
+    if (start < 0 || tabs.size() < 2) {
+      return;
+    }
+    float step = Math.abs(centerOf(tabs.get(1)) - centerOf(tabs.get(0))) * 0.7f;
+    int steps = Math.round(dx / Math.max(1f, step));
+    if (steps == 0) {
+      steps = fling;
+    }
+    int target = tabs.get(Math.max(0, Math.min(tabs.size() - 1, start + steps)));
+    if (target != swipeTarget) {
+      swipeTarget = target;
+      setSelected(itemFor(target));
+      performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+    }
+  }
+
+  /** The tabs that can be swiped to, from left to right on the screen. */
+  private List<Integer> shownTabs() {
+    List<Integer> tabs = new ArrayList<>();
+    int[] all = {
+      TabIndex.SPEED_DIAL, TabIndex.CALL_LOG, TabIndex.CONTACTS, TabIndex.VOICEMAIL
+    };
+    for (int tab : all) {
+      if (itemFor(tab).getVisibility() == View.VISIBLE) {
+        tabs.add(tab);
+      }
+    }
+    tabs.sort((a, b) -> Float.compare(centerOf(a), centerOf(b)));
+    return tabs;
+  }
+
+  private float centerOf(@TabIndex int tab) {
+    View item = itemFor(tab);
+    return (item.getLeft() + item.getRight()) / 2f;
+  }
+
+  private BottomNavItem itemFor(@TabIndex int tab) {
+    switch (tab) {
+      case TabIndex.CALL_LOG:
+        return callLog;
+      case TabIndex.CONTACTS:
+        return contacts;
+      case TabIndex.VOICEMAIL:
+        return voicemail;
+      default:
+        return speedDial;
+    }
+  }
+
+  private int flingDirection() {
+    if (velocityTracker == null) {
+      return 0;
+    }
+    velocityTracker.computeCurrentVelocity(1000);
+    float velocity = velocityTracker.getXVelocity();
+    float minimum = 300f * getResources().getDisplayMetrics().density;
+    return Math.abs(velocity) < minimum ? 0 : (int) Math.signum(velocity);
+  }
+
+  private void startTracking(MotionEvent ev) {
+    stopTracking();
+    velocityTracker = VelocityTracker.obtain();
+    velocityTracker.addMovement(ev);
+  }
+
+  private void track(MotionEvent ev) {
+    if (velocityTracker != null) {
+      velocityTracker.addMovement(ev);
+    }
+  }
+
+  private void stopTracking() {
+    if (velocityTracker != null) {
+      velocityTracker.recycle();
+      velocityTracker = null;
+    }
   }
 
   @Override

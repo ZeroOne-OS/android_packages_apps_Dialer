@@ -125,6 +125,7 @@
     <string name="zo_quick_sms">簡訊</string>
     <string name="zo_quick_details">詳細資料</string>
     <string name="zo_quick_save_contact">新增聯絡人</string>
+    <string name="zo_call_deleted">通話已刪除</string>
     <string name="zo_dialpad_empty_hint">輕觸數字，或長按 2–9 快速撥號</string>
     <string name="zo_dialpad_call_btn">撥打</string>
     <string name="zo_dialpad_new_contact">新增聯絡人（%1$s）</string>

@@ -26,10 +26,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.database.ContentObserver;
 import android.database.Cursor;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -53,7 +50,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -74,14 +70,17 @@ import com.android.dialer.database.CallLogQueryHandler.Listener;
 import com.android.dialer.location.GeoUtil;
 import com.android.dialer.oem.CequintCallerIdManager;
 import com.android.dialer.phonenumbercache.ContactInfoHelper;
-import com.android.dialer.theme.base.Theme;
-import com.android.dialer.theme.base.ThemeComponent;
+import com.android.dialer.util.DialerUtils;
+import com.android.dialer.util.IntentUtil;
 import com.android.dialer.util.PermissionsUtil;
 import com.android.dialer.widget.EmptyContentView;
 import com.android.dialer.widget.EmptyContentView.OnEmptyViewActionButtonClickedListener;
+import com.android.dialer.zeroone.ZeroOneCallLogDeleter;
 import com.android.dialer.zeroone.ZeroOneRecordingsActivity;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.dialer.zeroone.ZeroOneVipSpeedDialHelper;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Arrays;
 
@@ -120,6 +119,7 @@ public class CallLogFragment extends Fragment
   private TextView selectUnselectAllViewText;
   private ImageView selectUnselectAllIcon;
   private RecyclerView recyclerView;
+  @Nullable private CallLogSwipeCallback swipeCallback;
   private LinearLayoutManager layoutManager;
   private CallLogAdapter adapter;
   private CallLogQueryHandler callLogQueryHandler;
@@ -322,21 +322,58 @@ public class CallLogFragment extends Fragment
     return view;
   }
 
-  private String concatCallIds(long[] callIds) {
-      if (callIds == null || callIds.length == 0) {
-        return null;
-      }
+  private void deleteCallsWithUndo(@NonNull CallLogListItemViewHolder call) {
+    Context appContext = requireContext().getApplicationContext();
+    ZeroOneCallLogDeleter.delete(
+        appContext,
+        call.callIds,
+        deleted -> {
+          // Also when nothing was deleted, which brings the card back
+          reloadCalls();
+          if (deleted.isEmpty() || !isAdded() || getView() == null) {
+            return;
+          }
+          Snackbar snackbar =
+              Snackbar.make(recyclerView, R.string.zo_call_deleted, Snackbar.LENGTH_LONG)
+                  .setAction(
+                      R.string.snackbar_undo,
+                      v ->
+                          ZeroOneCallLogDeleter.restore(appContext, deleted, this::reloadCalls));
+          View dock = requireActivity().findViewById(R.id.bottom_nav_bar);
+          if (dock != null && dock.getVisibility() == View.VISIBLE) {
+            snackbar.setAnchorView(dock);
+          }
+          snackbar.show();
+        });
+  }
 
-      StringBuilder str = new StringBuilder();
-      for (long callId : callIds) {
-        if (str.length() != 0) {
-          str.append(",");
-        }
-        str.append(callId);
-      }
-
-      return str.toString();
+  /** Reads the calls again now. The observer only notes that it is needed, for the next resume. */
+  private void reloadCalls() {
+    refreshDataRequired = true;
+    if (isResumed()) {
+      refreshData();
     }
+  }
+
+  /**
+   * Whether a sideways swipe that starts at this point on the screen belongs to a call, which it
+   * deletes or answers with a message, and not to the page.
+   */
+  public boolean isSwipeableCallAt(float rawX, float rawY) {
+    if (recyclerView == null || swipeCallback == null || !recyclerView.isShown()) {
+      return false;
+    }
+    int[] position = new int[2];
+    recyclerView.getLocationOnScreen(position);
+    float x = rawX - position[0];
+    float y = rawY - position[1];
+    if (x < 0 || y < 0 || x >= recyclerView.getWidth() || y >= recyclerView.getHeight()) {
+      return false;
+    }
+    View row = recyclerView.findChildViewUnder(x, y);
+    return row != null
+        && swipeCallback.getSwipeDirs(recyclerView, recyclerView.getChildViewHolder(row)) != 0;
+  }
 
   protected void setupView(View view) {
     recyclerView = (RecyclerView) view.findViewById(R.id.recycler_view);
@@ -346,60 +383,27 @@ public class CallLogFragment extends Fragment
           recyclerView, getActivity().findViewById(R.id.bottom_nav_bar),
           recyclerView.getPaddingBottom(), 12f);
     }
-    SimpleCallback simpleCallback = new SimpleCallback(50, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+    swipeCallback =
+        new CallLogSwipeCallback() {
+          @Override
+          boolean isSwipeEnabled() {
+            return adapter != null && adapter.actionMode == null;
+          }
 
-        @Override
-        public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
-            return false;
-        }
+          @Override
+          void onDelete(@NonNull CallLogListItemViewHolder call) {
+            deleteCallsWithUndo(call);
+          }
 
-        @Override
-        public void onSwiped(RecyclerView.ViewHolder holder, int direction) {
-            if (holder instanceof CallLogListItemViewHolder){
-                CallLogListItemViewHolder viewHolder = ((CallLogListItemViewHolder)holder);
-                if (direction == ItemTouchHelper.LEFT){
-                    getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.fromParts("sms",viewHolder.number, null)));
-                    adapter.notifyItemChanged(holder.getAdapterPosition());
-                } else {
-                    //TODO: Make it thread safe
-                    getContext()
-                        .getContentResolver()
-                        .delete(
-                            CallLog.Calls.CONTENT_URI,
-                            CallLog.Calls._ID + " IN (" + concatCallIds(viewHolder.callIds) + ")" /* where */,
-                            null /* selectionArgs */);
-                }
-            }
-        }
-
-        @Override
-        public void onChildDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
-            if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE) {
-                boolean isTowardsRight = dX > 0;
-                Drawable icon =  getResources().getDrawable(isTowardsRight ? R.drawable.quantum_ic_delete_vd_theme_24 : R.drawable.quantum_ic_message_vd_theme_24);
-                int iconHorizontalMargin = 20;
-                int halfIconSize = icon.getIntrinsicHeight() / 2;
-                int top = viewHolder.itemView.getTop() + ((viewHolder.itemView.getBottom() - viewHolder.itemView.getTop()) / 2 - halfIconSize);
-                icon = icon.mutate();
-                Theme theme = ThemeComponent.get(getContext()).theme();
-                icon.setColorFilter(theme.getColorIcon(), PorterDuff.Mode.MULTIPLY);
-                if (dX > 0) { // Right swipe
-                    canvas.clipRect(viewHolder.itemView.getLeft(), viewHolder.itemView.getTop(), viewHolder.itemView.getLeft() + (int) dX, viewHolder.itemView.getBottom());
-                    icon.setBounds(viewHolder.itemView.getLeft() + iconHorizontalMargin, top, viewHolder.itemView.getLeft() + iconHorizontalMargin + icon.getIntrinsicWidth(), top + icon.getIntrinsicHeight()
-                    );
-                } else if (dX < 0) { // Left swipe
-                    canvas.clipRect(viewHolder.itemView.getRight() + (int) dX, viewHolder.itemView.getTop(), viewHolder.itemView.getRight(), viewHolder.itemView.getBottom());
-                    int imgLeft = viewHolder.itemView.getRight() - iconHorizontalMargin - halfIconSize * 2;
-                    icon.setBounds(imgLeft, top, viewHolder.itemView.getRight() - iconHorizontalMargin, top + icon.getIntrinsicHeight());
-                }
-                icon.draw(canvas);
-            }
-            super.onChildDraw(canvas, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
-        }
-    };
-
-    ItemTouchHelper itemTouchHelper = new ItemTouchHelper(simpleCallback);
-    itemTouchHelper.attachToRecyclerView(recyclerView);
+          @Override
+          void onMessage(@NonNull CallLogListItemViewHolder call) {
+            // The card comes back: the call is still there
+            adapter.notifyItemChanged(call.getBindingAdapterPosition());
+            DialerUtils.startActivityWithErrorToast(
+                requireContext(), IntentUtil.getSendSmsIntent(call.number));
+          }
+        };
+    new ItemTouchHelper(swipeCallback).attachToRecyclerView(recyclerView);
 
     recyclerView.setHasFixedSize(true);
     layoutManager = new LinearLayoutManager(getActivity());
