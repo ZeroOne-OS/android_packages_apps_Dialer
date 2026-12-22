@@ -25,7 +25,6 @@ import android.graphics.Point;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Trace;
-import android.preference.PreferenceManager;
 import android.provider.BlockedNumberContract;
 import android.telecom.Call;
 import android.telecom.Call.Details;
@@ -55,6 +54,7 @@ import com.android.dialer.common.concurrent.DialerExecutorComponent;
 import com.android.dialer.postcall.PostCall;
 import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.EmergencyCallUtil;
+import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.util.TouchPointManager;
 import com.android.dialer.zeroone.ZeroOneInCallManager;
 import com.android.incallui.InCallOrientationEventListener.ScreenOrientation;
@@ -851,7 +851,7 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
           return;
       }
 
-      SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+      SharedPreferences prefs = InCallPrefs.get(context);
       if (prefs.getBoolean("button_smart_mute", false)) {
           TelecomUtil.silenceRinger(context);
       }

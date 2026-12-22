@@ -28,13 +28,13 @@ import android.view.View;
 import android.view.View.OnClickListener;
 
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
 
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.storage.StorageComponent;
 import com.android.dialer.util.DialerUtils;
+import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.util.IntentUtil;
 
 import com.google.android.material.snackbar.BaseTransientBottomBar;
@@ -216,7 +216,7 @@ public class PostCall {
 
   private static boolean isEnabled(Context context) {
 
-    SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+    SharedPreferences mPrefs = InCallPrefs.get(context);
 
     boolean mEnabled = mPrefs.getBoolean("enable_post_call", true);
 

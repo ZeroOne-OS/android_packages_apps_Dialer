@@ -57,13 +57,13 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.preference.PreferenceManager;
 
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.FragmentUtils;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.multimedia.MultimediaData;
+import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.widget.LockableViewPager;
 import com.android.dialer.zeroone.ZeroOneCallBlocker;
 import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
@@ -216,7 +216,7 @@ public class InCallFragment extends Fragment
     LogUtil.i("InCallFragment.onCreateView", null);
     getActivity().setTheme(R.style.Theme_InCallScreen);
 
-    SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+    SharedPreferences mPrefs = InCallPrefs.get(getActivity());
     isFullscreenPhoto = mPrefs.getBoolean("fullscreen_caller_photo", false);
 
     final int res = isFullscreenPhoto ? R.layout.frag_incall_voice_fullscreen_photo :

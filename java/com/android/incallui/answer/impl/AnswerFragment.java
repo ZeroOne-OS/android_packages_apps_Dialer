@@ -53,7 +53,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
-import androidx.preference.PreferenceManager;
 
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
@@ -62,6 +61,7 @@ import com.android.dialer.common.LogUtil;
 import com.android.dialer.common.MathUtil;
 import com.android.dialer.multimedia.MultimediaData;
 import com.android.dialer.telecom.TelecomUtil;
+import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.util.ViewUtil;
 import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneLocalVoicemailManager;
@@ -656,7 +656,7 @@ public class AnswerFragment extends Fragment
     buttonAcceptClicked = false;
     buttonRejectClicked = false;
 
-    SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+    SharedPreferences mPrefs = InCallPrefs.get(getActivity());
     isFullscreenPhoto = mPrefs.getBoolean("fullscreen_caller_photo", false);
 
     int res = R.layout.fragment_incoming_call;
@@ -1135,7 +1135,7 @@ public class AnswerFragment extends Fragment
     @Override
     public View onCreateView(
         LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
-      SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+      SharedPreferences mPrefs = InCallPrefs.get(getActivity());
       boolean isFullscreenPhoto = mPrefs.getBoolean("fullscreen_caller_photo", false);
 
       int res = R.layout.fragment_avatar;

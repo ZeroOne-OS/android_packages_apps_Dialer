@@ -29,13 +29,13 @@ import android.view.Display;
 import androidx.annotation.NonNull;
 
 import com.android.dialer.common.LogUtil;
+import com.android.dialer.util.InCallPrefs;
 import com.android.incallui.InCallPresenter.InCallState;
 import com.android.incallui.InCallPresenter.InCallStateListener;
 import com.android.incallui.audiomode.AudioModeProvider;
 import com.android.incallui.audiomode.AudioModeProvider.AudioModeListener;
 import com.android.incallui.call.CallList;
 import com.android.incallui.call.DialerCall;
-import android.preference.PreferenceManager;
 
 /**
  * Class manages the proximity sensor for the in-call UI. We enable the proximity sensor while the
@@ -70,7 +70,7 @@ public class ProximitySensor
       @NonNull AccelerometerListener accelerometerListener) {
     Trace.beginSection("ProximitySensor.Constructor");
 
-    mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+    mPrefs = InCallPrefs.get(context);
     final boolean mIsProximitySensorDisabled = mPrefs.getBoolean(PREF_KEY_DISABLE_PROXI_SENSOR, false);
 
     powerManager = (PowerManager) context.getSystemService(Context.POWER_SERVICE);

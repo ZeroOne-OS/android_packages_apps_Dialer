@@ -36,13 +36,13 @@ import android.widget.ViewAnimator;
 
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
-import androidx.preference.PreferenceManager;
 
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.glidephotomanager.GlidePhotoManagerComponent;
 import com.android.dialer.glidephotomanager.PhotoInfo;
+import com.android.dialer.util.InCallPrefs;
 import com.android.dialer.widget.BidiTextView;
 import com.android.incallui.autoresizetext.AutoResizeTextView;
 import com.android.incallui.incall.protocol.ContactPhotoType;
@@ -129,7 +129,7 @@ public class ContactGridManager {
     deviceNumberTextView = view.findViewById(R.id.contactgrid_device_number_text);
     deviceNumberDivider = view.findViewById(R.id.contactgrid_location_divider);
 
-    SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+    SharedPreferences mPrefs = InCallPrefs.get(context);
     isFullscreenPhoto = mPrefs.getBoolean("fullscreen_caller_photo", false);
   }
 
