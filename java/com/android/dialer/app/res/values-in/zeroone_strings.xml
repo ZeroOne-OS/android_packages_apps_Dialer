@@ -236,4 +236,12 @@
   <string name="zo_incall_rec_live">REC %1$s</string>
   <string name="zo_incall_rec_active">REC</string>
   <string name="zo_incall_swap_action">Tukar</string>
+    <string name="zo_details_block">Blokir</string>
+    <string name="zo_details_block_ask">Blokir %1$s?</string>
+    <string name="zo_details_block_text">Panggilan dan pesan dari nomor ini tidak akan sampai lagi. Anda bisa mengubahnya di setelan, bagian nomor yang diblokir.</string>
+    <string name="zo_details_blocked">Diblokir</string>
+    <string name="zo_details_block_failed">Nomor tidak dapat diblokir</string>
+    <string name="zo_speed_dial_choose">Tombol panggilan cepat</string>
+    <string name="zo_speed_dial_none">Tanpa tombol</string>
+    <string name="zo_speed_dial_hold">Tahan %1$d</string>
 </resources>

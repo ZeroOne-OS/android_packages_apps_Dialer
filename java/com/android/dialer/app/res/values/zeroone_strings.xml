@@ -271,4 +271,14 @@
   <string name="zo_incall_rec_live">REC %1$s</string>
   <string name="zo_incall_rec_active">REC</string>
   <string name="zo_incall_swap_action">Swap</string>
+
+    <!-- Call details and favorites -->
+    <string name="zo_details_block">Block</string>
+    <string name="zo_details_block_ask">Block %1$s?</string>
+    <string name="zo_details_block_text">Calls and messages from this number will not reach you any more. You can change this in the settings under blocked numbers.</string>
+    <string name="zo_details_blocked">Blocked</string>
+    <string name="zo_details_block_failed">The number could not be blocked</string>
+    <string name="zo_speed_dial_choose">Speed dial key</string>
+    <string name="zo_speed_dial_none">No key</string>
+    <string name="zo_speed_dial_hold">Hold %1$d</string>
 </resources>

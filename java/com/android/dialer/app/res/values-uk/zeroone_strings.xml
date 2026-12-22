@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Перемкнути</string>
+    <string name="zo_details_block">Заблокувати</string>
+    <string name="zo_details_block_ask">Заблокувати: %1$s?</string>
+    <string name="zo_details_block_text">Дзвінки й повідомлення з цього номера більше не надходитимуть. Це можна змінити в налаштуваннях, у заблокованих номерах.</string>
+    <string name="zo_details_blocked">Заблоковано</string>
+    <string name="zo_details_block_failed">Не вдалося заблокувати номер</string>
+    <string name="zo_speed_dial_choose">Клавіша швидкого набору</string>
+    <string name="zo_speed_dial_none">Без клавіші</string>
+    <string name="zo_speed_dial_hold">Утримувати %1$d</string>
 </resources>

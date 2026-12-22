@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">전환</string>
+    <string name="zo_details_block">차단</string>
+    <string name="zo_details_block_ask">%1$s 님을 차단할까요?</string>
+    <string name="zo_details_block_text">이 번호의 전화와 메시지를 더 이상 받지 않습니다. 설정의 차단된 번호에서 변경할 수 있습니다.</string>
+    <string name="zo_details_blocked">차단됨</string>
+    <string name="zo_details_block_failed">번호를 차단하지 못했습니다</string>
+    <string name="zo_speed_dial_choose">단축 다이얼 키</string>
+    <string name="zo_speed_dial_none">키 없음</string>
+    <string name="zo_speed_dial_hold">%1$d 길게 누르기</string>
 </resources>

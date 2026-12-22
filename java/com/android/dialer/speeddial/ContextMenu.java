@@ -84,6 +84,7 @@ public class ContextMenu extends PopupMenu implements PopupMenu.OnMenuItemClickL
     getMenu().findItem(R.id.voice_call_container).setVisible(voiceChannel != null);
     getMenu().findItem(R.id.video_call_container).setVisible(videoChannel != null);
     getMenu().findItem(R.id.send_message_container).setVisible(voiceChannel != null);
+    getMenu().findItem(R.id.speed_dial_key_container).setVisible(voiceChannel != null);
     if (voiceChannel != null) {
       String secondaryInfo =
           TextUtils.isEmpty(voiceChannel.label())
@@ -107,6 +108,8 @@ public class ContextMenu extends PopupMenu implements PopupMenu.OnMenuItemClickL
       listener.placeCall(Assert.isNotNull(videoChannel));
     } else if (menuItem.getItemId() == R.id.send_message_container) {
       listener.openSmsConversation(voiceChannel.number());
+    } else if (menuItem.getItemId() == R.id.speed_dial_key_container) {
+      listener.setSpeedDialKey(voiceChannel.number());
     } else if (menuItem.getItemId() == R.id.remove_container) {
       listener.removeFavoriteContact(speedDialUiItem);
     } else if (menuItem.getItemId() == R.id.contact_info_container) {
@@ -125,6 +128,9 @@ public class ContextMenu extends PopupMenu implements PopupMenu.OnMenuItemClickL
 
     /** Called when the user selects "send message" from the context menu. */
     void openSmsConversation(String number);
+
+    /** Called when the user wants to call this number by holding a key of the dialpad. */
+    void setSpeedDialKey(String number);
 
     /** Called when the user selects "remove" from the context menu. */
     void removeFavoriteContact(SpeedDialUiItem speedDialUiItem);

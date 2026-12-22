@@ -64,6 +64,10 @@ import java.util.Map;
 public final class SpeedDialAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
     implements ItemTouchHelperAdapter {
 
+  /** Few and large, so a favorite is called without looking twice. */
+  static final int COLUMNS = 2;
+
+
   private static final int NON_CONTACT_ITEM_NUMBER_BEFORE_FAVORITES = 2;
   private static final int NON_CONTACT_ITEM_NUMBER_BEFORE_SUGGESTION = 3;
 
@@ -227,9 +231,9 @@ public final class SpeedDialAdapter extends RecyclerView.Adapter<RecyclerView.Vi
           case RowType.STARRED_HEADER:
           case RowType.SUGGESTION_HEADER:
           case RowType.REMOVE_VIEW:
-            return 3; // span the whole screen
+            return COLUMNS; // span the whole screen
           case RowType.STARRED:
-            return 1; // span 1/3 of the screen
+            return 1;
           default:
             throw Assert.createIllegalStateFailException(
                 "Invalid row type: " + positionToRowTypeMap.get(position));

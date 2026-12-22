@@ -32,6 +32,8 @@
 
   <TextView
       android:id="@+id/call_type"
+      android:textSize="17sp"
+      android:textStyle="bold"
       style="@style/Dialer.TextAppearance.Primary"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
@@ -65,6 +67,7 @@
       android:paddingStart="@dimen/call_entry_text_left_margin"
       android:paddingTop="8dp"
       android:paddingBottom="8dp"
+      android:minHeight="48dp"
       android:gravity="center_vertical"
       android:drawablePadding="4dp"
       android:background="?attr/selectableItemBackground"

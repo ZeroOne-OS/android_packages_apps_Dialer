@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">สลับ</string>
+    <string name="zo_details_block">บล็อก</string>
+    <string name="zo_details_block_ask">บล็อก %1$s ไหม</string>
+    <string name="zo_details_block_text">คุณจะไม่ได้รับสายและข้อความจากหมายเลขนี้อีก เปลี่ยนได้ในการตั้งค่าที่หมายเลขที่ถูกบล็อก</string>
+    <string name="zo_details_blocked">บล็อกแล้ว</string>
+    <string name="zo_details_block_failed">บล็อกหมายเลขไม่ได้</string>
+    <string name="zo_speed_dial_choose">ปุ่มโทรด่วน</string>
+    <string name="zo_speed_dial_none">ไม่มีปุ่ม</string>
+    <string name="zo_speed_dial_hold">กด %1$d ค้าง</string>
 </resources>

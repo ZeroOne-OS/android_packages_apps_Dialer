@@ -18,13 +18,12 @@
 package com.android.dialer.speeddial;
 
 import android.content.Context;
+import android.graphics.drawable.InsetDrawable;
 import android.text.TextUtils;
-import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.View;
 import android.widget.TextView;
-
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.historyitemactions.HistoryItemBottomSheetHeaderInfo;
@@ -33,6 +32,8 @@ import com.android.dialer.phonenumberutil.PhoneNumberHelper;
 import com.android.dialer.speeddial.database.SpeedDialEntry.Channel;
 import com.android.dialer.speeddial.loader.SpeedDialUiItem;
 import com.android.dialer.widget.ContactPhotoView;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import org.zeroone.support.appstyle.ZeroOneUi;
 
 /** ViewHolder for displaying suggested contacts in {@link SpeedDialFragment}. */
 public class SuggestionViewHolder extends RecyclerView.ViewHolder implements OnClickListener {
@@ -53,6 +54,13 @@ public class SuggestionViewHolder extends RecyclerView.ViewHolder implements OnC
     itemView.setOnClickListener(this);
     view.findViewById(R.id.overflow).setOnClickListener(this);
     this.listener = listener;
+    int side = ZeroOneUi.dp(view.getContext(), 4f);
+    int gap = ZeroOneUi.dp(view.getContext(), 3.5f);
+    view.setBackground(new InsetDrawable(
+        ZeroOneStyleEngine.createCardBackground(view.getContext(), false, 24f, 24f),
+        side, gap, side, gap));
+    nameOrNumberView.setTextColor(ZeroOneStyleEngine.getTextPrimary(view.getContext()));
+    numberView.setTextColor(ZeroOneStyleEngine.getTextSecondary(view.getContext()));
   }
 
   public void bind(Context context, SpeedDialUiItem speedDialUiItem) {

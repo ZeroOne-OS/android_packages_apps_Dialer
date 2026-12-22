@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Alternar</string>
+    <string name="zo_details_block">Bloquear</string>
+    <string name="zo_details_block_ask">Bloquear %1$s?</string>
+    <string name="zo_details_block_text">Chamadas e mensagens deste número não chegarão mais. Você pode mudar isso nas configurações, em números bloqueados.</string>
+    <string name="zo_details_blocked">Bloqueado</string>
+    <string name="zo_details_block_failed">Não foi possível bloquear o número</string>
+    <string name="zo_speed_dial_choose">Tecla de discagem rápida</string>
+    <string name="zo_speed_dial_none">Nenhuma tecla</string>
+    <string name="zo_speed_dial_hold">Segure %1$d</string>
 </resources>

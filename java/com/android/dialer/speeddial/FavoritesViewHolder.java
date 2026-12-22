@@ -19,25 +19,28 @@ package com.android.dialer.speeddial;
 
 import android.content.Context;
 import android.provider.ContactsContract.Contacts;
-import android.view.View;
+import android.telephony.PhoneNumberUtils;
+import android.text.TextUtils;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
+import android.view.View;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import android.widget.QuickContactBadge;
 import android.widget.TextView;
-
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.glidephotomanager.GlidePhotoManagerComponent;
 import com.android.dialer.glidephotomanager.PhotoInfo;
+import com.android.dialer.location.GeoUtil;
 import com.android.dialer.speeddial.database.SpeedDialEntry.Channel;
 import com.android.dialer.speeddial.draghelper.SpeedDialFavoritesViewHolderOnTouchListener;
 import com.android.dialer.speeddial.loader.SpeedDialUiItem;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import org.zeroone.support.appstyle.ZeroOneUi;
 
 /** ViewHolder for starred/favorite contacts in {@link SpeedDialFragment}. */
 public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
@@ -69,8 +72,9 @@ public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
             ViewConfiguration.get(view.getContext()), helper, this, this));
     photoView.setClickable(false);
     this.listener = listener;
+    ZeroOneUi.round(photoView, 28f);
     view.setBackground(
-        ZeroOneStyleEngine.createCardBackground(view.getContext(), false, 24f, 24f));
+        ZeroOneStyleEngine.createCardBackground(view.getContext(), false, 28f, 28f));
     view.setElevation(
         ZeroOneStyleEngine.dp(
             view.getContext(), ZeroOneStyleEngine.isSoftDepth(view.getContext()) ? 3f : 0f));
@@ -93,6 +97,17 @@ public class FavoritesViewHolder extends RecyclerView.ViewHolder implements
     } else {
       phoneType.setText("");
       videoCallIcon.setVisibility(View.GONE);
+    }
+
+    // Which key of the dialpad calls this favorite, when there is one
+    Channel voice = speedDialUiItem.getDefaultVoiceChannel();
+    for (int digit = 2; voice != null && digit <= 9; digit++) {
+      String number = ZeroOneDialerPrefs.getSpeedDialNumber(context, digit);
+      if (!TextUtils.isEmpty(number) && PhoneNumberUtils.areSamePhoneNumber(
+          number, voice.number(), GeoUtil.getCurrentCountryIso(context))) {
+        phoneType.setText(context.getString(R.string.zo_speed_dial_hold, digit));
+        break;
+      }
     }
 
     GlidePhotoManagerComponent.get(context)

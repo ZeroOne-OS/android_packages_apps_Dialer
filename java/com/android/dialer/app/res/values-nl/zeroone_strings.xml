@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Wisselen</string>
+    <string name="zo_details_block">Blokkeren</string>
+    <string name="zo_details_block_ask">%1$s blokkeren?</string>
+    <string name="zo_details_block_text">Oproepen en berichten van dit nummer bereiken je niet meer. Je kunt dit wijzigen in de instellingen onder geblokkeerde nummers.</string>
+    <string name="zo_details_blocked">Geblokkeerd</string>
+    <string name="zo_details_block_failed">Het nummer kon niet worden geblokkeerd</string>
+    <string name="zo_speed_dial_choose">Snelkiestoets</string>
+    <string name="zo_speed_dial_none">Geen toets</string>
+    <string name="zo_speed_dial_hold">%1$d vasthouden</string>
 </resources>

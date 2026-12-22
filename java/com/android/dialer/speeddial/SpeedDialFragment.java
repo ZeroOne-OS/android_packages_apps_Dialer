@@ -17,9 +17,8 @@
 
 package com.android.dialer.speeddial;
 
-import static android.app.Activity.RESULT_OK;
-
 import android.Manifest;
+import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -28,11 +27,11 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.ContactsContract.CommonDataKinds.Phone;
 import android.provider.ContactsContract.Contacts;
+import android.telephony.PhoneNumberUtils;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
@@ -41,7 +40,6 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.android.dialer.R;
 import com.android.dialer.callintent.CallInitiationType;
 import com.android.dialer.callintent.CallIntentBuilder;
@@ -57,6 +55,7 @@ import com.android.dialer.historyitemactions.HistoryItemActionBottomSheet;
 import com.android.dialer.historyitemactions.HistoryItemActionModule;
 import com.android.dialer.historyitemactions.HistoryItemBottomSheetHeaderInfo;
 import com.android.dialer.historyitemactions.IntentModule;
+import com.android.dialer.location.GeoUtil;
 import com.android.dialer.precall.PreCall;
 import com.android.dialer.shortcuts.ShortcutRefresher;
 import com.android.dialer.speeddial.ContextMenu.ContextMenuItemListener;
@@ -70,15 +69,15 @@ import com.android.dialer.speeddial.loader.SpeedDialUiItem;
 import com.android.dialer.speeddial.loader.UiItemLoaderComponent;
 import com.android.dialer.util.IntentUtil;
 import com.android.dialer.util.PermissionsUtil;
-import com.android.dialer.widget.EmptyContentView;
 import com.android.dialer.widget.EmptyContentView.OnEmptyViewActionButtonClickedListener;
-
+import com.android.dialer.widget.EmptyContentView;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.Futures;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static android.app.Activity.RESULT_OK;
 
 /**
  * Fragment for displaying:
@@ -175,7 +174,7 @@ public class SpeedDialFragment extends Fragment {
 
     // Setup our RecyclerView
     SpeedDialLayoutManager layoutManager =
-        new SpeedDialLayoutManager(getContext(), 3 /* spanCount */);
+        new SpeedDialLayoutManager(getContext(), SpeedDialAdapter.COLUMNS);
     favoritesListener =
         new SpeedDialFavoritesListener(
             getActivity(),
@@ -448,6 +447,38 @@ public class SpeedDialFragment extends Fragment {
       }
 
       @Override
+      public void setSpeedDialKey(String number) {
+        CharSequence[] keys = new CharSequence[9];
+        int chosen = 8;
+        for (int digit = 2; digit <= 9; digit++) {
+          String current = ZeroOneDialerPrefs.getSpeedDialNumber(activity, digit);
+          if (!TextUtils.isEmpty(current) && PhoneNumberUtils.areSamePhoneNumber(current, number,
+              GeoUtil.getCurrentCountryIso(activity))) {
+            chosen = digit - 2;
+          }
+          keys[digit - 2] = activity.getString(R.string.zo_speed_dial_key_label, digit,
+              TextUtils.isEmpty(current) ? activity.getString(R.string.zo_speed_dial_empty)
+                  : current);
+        }
+        keys[8] = activity.getString(R.string.zo_speed_dial_none);
+        int before = chosen;
+        new AlertDialog.Builder(activity)
+            .setTitle(R.string.zo_speed_dial_choose)
+            .setSingleChoiceItems(keys, chosen, (dialog, which) -> {
+              if (before < 8) {
+                ZeroOneDialerPrefs.setSpeedDialNumber(activity, before + 2, null);
+              }
+              if (which < 8) {
+                ZeroOneDialerPrefs.setSpeedDialNumber(activity, which + 2, number);
+              }
+              dialog.dismiss();
+              updateAdapterListener.refresh();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+      }
+
+      @Override
       public void openContactInfo(SpeedDialUiItem speedDialUiItem) {
         activity.startActivity(
             new Intent(
@@ -627,6 +658,11 @@ public class SpeedDialFragment extends Fragment {
 
     void updateAdapter(ImmutableList<SpeedDialUiItem> speedDialUiItems) {
       onSpeedDialUiItemListLoaded(speedDialUiItems);
+    }
+
+    /** Shows the same favorites again, after a key was given to one of them. */
+    void refresh() {
+      adapter.notifyDataSetChanged();
     }
   }
 

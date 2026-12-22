@@ -17,23 +17,24 @@
 
 package com.android.dialer.calldetails;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.telecom.PhoneAccount;
 import android.text.TextUtils;
-import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.QuickContactBadge;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-
+import android.widget.Toast;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.android.dialer.R;
 import com.android.dialer.app.AccountSelectionActivity;
+import com.android.dialer.blocking.Blocking;
 import com.android.dialer.calldetails.CallDetailsActivityCommon.AssistedDialingNumberParseWorker;
 import com.android.dialer.calldetails.CallDetailsEntries.CallDetailsEntry;
 import com.android.dialer.callintent.CallInitiationType;
@@ -46,10 +47,18 @@ import com.android.dialer.compat.telephony.TelephonyManagerCompat;
 import com.android.dialer.contactphoto.ContactPhotoManager;
 import com.android.dialer.dialercontact.DialerContact;
 import com.android.dialer.glidephotomanager.GlidePhotoManagerComponent;
+import com.android.dialer.location.GeoUtil;
 import com.android.dialer.phonenumberutil.PhoneNumberHelper;
 import com.android.dialer.util.DialerUtils;
+import com.android.dialer.util.IntentUtil;
 import com.android.dialer.widget.BidiTextView;
+import com.android.dialer.zeroone.ZeroOneCallNotesDialog;
+import com.android.dialer.zeroone.ZeroOneDialerPrefs;
 import com.android.dialer.zeroone.ZeroOneStyleEngine;
+import com.google.common.collect.ImmutableList;
+import com.google.common.util.concurrent.FutureCallback;
+import com.google.common.util.concurrent.Futures;
+import org.zeroone.support.appstyle.ZeroOneUi;
 
 /**
  * ViewHolder for the header in {@link OldCallDetailsActivity} or {@link CallDetailsActivity}.
@@ -61,6 +70,9 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
 
   private final CallDetailsHeaderListener callDetailsHeaderListener;
   private final ImageView callbackButton;
+  private final View callRow;
+  private final LinearLayout actions;
+  private final TextView noteView;
   private final BidiTextView nameView;
   private final BidiTextView numberView;
   private final TextView networkView;
@@ -91,26 +103,29 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
     assistedDialingContainer = container.findViewById(R.id.assisted_dialing_container);
 
     // ZeroOne Phone 2.0 expressive card styling for call details header
-    container.setBackground(ZeroOneStyleEngine.createCardBackground(context, true, 24f, 24f));
-    int padH = ZeroOneStyleEngine.dpInt(context, 16f);
-    int padV = ZeroOneStyleEngine.dpInt(context, 14f);
-    container.setPadding(padH, padV, padH, padV);
-    if (nameView != null) {
-      nameView.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
-    }
-    if (numberView != null) {
-      numberView.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
-    }
-    if (callbackButton != null) {
-      callbackButton.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(context, true));
-      callbackButton.setColorFilter(ZeroOneStyleEngine.getOnPrimaryContainer(context));
-    }
+    callRow = container.findViewById(R.id.zo_call_row);
+    actions = container.findViewById(R.id.zo_actions);
+    noteView = container.findViewById(R.id.zo_note);
 
+    container.setPadding(0, ZeroOneStyleEngine.dpInt(context, 4f), 0,
+        ZeroOneStyleEngine.dpInt(context, 10f));
+    nameView.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+    numberView.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    networkView.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    noteView.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+    noteView.setBackground(ZeroOneStyleEngine.createHeaderPillBackground(context, false));
+    noteView.setOnClickListener(v -> editNote());
+    ZeroOneUi.round(contactPhoto, 36f);
+    int ink = ZeroOneStyleEngine.getOnSuccess(context);
+    callRow.setBackground(
+        ZeroOneUi.pressable(context, ZeroOneStyleEngine.getSuccess(context), 32f));
+    callbackButton.setColorFilter(ink);
+    ((TextView) container.findViewById(R.id.zo_call_label)).setTextColor(ink);
     assistedDialingContainer.setOnClickListener(
         callDetailsHeaderListener::openAssistedDialingSettings);
 
-    callbackButton.setOnClickListener(this);
-    callbackButton.setOnLongClickListener(this);
+    callRow.setOnClickListener(this);
+    callRow.setOnLongClickListener(this);
 
     this.number = number;
     this.postDialDigits = postDialDigits;
@@ -203,9 +218,6 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
     if (!TextUtils.isEmpty(contact.getSimDetails().getNetwork())) {
       networkView.setVisibility(View.VISIBLE);
       networkView.setText(contact.getSimDetails().getNetwork());
-      if (contact.getSimDetails().getColor() != PhoneAccount.NO_HIGHLIGHT_COLOR) {
-        networkView.setTextColor(contact.getSimDetails().getColor());
-      }
     }
 
     setCallbackAction(callbackAction);
@@ -230,26 +242,93 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
 
   private void setCallbackAction(@CallbackAction int callbackAction) {
     this.callbackAction = callbackAction;
+    showActions();
+    showNote();
     switch (callbackAction) {
       case CallbackAction.IMS_VIDEO:
-        callbackButton.setVisibility(View.VISIBLE);
+        callRow.setVisibility(View.VISIBLE);
         callbackButton.setImageResource(R.drawable.quantum_ic_videocam_vd_theme_24);
         break;
       case CallbackAction.VOICE:
-        callbackButton.setVisibility(View.VISIBLE);
+        callRow.setVisibility(View.VISIBLE);
         callbackButton.setImageResource(R.drawable.quantum_ic_call_vd_theme_24);
         break;
       case CallbackAction.NONE:
-        callbackButton.setVisibility(View.GONE);
+        callRow.setVisibility(View.GONE);
         break;
       default:
         throw Assert.createIllegalStateFailException("Invalid action: " + callbackAction);
     }
   }
 
+  /** The other things that can be done with this number. */
+  private void showActions() {
+    actions.removeAllViews();
+    if (TextUtils.isEmpty(number) || callbackAction == CallbackAction.NONE) {
+      return;
+    }
+    addAction(R.drawable.quantum_ic_message_vd_theme_24, R.string.zo_ended_message,
+        () -> DialerUtils.startActivityWithErrorToast(
+            context, IntentUtil.getSendSmsIntent(number)));
+    addAction(R.drawable.ic_zo_note, R.string.zo_quick_note, this::editNote);
+    if (callbackAction == CallbackAction.IMS_VIDEO) {
+      // The large button calls with video then, so calling without it is here
+      addAction(R.drawable.quantum_ic_call_vd_theme_24, R.string.call,
+          () -> callDetailsHeaderListener.placeVoiceCall(number, postDialDigits));
+    }
+    if (!PhoneNumberHelper.isEmergencyNumber(context, number)) {
+      addAction(R.drawable.quantum_ic_block_vd_theme_24, R.string.zo_details_block, this::askBlock);
+    }
+  }
+
+  private void addAction(int icon, int label, Runnable run) {
+    actions.addView(
+        ZeroOneUi.tile(context, icon, context.getString(label),
+            ZeroOneStyleEngine.getSurfaceMid(context), ZeroOneStyleEngine.getTextPrimary(context),
+            v -> run.run()),
+        ZeroOneUi.share(context));
+  }
+
+  private void showNote() {
+    String note = ZeroOneDialerPrefs.getCallNote(context, number);
+    noteView.setVisibility(TextUtils.isEmpty(note) ? View.GONE : View.VISIBLE);
+    noteView.setText(note);
+  }
+
+  private void editNote() {
+    ZeroOneCallNotesDialog.show(
+        context, number, String.valueOf(nameView.getText()), this::showNote);
+  }
+
+  private void askBlock() {
+    new AlertDialog.Builder(context)
+        .setTitle(context.getString(R.string.zo_details_block_ask, nameView.getText()))
+        .setMessage(R.string.zo_details_block_text)
+        .setPositiveButton(R.string.zo_details_block, (dialog, which) ->
+            Futures.addCallback(
+                Blocking.block(context.getApplicationContext(), ImmutableList.of(number),
+                    GeoUtil.getCurrentCountryIso(context)),
+                new FutureCallback<Void>() {
+                  @Override
+                  public void onSuccess(Void unused) {
+                    Toast.makeText(context, R.string.zo_details_blocked, Toast.LENGTH_SHORT).show();
+                  }
+
+                  @Override
+                  public void onFailure(Throwable throwable) {
+                    LogUtil.e("CallDetailsHeaderViewHolder.askBlock", "blocking failed", throwable);
+                    Toast.makeText(context, R.string.zo_details_block_failed, Toast.LENGTH_SHORT)
+                        .show();
+                  }
+                },
+                context.getMainExecutor()))
+        .setNegativeButton(android.R.string.cancel, null)
+        .show();
+  }
+
   @Override
   public void onClick(View view) {
-    if (view == callbackButton) {
+    if (view == callRow) {
       switch (callbackAction) {
         case CallbackAction.IMS_VIDEO:
           callDetailsHeaderListener.placeImsVideoCall(number);
@@ -268,7 +347,7 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
 
   @Override
   public boolean onLongClick(View view) {
-    if (view == callbackButton) {
+    if (view == callRow) {
       Intent intent = AccountSelectionActivity.createIntent(view.getContext(),
           number, CallInitiationType.Type.CALL_DETAILS);
       if (intent != null) {

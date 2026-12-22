@@ -80,9 +80,9 @@ public class CallDetailsEntryViewHolder extends RecyclerView.ViewHolder {
       View container, CallDetailsEntryListener callDetailsEntryListener) {
     super(container);
     context = container.getContext();
-    container.setBackground(ZeroOneStyleEngine.createCardBackground(context, false, 18f, 18f));
+    container.setBackground(ZeroOneStyleEngine.createCardBackground(context, false, 24f, 24f));
     int padH = ZeroOneStyleEngine.dpInt(context, 14f);
-    int padV = ZeroOneStyleEngine.dpInt(context, 12f);
+    int padV = ZeroOneStyleEngine.dpInt(context, 14f);
     container.setPadding(padH, padV, padH, padV);
     if (container.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
       ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) container.getLayoutParams();
@@ -94,6 +94,8 @@ public class CallDetailsEntryViewHolder extends RecyclerView.ViewHolder {
     callTypeText = (TextView) container.findViewById(R.id.call_type);
     callTime = (TextView) container.findViewById(R.id.call_time);
     callDuration = (TextView) container.findViewById(R.id.call_duration);
+    callTypeText.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+    callDuration.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
 
     playbackButton = (TextView) container.findViewById(R.id.play_recordings);
     rttTranscript = container.findViewById(R.id.rtt_transcript);

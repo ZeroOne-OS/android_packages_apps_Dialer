@@ -17,15 +17,15 @@
 
 package com.android.dialer.speeddial;
 
-import android.view.View;
+import android.graphics.Typeface;
 import android.view.View.OnClickListener;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.android.dialer.R;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** ViewHolder for headers in {@link SpeedDialFragment}. */
 public class HeaderViewHolder extends RecyclerView.ViewHolder implements OnClickListener {
@@ -40,6 +40,9 @@ public class HeaderViewHolder extends RecyclerView.ViewHolder implements OnClick
     headerText = view.findViewById(R.id.speed_dial_header_text);
     addButton = view.findViewById(R.id.speed_dial_add_button);
     addButton.setOnClickListener(this);
+    headerText.setTextColor(ZeroOneStyleEngine.getTextSecondary(view.getContext()));
+    headerText.setTypeface(null, Typeface.BOLD);
+    addButton.setTextColor(ZeroOneStyleEngine.getPrimary(view.getContext()));
   }
 
   public void setHeaderText(@StringRes int header) {

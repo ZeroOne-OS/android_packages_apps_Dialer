@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">تبديل</string>
+    <string name="zo_details_block">حظر</string>
+    <string name="zo_details_block_ask">هل تريد حظر %1$s؟</string>
+    <string name="zo_details_block_text">لن تصلك المكالمات والرسائل من هذا الرقم بعد الآن. يمكنك تغيير ذلك في الإعدادات ضمن الأرقام المحظورة.</string>
+    <string name="zo_details_blocked">تم الحظر</string>
+    <string name="zo_details_block_failed">تعذّر حظر الرقم</string>
+    <string name="zo_speed_dial_choose">مفتاح الاتصال السريع</string>
+    <string name="zo_speed_dial_none">بدون مفتاح</string>
+    <string name="zo_speed_dial_hold">اضغط مطولًا على %1$d</string>
 </resources>

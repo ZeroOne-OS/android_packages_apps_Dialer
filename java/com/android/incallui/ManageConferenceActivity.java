@@ -17,13 +17,13 @@
 
 package com.android.incallui;
 
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.MenuItem;
-
 import androidx.fragment.app.Fragment;
-
 import com.android.dialer.R;
 import com.android.dialer.app.BaseActivity;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 
 /** Shows the {@link ConferenceManagerFragment} */
 public class ManageConferenceActivity extends BaseActivity {
@@ -43,6 +43,11 @@ public class ManageConferenceActivity extends BaseActivity {
 
     setContentView(R.layout.activity_manage_conference);
     setupInsets(findViewById(R.id.manageConferencePanel));
+    ZeroOneStyleEngine.applyActivityChrome(this);
+    int canvas = ZeroOneStyleEngine.getCanvasColor(this);
+    findViewById(android.R.id.content).setBackgroundColor(canvas);
+    getSupportActionBar().setBackgroundDrawable(new ColorDrawable(canvas));
+    getSupportActionBar().setElevation(0f);
     Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.manageConferencePanel);
     if (fragment == null) {
       fragment = new ConferenceManagerFragment();

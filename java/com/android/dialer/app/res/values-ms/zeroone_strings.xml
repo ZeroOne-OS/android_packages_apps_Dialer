@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Tukar</string>
+    <string name="zo_details_block">Sekat</string>
+    <string name="zo_details_block_ask">Sekat %1$s?</string>
+    <string name="zo_details_block_text">Panggilan dan mesej daripada nombor ini tidak akan sampai lagi. Anda boleh menukarnya dalam tetapan, di bawah nombor disekat.</string>
+    <string name="zo_details_blocked">Disekat</string>
+    <string name="zo_details_block_failed">Nombor tidak dapat disekat</string>
+    <string name="zo_speed_dial_choose">Kekunci dail pantas</string>
+    <string name="zo_speed_dial_none">Tiada kekunci</string>
+    <string name="zo_speed_dial_hold">Tahan %1$d</string>
 </resources>

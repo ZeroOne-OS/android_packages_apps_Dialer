@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Hoán đổi</string>
+    <string name="zo_details_block">Chặn</string>
+    <string name="zo_details_block_ask">Chặn %1$s?</string>
+    <string name="zo_details_block_text">Bạn sẽ không nhận được cuộc gọi và tin nhắn từ số này nữa. Bạn có thể thay đổi trong phần cài đặt, mục số bị chặn.</string>
+    <string name="zo_details_blocked">Đã chặn</string>
+    <string name="zo_details_block_failed">Không thể chặn số này</string>
+    <string name="zo_speed_dial_choose">Phím quay số nhanh</string>
+    <string name="zo_speed_dial_none">Không có phím</string>
+    <string name="zo_speed_dial_hold">Giữ phím %1$d</string>
 </resources>

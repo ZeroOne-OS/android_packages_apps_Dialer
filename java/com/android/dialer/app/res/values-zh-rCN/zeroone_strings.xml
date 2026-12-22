@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">切换</string>
+    <string name="zo_details_block">屏蔽</string>
+    <string name="zo_details_block_ask">要屏蔽%1$s吗？</string>
+    <string name="zo_details_block_text">您将不再收到此号码的来电和信息。您可以在设置的“已屏蔽的号码”中更改。</string>
+    <string name="zo_details_blocked">已屏蔽</string>
+    <string name="zo_details_block_failed">无法屏蔽此号码</string>
+    <string name="zo_speed_dial_choose">快速拨号键</string>
+    <string name="zo_speed_dial_none">不设按键</string>
+    <string name="zo_speed_dial_hold">长按 %1$d</string>
 </resources>

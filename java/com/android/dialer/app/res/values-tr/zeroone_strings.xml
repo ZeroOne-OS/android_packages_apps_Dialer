@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">Değiştir</string>
+    <string name="zo_details_block">Engelle</string>
+    <string name="zo_details_block_ask">%1$s engellensin mi?</string>
+    <string name="zo_details_block_text">Bu numaradan gelen arama ve mesajlar artık size ulaşmayacak. Bunu ayarlarda engellenen numaralar bölümünden değiştirebilirsiniz.</string>
+    <string name="zo_details_blocked">Engellendi</string>
+    <string name="zo_details_block_failed">Numara engellenemedi</string>
+    <string name="zo_speed_dial_choose">Hızlı arama tuşu</string>
+    <string name="zo_speed_dial_none">Tuş yok</string>
+    <string name="zo_speed_dial_hold">%1$d tuşunu basılı tut</string>
 </resources>

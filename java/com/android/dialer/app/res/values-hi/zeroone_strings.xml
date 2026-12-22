@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">स्वैप करें</string>
+    <string name="zo_details_block">ब्लॉक करें</string>
+    <string name="zo_details_block_ask">%1$s को ब्लॉक करें?</string>
+    <string name="zo_details_block_text">इस नंबर से कॉल और मैसेज अब आप तक नहीं पहुँचेंगे। इसे सेटिंग में ब्लॉक किए गए नंबर में बदला जा सकता है।</string>
+    <string name="zo_details_blocked">ब्लॉक किया गया</string>
+    <string name="zo_details_block_failed">नंबर को ब्लॉक नहीं किया जा सका</string>
+    <string name="zo_speed_dial_choose">स्पीड डायल कुंजी</string>
+    <string name="zo_speed_dial_none">कोई कुंजी नहीं</string>
+    <string name="zo_speed_dial_hold">%1$d दबाए रखें</string>
 </resources>

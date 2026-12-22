@@ -18,6 +18,8 @@
 package com.android.incallui;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.telephony.PhoneNumberUtils;
 import android.text.BidiFormatter;
@@ -32,19 +34,17 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
-
 import androidx.collection.ArrayMap;
-
 import com.android.dialer.R;
 import com.android.dialer.common.LogUtil;
-import com.android.dialer.contactphoto.ContactPhotoManager;
 import com.android.dialer.contactphoto.ContactPhotoManager.DefaultImageRequest;
+import com.android.dialer.contactphoto.ContactPhotoManager;
 import com.android.dialer.contacts.ContactsComponent;
+import com.android.dialer.zeroone.ZeroOneStyleEngine;
 import com.android.incallui.ContactInfoCache.ContactCacheEntry;
 import com.android.incallui.call.CallList;
 import com.android.incallui.call.DialerCall;
 import com.android.incallui.call.state.DialerCallState;
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -52,6 +52,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.zeroone.support.appstyle.ZeroOneUi;
 
 /** Adapter for a ListView containing conference call participant information. */
 public class ConferenceParticipantListAdapter extends BaseAdapter {
@@ -285,6 +286,31 @@ public class ConferenceParticipantListAdapter extends BaseAdapter {
     final TextView numberTextView = (TextView) view.findViewById(R.id.conferenceCallerNumber);
     final View endButton = view.findViewById(R.id.conferenceCallerDisconnect);
     final View separateButton = view.findViewById(R.id.conferenceCallerSeparate);
+
+    final Context context = view.getContext();
+    if (view.getBackground() == null) {
+      final int side = ZeroOneUi.dp(context, 14f);
+      final int gap = ZeroOneUi.dp(context, 4f);
+      final int start = view.getPaddingStart();
+      final int end = view.getPaddingEnd();
+      final int vertical = view.getPaddingTop();
+      view.setBackground(
+          new InsetDrawable(
+              ZeroOneStyleEngine.createCardBackground(context, false, 24f, 24f),
+              side, gap, side, gap));
+      // An inset background brings its own padding
+      view.setPaddingRelative(start, vertical, end, vertical);
+      ((ImageView) separateButton)
+          .setImageTintList(ColorStateList.valueOf(ZeroOneStyleEngine.getTextPrimary(context)));
+      separateButton.setBackground(
+          ZeroOneUi.pressable(context, ZeroOneStyleEngine.getSurfaceHigh(context), 26f));
+      ((ImageView) endButton)
+          .setImageTintList(ColorStateList.valueOf(ZeroOneStyleEngine.getDanger(context)));
+      endButton.setBackground(
+          ZeroOneUi.pressable(context, ZeroOneStyleEngine.getDangerContainer(context), 26f));
+      nameTextView.setTextColor(ZeroOneStyleEngine.getTextPrimary(context));
+      numberTextView.setTextColor(ZeroOneStyleEngine.getTextSecondary(context));
+    }
 
     if (callState == DialerCallState.ONHOLD) {
       setViewsOnHold(photoView, statusTextView, nameTextView, numberTextView);

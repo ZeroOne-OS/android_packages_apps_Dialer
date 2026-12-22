@@ -198,4 +198,12 @@
     <string name="zo_incall_rec_live">REC %1$s</string>
     <string name="zo_incall_rec_active">REC</string>
     <string name="zo_incall_swap_action">切り替え</string>
+    <string name="zo_details_block">ブロック</string>
+    <string name="zo_details_block_ask">%1$s をブロックしますか？</string>
+    <string name="zo_details_block_text">この番号からの着信とメッセージは届かなくなります。設定の「ブロック中の番号」で変更できます。</string>
+    <string name="zo_details_blocked">ブロックしました</string>
+    <string name="zo_details_block_failed">番号をブロックできませんでした</string>
+    <string name="zo_speed_dial_choose">短縮ダイヤルのキー</string>
+    <string name="zo_speed_dial_none">キーなし</string>
+    <string name="zo_speed_dial_hold">%1$d を長押し</string>
 </resources>
