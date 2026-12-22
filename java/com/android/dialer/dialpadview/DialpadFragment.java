@@ -17,6 +17,7 @@
 
 package com.android.dialer.dialpadview;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -30,6 +31,7 @@ import android.content.res.Resources;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Rect;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
@@ -49,6 +51,7 @@ import android.telephony.ServiceState;
 import android.telephony.TelephonyManager;
 import android.text.Editable;
 import android.text.Selection;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
@@ -59,11 +62,10 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.SubMenu;
+import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Animation.AnimationListener;
-import android.view.animation.AnimationUtils;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
@@ -76,6 +78,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.OneShotPreDrawListener;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 
@@ -103,11 +106,9 @@ import com.android.dialer.location.GeoUtil;
 import com.android.dialer.oem.MotorolaUtils;
 import com.android.dialer.phonenumberutil.PhoneNumberHelper;
 import com.android.dialer.precall.PreCall;
-import com.android.dialer.proguard.UsedByReflection;
 import com.android.dialer.telecom.TelecomUtil;
 import com.android.dialer.util.CallUtil;
 import com.android.dialer.util.PermissionsUtil;
-import com.android.dialer.util.ViewUtil;
 import com.android.dialer.widget.FloatingActionButtonController;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -208,7 +209,6 @@ public class DialpadFragment extends Fragment
   private boolean firstLaunch = false;
   private boolean animate = false;
 
-  private boolean isLayoutRtl;
   private boolean isLandscape;
 
   private PhoneAccountHandle selectedAccount;
@@ -442,16 +442,33 @@ public class DialpadFragment extends Fragment
       delete.setOnLongClickListener(this);
     }
 
-    fragmentView
-        .findViewById(R.id.spacer)
-        .setOnTouchListener(
-            (v, event) -> {
-              if (event.getAction() == MotionEvent.ACTION_UP && getActivity() != null) {
-                LogUtil.i("DialpadFragment.onCreateView", "dialpad backdrop touched");
-                return FragmentUtils.getParentUnsafe(this, HostInterface.class)
-                    .onDialpadSpacerTouchWithEmptyQuery();
+    ((DialpadSlidingRelativeLayout) fragmentView)
+        .setListener(
+            new DialpadSlidingRelativeLayout.Listener() {
+              private CharSequence digitsAtDown;
+
+              @Override
+              public void onSheetTouched() {
+                digitsAtDown = new SpannableStringBuilder(digits.getText());
               }
-              return true;
+
+              @Override
+              public void onDragStarted() {
+                // A key types when it is pressed, before this turned out to be a swipe
+                if (digitsAtDown != null && !TextUtils.equals(digitsAtDown, digits.getText())) {
+                  digits.setText(digitsAtDown);
+                  digits.setSelection(digits.length());
+                }
+              }
+
+              @Override
+              public void onDismiss() {
+                LogUtil.i("DialpadFragment.onDismiss", "dialpad swiped away or tapped beside");
+                if (getActivity() != null) {
+                  FragmentUtils.getParentUnsafe(DialpadFragment.this, HostInterface.class)
+                      .onDialpadSpacerTouchWithEmptyQuery();
+                }
+              }
             });
 
     View handle = fragmentView.findViewById(R.id.zo_dialpad_handle);
@@ -659,7 +676,6 @@ public class DialpadFragment extends Fragment
   @Override
   public void onAttach(Context context) {
     super.onAttach(context);
-    isLayoutRtl = ViewUtil.isRtl();
     isLandscape =
         getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
   }
@@ -1770,10 +1786,6 @@ public class DialpadFragment extends Fragment
     animate = value;
   }
 
-  public void setYFraction(float yFraction) {
-    ((DialpadSlidingRelativeLayout) getView()).setYFraction(yFraction);
-  }
-
   public int getDialpadHeight() {
     if (dialpadView == null) {
       return 0;
@@ -1806,21 +1818,12 @@ public class DialpadFragment extends Fragment
     }
   }
 
-  /** Animate the dialpad down off the screen. */
-  public void slideDown(boolean animate, AnimationListener listener) {
+  /** Animates the dialpad off the screen, from wherever a swipe left it, then runs onEnd. */
+  public void slideDown(boolean animate, Runnable onEnd) {
     Assert.checkArgument(isDialpadSlideUp);
     isDialpadSlideUp = false;
-    int animation;
-    if (isLandscape) {
-      animation = isLayoutRtl ? R.anim.dialpad_slide_out_left : R.anim.dialpad_slide_out_right;
-    } else {
-      animation = R.anim.dialpad_slide_out_bottom;
-    }
-    Animation slideDown = AnimationUtils.loadAnimation(getContext(), animation);
-    slideDown.setInterpolator(AnimUtils.EASE_OUT);
-    slideDown.setAnimationListener(listener);
-    slideDown.setDuration(animate ? dialpadSlideInDuration : 0);
-    getView().startAnimation(slideDown);
+    ((DialpadSlidingRelativeLayout) getView())
+        .slideOut(animate ? dialpadSlideInDuration : 0, isLandscape, onEnd);
     floatingActionButtonController.scaleOut();
   }
 
@@ -1828,29 +1831,11 @@ public class DialpadFragment extends Fragment
   public void slideUp(boolean animate) {
     Assert.checkArgument(!isDialpadSlideUp);
     isDialpadSlideUp = true;
-    int animation;
-    if (isLandscape) {
-      animation = isLayoutRtl ? R.anim.dialpad_slide_in_left : R.anim.dialpad_slide_in_right;
-    } else {
-      animation = R.anim.dialpad_slide_in_bottom;
-    }
-    Animation slideUp = AnimationUtils.loadAnimation(getContext(), animation);
-    slideUp.setInterpolator(AnimUtils.EASE_IN);
-    slideUp.setDuration(animate ? dialpadSlideInDuration : 0);
-    slideUp.setAnimationListener(
-        new AnimationListener() {
-          @Override
-          public void onAnimationStart(Animation animation) {}
-
-          @Override
-          public void onAnimationEnd(Animation animation) {
-            floatingActionButtonController.scaleIn();
-          }
-
-          @Override
-          public void onAnimationRepeat(Animation animation) {}
-        });
-    getView().startAnimation(slideUp);
+    ((DialpadSlidingRelativeLayout) getView())
+        .slideIn(
+            animate ? dialpadSlideInDuration : 0,
+            isLandscape,
+            () -> floatingActionButtonController.scaleIn());
   }
 
   public boolean isDialpadSlideUp() {
@@ -1881,35 +1866,258 @@ public class DialpadFragment extends Fragment
   }
 
   /**
-   * LinearLayout with getter and setter methods for the translationY property using floats, for
-   * animation purposes.
+   * The full-screen holder of the dialpad: a scrim, and the sheet with the dialpad on it.
+   *
+   * <p>It takes every touch, so nothing behind the scrim can be tapped through it. A tap beside the
+   * sheet closes the dialpad, and so does swiping it down from anywhere on it. The scrim stays in
+   * place and fades while the sheet moves.
    */
   public static class DialpadSlidingRelativeLayout extends RelativeLayout {
 
+    /** Gets the gestures on the sheet and beside it. */
+    interface Listener {
+      /** A finger went down on the sheet, before any key gets to know. */
+      void onSheetTouched();
+
+      /** The touch became a swipe; the key below the finger has been released. */
+      void onDragStarted();
+
+      /** The dialpad should close. */
+      void onDismiss();
+    }
+
+    /** Part of the height of the sheet that has to be swiped to close it without a fling. */
+    private static final float DISMISS_FRACTION = 0.25f;
+
+    private static final float DISMISS_VELOCITY_DP = 700f;
+
+    private final int touchSlop;
+    private final float dismissVelocity;
+    @Nullable private Listener listener;
+    private View sheet;
+    @Nullable private VelocityTracker velocityTracker;
+    private float downX;
+    private float downY;
+    private float dragSlop;
+    /** 1 for the full scrim. */
+    private float scrimLevel = 1f;
+    private boolean downBesideSheet;
+    private boolean dragPossible;
+    private boolean dragging;
+
     public DialpadSlidingRelativeLayout(Context context) {
-      super(context);
+      this(context, null);
     }
 
     public DialpadSlidingRelativeLayout(Context context, AttributeSet attrs) {
-      super(context, attrs);
+      this(context, attrs, 0);
     }
 
     public DialpadSlidingRelativeLayout(Context context, AttributeSet attrs, int defStyle) {
       super(context, attrs, defStyle);
+      touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+      dismissVelocity = DISMISS_VELOCITY_DP * getResources().getDisplayMetrics().density;
     }
 
-    @UsedByReflection(value = "dialpad_fragment.xml")
-    public float getYFraction() {
-      final int height = getHeight();
-      if (height == 0) {
-        return 0;
+    @Override
+    protected void onFinishInflate() {
+      super.onFinishInflate();
+      sheet = findViewById(R.id.zo_dialpad_sheet);
+      if (getBackground() != null) {
+        setBackground(getBackground().mutate());
       }
-      return getTranslationY() / height;
     }
 
-    @UsedByReflection(value = "dialpad_fragment.xml")
-    public void setYFraction(float yFraction) {
-      setTranslationY(yFraction * getHeight());
+    void setListener(@Nullable Listener listener) {
+      this.listener = listener;
+    }
+
+    void slideIn(long duration, boolean sideways, Runnable onEnd) {
+      sheet.animate().cancel();
+      setScrim(0f);
+      // The distance is known once the view, just shown, has been laid out
+      OneShotPreDrawListener.add(
+          sheet,
+          () -> {
+            float distance = closedDistance(sideways);
+            sheet.setTranslationX(sideways ? distance : 0f);
+            sheet.setTranslationY(sideways ? 0f : distance);
+            sheet
+                .animate()
+                .translationX(0f)
+                .translationY(0f)
+                .setDuration(duration)
+                .setInterpolator(AnimUtils.EASE_IN)
+                .setUpdateListener(a -> setScrim(a.getAnimatedFraction()))
+                .withEndAction(onEnd);
+          });
+      sheet.invalidate();
+    }
+
+    void slideOut(long duration, boolean sideways, Runnable onEnd) {
+      float distance = closedDistance(sideways);
+      float scrim = scrimLevel;
+      sheet.animate().cancel();
+      sheet
+          .animate()
+          .translationX(sideways ? distance : 0f)
+          .translationY(sideways ? sheet.getTranslationY() : distance)
+          .setDuration(duration)
+          .setInterpolator(AnimUtils.EASE_OUT)
+          .setUpdateListener(a -> setScrim(scrim * (1f - a.getAnimatedFraction())))
+          .withEndAction(onEnd);
+    }
+
+    /** How far the sheet has to move to be off the screen. */
+    private float closedDistance(boolean sideways) {
+      if (sideways) {
+        return getLayoutDirection() == LAYOUT_DIRECTION_RTL
+            ? -sheet.getRight()
+            : getWidth() - sheet.getLeft();
+      }
+      return getHeight() - sheet.getTop();
+    }
+
+    private void setScrim(float level) {
+      scrimLevel = Math.max(0f, Math.min(1f, level));
+      if (getBackground() != null) {
+        getBackground().setAlpha(Math.round(255 * scrimLevel));
+      }
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent ev) {
+      track(ev);
+      switch (ev.getActionMasked()) {
+        case MotionEvent.ACTION_DOWN:
+          downX = ev.getX();
+          downY = ev.getY();
+          dragging = false;
+          dragPossible = true;
+          downBesideSheet = !contains(sheet, downX, downY);
+          // The keys want a finger that is not perfectly still not to be taken for a swipe
+          dragSlop = isOnKeypad(downX, downY) ? touchSlop * 2.5f : touchSlop;
+          if (!downBesideSheet && listener != null) {
+            listener.onSheetTouched();
+          }
+          return downBesideSheet;
+        case MotionEvent.ACTION_POINTER_DOWN:
+          // Two thumbs typing
+          dragPossible = false;
+          return false;
+        case MotionEvent.ACTION_MOVE:
+          return maybeStartDrag(ev);
+        default:
+          return false;
+      }
+    }
+
+    @SuppressLint("ClickableViewAccessibility") // The handle on the sheet is the button for this
+    @Override
+    public boolean onTouchEvent(MotionEvent ev) {
+      track(ev);
+      switch (ev.getActionMasked()) {
+        case MotionEvent.ACTION_MOVE:
+          if (dragging || maybeStartDrag(ev)) {
+            float offset = Math.max(0f, ev.getY() - downY - dragSlop);
+            sheet.setTranslationY(offset);
+            setScrim(1f - offset / Math.max(1, sheet.getHeight()));
+          }
+          break;
+        case MotionEvent.ACTION_UP:
+          if (dragging) {
+            endDrag();
+          } else if (downBesideSheet
+              && Math.hypot(ev.getX() - downX, ev.getY() - downY) < touchSlop * 2) {
+            dismiss();
+          }
+          recycleTracker();
+          break;
+        case MotionEvent.ACTION_CANCEL:
+          if (dragging) {
+            settleBack();
+          }
+          recycleTracker();
+          break;
+        default:
+          break;
+      }
+      return true;
+    }
+
+    private boolean maybeStartDrag(MotionEvent ev) {
+      float dx = Math.abs(ev.getX() - downX);
+      float dy = ev.getY() - downY;
+      if (!dragPossible || dragging || dy <= dragSlop || dy < dx * 1.5f) {
+        return false;
+      }
+      dragging = true;
+      sheet.animate().cancel();
+      if (listener != null) {
+        listener.onDragStarted();
+      }
+      return true;
+    }
+
+    private void endDrag() {
+      dragging = false;
+      float velocity = 0f;
+      if (velocityTracker != null) {
+        velocityTracker.computeCurrentVelocity(1000);
+        velocity = velocityTracker.getYVelocity();
+      }
+      boolean far = sheet.getTranslationY() > sheet.getHeight() * DISMISS_FRACTION;
+      if (velocity > dismissVelocity || (far && velocity > -dismissVelocity)) {
+        dismiss();
+      } else {
+        settleBack();
+      }
+    }
+
+    private void settleBack() {
+      dragging = false;
+      float scrim = scrimLevel;
+      sheet
+          .animate()
+          .translationY(0f)
+          .setDuration(220)
+          .setInterpolator(AnimUtils.EASE_OUT_EASE_IN)
+          .setUpdateListener(a -> setScrim(scrim + (1f - scrim) * a.getAnimatedFraction()));
+    }
+
+    private void dismiss() {
+      if (listener != null) {
+        listener.onDismiss();
+      }
+    }
+
+    private boolean isOnKeypad(float x, float y) {
+      View keypad = findViewById(R.id.dialpad);
+      return keypad != null && contains(keypad, x, y);
+    }
+
+    private boolean contains(View view, float x, float y) {
+      Rect bounds = new Rect(0, 0, view.getWidth(), view.getHeight());
+      offsetDescendantRectToMyCoords(view, bounds);
+      bounds.offset(Math.round(sheet.getTranslationX()), Math.round(sheet.getTranslationY()));
+      return bounds.contains(Math.round(x), Math.round(y));
+    }
+
+    private void track(MotionEvent ev) {
+      if (ev.getActionMasked() == MotionEvent.ACTION_DOWN && velocityTracker != null) {
+        velocityTracker.clear();
+      }
+      if (velocityTracker == null) {
+        velocityTracker = VelocityTracker.obtain();
+      }
+      velocityTracker.addMovement(ev);
+    }
+
+    private void recycleTracker() {
+      if (velocityTracker != null) {
+        velocityTracker.recycle();
+        velocityTracker = null;
+      }
     }
   }
 

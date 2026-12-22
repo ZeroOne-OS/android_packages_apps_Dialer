@@ -21,14 +21,11 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.RenderEffect;
 import android.graphics.Shader;
-import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.text.TextUtils;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.Animation.AnimationListener;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -156,13 +153,18 @@ public class MainSearchController implements SearchBarListener {
     showDialpad(animate, false);
   }
 
-  private void applyBackdropBlur(boolean blur) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      RenderEffect effect =
-          blur ? RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP) : null;
-      toolbar.setRenderEffect(effect);
-      fragmentContainer.setRenderEffect(effect);
-    }
+  /** Puts the page behind the dialpad out of focus and out of reach, for screen readers too. */
+  private void setBehindDialpad(boolean behind) {
+    RenderEffect effect =
+        behind ? RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP) : null;
+    int accessibility =
+        behind
+            ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO;
+    toolbar.setRenderEffect(effect);
+    toolbar.setImportantForAccessibility(accessibility);
+    fragmentContainer.setRenderEffect(effect);
+    fragmentContainer.setImportantForAccessibility(accessibility);
   }
 
   private void showDialpad(boolean animate, boolean fromNewIntent) {
@@ -173,9 +175,17 @@ public class MainSearchController implements SearchBarListener {
 
     fab.hide();
     hideBottomNav();
-    applyBackdropBlur(true);
+    setBehindDialpad(true);
 
     activity.setTitle(R.string.dialpad_activity_title);
+
+    if (dialpadFragment != null && dialpadFragment.isAdded() && !dialpadFragment.isHidden()) {
+      // Still sliding away: turn it around, it isn't going to be told that it is shown again
+      dialpadFragment.setStartedFromNewIntent(fromNewIntent);
+      onDialpadShown();
+      notifyListenersOnSearchOpen();
+      return;
+    }
 
     FragmentTransaction transaction = activity.getSupportFragmentManager().beginTransaction();
 
@@ -224,7 +234,7 @@ public class MainSearchController implements SearchBarListener {
       return;
     }
 
-    applyBackdropBlur(false);
+    setBehindDialpad(false);
     fab.show();
     if (!isSearchVisible()) {
       showBottomNav();
@@ -237,23 +247,11 @@ public class MainSearchController implements SearchBarListener {
     dialpadFragment.setAnimate(animate);
     dialpadFragment.slideDown(
         animate,
-        new AnimationListener() {
-          @Override
-          public void onAnimationStart(Animation animation) {}
-
-          @Override
-          public void onAnimationEnd(Animation animation) {
-            if (activity.isSafeToCommitTransactions()
-                && !(activity.isFinishing() || activity.isDestroyed())) {
-              activity.getSupportFragmentManager()
-                      .beginTransaction()
-                      .hide(dialpadFragment)
-                      .commit();
-            }
+        () -> {
+          if (activity.isSafeToCommitTransactions()
+              && !(activity.isFinishing() || activity.isDestroyed())) {
+            activity.getSupportFragmentManager().beginTransaction().hide(dialpadFragment).commit();
           }
-
-          @Override
-          public void onAnimationRepeat(Animation animation) {}
         });
   }
 
@@ -329,7 +327,7 @@ public class MainSearchController implements SearchBarListener {
   /** Calls {@link #hideDialpad(boolean)}, removes the search fragment and clears the dialpad. */
   private void closeSearch(boolean animate) {
     LogUtil.enterBlock("MainSearchController.closeSearch");
-    applyBackdropBlur(false);
+    setBehindDialpad(false);
     if (searchFragment == null || !searchFragment.isAdded() || searchFragment.isHidden()) {
       if (isDialpadVisible()) {
         hideDialpad(animate);
@@ -557,6 +555,10 @@ public class MainSearchController implements SearchBarListener {
       // If the toolbar is slide up, that means the dialpad is showing. Thus we don't want to
       // request focus or we'll break physical/bluetooth keyboards typing.
       toolbar.expand(/* animate */ false, Optional.empty(), /* requestFocus */ !isSlideUp);
+    }
+    if (isDialpadVisible()) {
+      setBehindDialpad(true);
+      hideBottomNav();
     }
   }
 

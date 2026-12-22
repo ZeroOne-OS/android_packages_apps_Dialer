@@ -20,16 +20,18 @@
     class="com.android.dialer.dialpadview.DialpadFragment$DialpadSlidingRelativeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
+    android:background="@color/zo_dialpad_scrim"
+    android:clipChildren="false"
     android:forceDarkAllowed="false">
 
   <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="#66000000"
+      android:clipChildren="false"
       android:orientation="vertical">
 
-    <!-- Translucent backdrop over blurred Recents; tapping dismisses dialpad -->
+    <!-- The space above the sheet. Touches are handled by the root, see
+         DialpadSlidingRelativeLayout. -->
     <View
         android:id="@+id/spacer"
         android:layout_width="match_parent"
@@ -37,7 +39,12 @@
         android:layout_weight="1"
         android:background="@android:color/transparent"/>
 
-    <include layout="@layout/dialpad_view"/>
+    <!-- wrap_content: the root of dialpad_view is match_parent, which left no space above it -->
+    <include
+        android:id="@+id/zo_dialpad_sheet"
+        layout="@layout/dialpad_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
     <!-- "Dialpad chooser" UI, shown only when the user brings up the
              Dialer while a call is already in progress.
