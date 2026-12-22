@@ -105,6 +105,8 @@
         android:layout_height="wrap_content"
         android:layout_above="@+id/zo_incall_control_dock"
         android:layout_below="@id/zo_incall_top_bar"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center"
         android:orientation="vertical"
         android:paddingStart="20dp"
