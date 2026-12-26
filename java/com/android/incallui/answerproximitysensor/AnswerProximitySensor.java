@@ -25,6 +25,7 @@ import android.view.Display;
 
 import com.android.dialer.R;
 import com.android.dialer.common.LogUtil;
+import com.android.dialer.util.InCallPrefs;
 import com.android.incallui.call.DialerCall;
 import com.android.incallui.call.DialerCallListener;
 import com.android.incallui.call.state.DialerCallState;
@@ -52,6 +53,13 @@ public class AnswerProximitySensor
 
     if (!context.getResources().getBoolean(R.bool.config_answer_proximity_sensor_enabled)) {
       LogUtil.i("AnswerProximitySensor.shouldUse", "disabled by overlay");
+      Trace.endSection();
+      return false;
+    }
+
+    if (InCallPrefs.get(context).getBoolean("disable_proximity_sensor", false)) {
+      LogUtil.i("AnswerProximitySensor.shouldUse", "disabled in the settings");
+      Trace.endSection();
       return false;
     }
 
