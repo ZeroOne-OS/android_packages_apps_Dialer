@@ -95,19 +95,27 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:paddingTop="24dp"
-          android:paddingBottom="8dp"
+          android:paddingBottom="16dp"
           android:gravity="top|center_horizontal"
           android:background="#55000000"
           android:orientation="vertical">
 
-        <include
-            android:id="@id/contactgrid_top_row"
-            layout="@layout/incall_contactgrid_top_row"
+        <LinearLayout
+            android:id="@+id/zo_incoming_top_capsule"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:layout_marginStart="@dimen/incall_window_margin_horizontal"
-            android:layout_marginEnd="@dimen/incall_window_margin_horizontal"/>
+            android:layout_height="34dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+          <include
+              android:id="@id/contactgrid_top_row"
+              layout="@layout/incall_contactgrid_top_row"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"/>
+        </LinearLayout>
 
         <!-- We have to keep deprecated singleLine to allow long text being truncated with ellipses.
              b/31396406 -->
@@ -122,8 +130,11 @@
             android:gravity="center"
             android:maxLines="2"
             android:singleLine="false"
+            android:letterSpacing="-0.02"
             android:textAppearance="@style/Dialer.Incall.TextAppearance.Large"
-            android:textSize="@dimen/answer_contact_name_text_size"
+            android:textColor="#F6F8FF"
+            android:textSize="32sp"
+            android:textStyle="bold"
             app:autoResizeText_minTextSize="@dimen/answer_contact_name_min_size"
             tools:ignore="Deprecated"
             tools:text="Jake Peralta"/>
@@ -160,14 +171,59 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"/>
 
-        <LinearLayout
-            android:id="@+id/incall_data_container_chip_container"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|bottom"
-            android:orientation="horizontal"
-            android:visibility="gone">
-        </LinearLayout>
+      <include
+          layout="@layout/device_number_row"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"/>
+
+      <!-- The photo is behind all of this, keep the middle of it free -->
+      <Space
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"/>
+
+      <LinearLayout
+          android:id="@+id/incall_data_container_chip_container"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center_horizontal|bottom"
+          android:orientation="horizontal"
+          android:visibility="gone">
+      </LinearLayout>
+
+      <!-- Only for suspected spam -->
+      <TextView
+          android:id="@+id/zo_block_decline_btn"
+          android:layout_width="match_parent"
+          android:layout_height="60dp"
+          android:layout_marginStart="18dp"
+          android:layout_marginEnd="18dp"
+          android:layout_marginBottom="12dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:text="@string/zo_block_and_decline"
+          android:textColor="#4A1520"
+          android:textSize="16sp"
+          android:textStyle="bold"
+          android:visibility="gone" />
+
+      <!-- ZeroOne Local Voicemail manual trigger pill -->
+      <TextView
+          android:id="@+id/zo_send_to_voicemail_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="40dp"
+          android:layout_marginBottom="12dp"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:paddingStart="18dp"
+          android:paddingEnd="18dp"
+          android:text="@string/zo_vm_send_btn"
+          android:textColor="@android:color/white"
+          android:textSize="13sp"
+          android:textStyle="bold"
+          android:visibility="gone" />
 
       <!-- Space holder for answer method. This is used to get better scaling to make room for
       incall_data_container on different screen size. -->
