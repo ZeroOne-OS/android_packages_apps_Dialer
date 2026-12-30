@@ -1528,7 +1528,9 @@ public class InCallActivity extends TransactionSafeFragmentActivity
   public boolean dispatchTouchEvent(MotionEvent event) {
     // Reject any gesture that started when the screen is in the fake off state.
     if (touchDownWhenPseudoScreenOff) {
-      if (event.getAction() == MotionEvent.ACTION_UP) {
+      // A cancelled gesture gets no UP. Without this the next tap would be rejected as well.
+      if (event.getAction() == MotionEvent.ACTION_UP
+          || event.getAction() == MotionEvent.ACTION_CANCEL) {
         touchDownWhenPseudoScreenOff = false;
       }
       return true;
